@@ -24,6 +24,26 @@ the deployment's own Vercel URL is used. Preview deployments are protected by Ve
 (only members of your Vercel team can open them). Payments stay in test mode and messages are not sent.
 Do not reuse a demo database for the real launch.
 
+## Quick test deployment on Render (alternative)
+
+`render.yaml` is a Render Blueprint that creates a free web service and a free PostgreSQL database in
+Frankfurt with everything wired up (database URL, generated `SESSION_SECRET` and `CRON_SECRET`, demo seed):
+
+1. [render.com](https://render.com) → sign in with GitHub → *New → Blueprint* → choose this repository and the
+   branch `claude/driving-school-platform`.
+2. When asked for `SEED_DEMO_PASSWORD`, enter a private password (10+ characters, letters and numbers) for the
+   demo accounts, then *Apply*.
+3. After the first build (several minutes) the site is at `https://driving-school-….onrender.com`
+   (`RENDER_EXTERNAL_URL` is used for links). Sign in at `/ka/login` as `owner@demo.local` with that password.
+
+Free-plan limits to keep in mind: the web service sleeps after a period without traffic and the first request
+afterwards takes up to about a minute; free databases are temporary (Render removes them after a limited period —
+check the current limit in Render's dashboard); scheduled jobs (reminders) are not included — Render cron jobs are a
+paid feature. Render's database user may not be allowed to create Supabase's API roles; the migrations then skip
+the grants and policies for those roles (there is no public data API on Render) and keep row-level security
+enabled on every table. If a build runs out of memory, choose a larger build/instance type in Render or deploy on
+Vercel instead.
+
 ## 1. Supabase project
 
 1. Create a project (region: *Central EU (Frankfurt)*). Store the database password in your password manager.

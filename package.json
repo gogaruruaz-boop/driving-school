@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "tsx scripts/predeploy.ts && next build",
+    "deploy:build": "tsx scripts/predeploy.ts && next build",
+    "vercel-build": "npm run deploy:build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

@@ -25,12 +25,16 @@ export function cleanDatabaseUrl(url: string): string {
   }
 }
 
-/** TLS for remote databases unless the URL already specifies `sslmode`; local databases connect without TLS. */
-export function sslOption(url: string): 'require' | false | undefined {
+/**
+ * TLS: required for public database hosts, opportunistic ("prefer") on private network names without a dot
+ * (e.g. Render's internal `dpg-…` hosts), off for local databases. An explicit `sslmode` in the URL wins.
+ */
+export function sslOption(url: string): 'require' | 'prefer' | false | undefined {
   try {
     const u = new URL(url);
     if (u.searchParams.has('sslmode')) return undefined;
-    return ['', 'localhost', '127.0.0.1', '[::1]', '::1'].includes(u.hostname) ? false : 'require';
+    if (['', 'localhost', '127.0.0.1', '[::1]', '::1'].includes(u.hostname)) return false;
+    return u.hostname.includes('.') ? 'require' : 'prefer';
   } catch {
     return undefined;
   }

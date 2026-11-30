@@ -26,7 +26,7 @@ export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   isProd: process.env.NODE_ENV === 'production',
   databaseUrl: resolveDatabaseUrl(),
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || vercelUrl() || 'http://localhost:3000').replace(/\/$/, ''),
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || process.env.RENDER_EXTERNAL_URL || vercelUrl() || 'http://localhost:3000').replace(/\/$/, ''),
   authProvider: (process.env.AUTH_PROVIDER === 'supabase' ? 'supabase' : 'local') as 'supabase' | 'local',
   sessionSecret: process.env.SESSION_SECRET || derivedSecret(),
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? '',

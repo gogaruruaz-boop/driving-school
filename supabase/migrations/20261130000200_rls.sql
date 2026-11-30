@@ -42,6 +42,8 @@ begin
 end
 $$;
 
+-- Grants and policies for Supabase's API roles (skipped on hosts where these roles cannot exist).
+-- @if-roles anon authenticated
 -- Never expose credentials, sessions, tokens, rate limits or raw media bytes through the API.
 revoke all on public.local_credentials, public.sessions, public.password_reset_tokens,
   public.rate_limits, public.payment_webhook_events, public.audit_logs
@@ -122,3 +124,4 @@ create policy staff_read on public.promo_codes for select to authenticated using
 create policy staff_read on public.gift_certificates for select to authenticated using (public.has_permission('marketing.manage'));
 create policy staff_read on public.notification_templates for select to authenticated using (public.has_permission('notifications.manage'));
 create policy staff_read on public.business_settings for select to authenticated using (public.has_permission('settings.manage'));
+-- @end-if-roles
