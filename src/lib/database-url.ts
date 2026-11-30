@@ -29,10 +29,16 @@ export function cleanDatabaseUrl(url: string): string {
  * TLS: required for public database hosts, opportunistic ("prefer") on private network names without a dot
  * (e.g. Render's internal `dpg-…` hosts), off for local databases. An explicit `sslmode` in the URL wins.
  */
-export function sslOption(url: string): 'require' | 'prefer' | false | undefined {
+export function sslOption(url: string): 'require' | 'prefer' | 'allow' | 'verify-full' | false | undefined {
   try {
     const u = new URL(url);
-    if (u.searchParams.has('sslmode')) return undefined;
+    // Always return the mode explicitly: passing `ssl: undefined` would make postgres.js ignore `sslmode` in the URL.
+    const mode = u.searchParams.get('sslmode');
+    if (mode) {
+      if (mode === 'disable') return false;
+      if (mode === 'allow' || mode === 'prefer') return mode;
+      return mode === 'verify-full' || mode === 'verify-ca' ? 'verify-full' : 'require';
+    }
     if (['', 'localhost', '127.0.0.1', '[::1]', '::1'].includes(u.hostname)) return false;
     return u.hostname.includes('.') ? 'require' : 'prefer';
   } catch {

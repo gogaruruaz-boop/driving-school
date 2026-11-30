@@ -27,7 +27,9 @@ describe('database URL helpers', () => {
     expect(sslOption('postgres://u:p@localhost/db')).toBe(false);
     expect(sslOption('postgres://u:p@dpg-abc123-a/db')).toBe('prefer');
     expect(sslOption('postgres://u:p@db.example.com/db')).toBe('require');
-    expect(sslOption('postgres://u:p@db.example.com/db?sslmode=disable')).toBeUndefined();
+    expect(sslOption('postgres://u:p@db.example.com/db?sslmode=disable')).toBe(false);
+    expect(sslOption('postgres://u:p@localhost/db?sslmode=require')).toBe('require');
+    expect(sslOption('postgres://u:p@h.neon.tech/db?sslmode=require&channel_binding=require')).toBe('require');
   });
 
   it('falls back to the integration variable and prefers an explicit migration URL', () => {
