@@ -13,7 +13,7 @@ export function resolveDatabaseUrl(kind: 'runtime' | 'migration' = 'runtime'): s
 }
 
 /** Query parameters that are not PostgreSQL settings; postgres.js would otherwise send them to the server. */
-const NON_SERVER_PARAMS = ['supa', 'pgbouncer', 'connection_limit', 'pool_timeout', 'schema'];
+const NON_SERVER_PARAMS = ['supa', 'pgbouncer', 'connection_limit', 'pool_timeout', 'schema', 'channel_binding'];
 
 export function cleanDatabaseUrl(url: string): string {
   try {

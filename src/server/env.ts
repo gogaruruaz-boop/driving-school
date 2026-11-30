@@ -14,11 +14,13 @@ function vercelUrl(): string {
 }
 
 /**
- * Without SESSION_SECRET, a signing key is derived from the Supabase JWT secret that Vercel's Supabase integration
- * provides, so test deployments work without manual secrets. Set SESSION_SECRET explicitly for production.
+ * Without SESSION_SECRET, a signing key is derived from another server-only secret that hosting integrations provide
+ * (the Supabase JWT secret, or the database connection string with its password), so test deployments work without
+ * manual secrets. Anyone holding those could change the database directly anyway, so no privilege is gained.
+ * Set SESSION_SECRET explicitly for production.
  */
 function derivedSecret(): string {
-  const base = process.env.SUPABASE_JWT_SECRET;
+  const base = process.env.SUPABASE_JWT_SECRET || resolveDatabaseUrl();
   return base ? crypto.createHmac('sha256', base).update('driving-school:session-secret:v1').digest('base64') : '';
 }
 

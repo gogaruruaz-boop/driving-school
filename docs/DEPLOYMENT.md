@@ -9,8 +9,9 @@ region, which is the closest pairing for users in Georgia.
 For a private test link with demo data:
 
 1. On [vercel.com](https://vercel.com) sign in with GitHub → *Add New → Project* → import this repository.
-2. In the new project: *Storage → Create Database → Supabase* (free plan, region Frankfurt) and connect it to
-   **all environments**. This adds `POSTGRES_URL`, `SUPABASE_JWT_SECRET` and the other variables the app
+2. In the new project: *Storage → Create Database → Supabase* (or *Neon*; free plan, region Frankfurt) and connect it
+   to **all environments**. Alternatively create a Supabase project on supabase.com and add its *Transaction pooler*
+   connection string as `DATABASE_URL`. This adds `POSTGRES_URL`, `SUPABASE_JWT_SECRET` and the other variables the app
    understands automatically.
 3. *Settings → Environment Variables* (all environments):
    - `DEPLOY_SEED` = `demo`
@@ -19,7 +20,7 @@ For a private test link with demo data:
    `npm run vercel-build`: migrations, then — only on an empty database — the demo seed, then `next build`.
 5. Sign in at `/ka/login` with `owner@demo.local` (or any demo account from the README) and your password.
 
-Without `SESSION_SECRET` the signing key is derived from `SUPABASE_JWT_SECRET`; without `NEXT_PUBLIC_SITE_URL`
+Without `SESSION_SECRET` the signing key is derived from `SUPABASE_JWT_SECRET` (or, failing that, from the database connection string); without `NEXT_PUBLIC_SITE_URL`
 the deployment's own Vercel URL is used. Preview deployments are protected by Vercel Authentication by default
 (only members of your Vercel team can open them). Payments stay in test mode and messages are not sent.
 Do not reuse a demo database for the real launch.

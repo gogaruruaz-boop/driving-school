@@ -19,7 +19,7 @@ describe('conditional migration sections', () => {
 
 describe('database URL helpers', () => {
   it('removes parameters that are not PostgreSQL settings', () => {
-    const u = cleanDatabaseUrl('postgres://u:p@h.example.com:6543/db?sslmode=require&supa=base-pooler.x&pgbouncer=true');
+    const u = cleanDatabaseUrl('postgres://u:p@h.example.com:6543/db?sslmode=require&supa=base-pooler.x&pgbouncer=true&channel_binding=require');
     expect(u).toBe('postgres://u:p@h.example.com:6543/db?sslmode=require');
   });
 
