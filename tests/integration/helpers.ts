@@ -1,0 +1,45 @@
+import postgres from 'postgres';
+import { runMigrations } from '../../scripts/migrate-lib';
+import { seed } from '../../scripts/seed-lib';
+import { addDays, isoWeekday, localToUtc, toLocalDate } from '@/lib/time';
+
+export const TEST_DB = process.env.TEST_DATABASE_URL!;
+
+export async function resetDatabase(opts: { demoUsers?: boolean } = {}) {
+  if (!TEST_DB) throw new Error('TEST_DATABASE_URL is required for integration tests');
+  const admin = postgres(TEST_DB, { max: 1, onnotice: () => {} });
+  await admin.unsafe(`
+    drop schema if exists public cascade;
+    create schema public;
+    drop schema if exists supabase_migrations cascade;
+  `);
+  await admin.end();
+  await runMigrations(TEST_DB, () => {});
+  await seed(TEST_DB, { demoUsers: opts.demoUsers ?? true, log: () => {} });
+}
+
+/** Next local date (>= minDaysAhead) that falls on the given ISO weekday. */
+export function nextWeekday(weekday: number, minDaysAhead = 3): string {
+  let d = addDays(toLocalDate(Date.now()), minDaysAhead);
+  while (isoWeekday(d) !== weekday) d = addDays(d, 1);
+  return d;
+}
+
+export const at = (date: string, time: string) => localToUtc(date, time);
+
+export async function ids() {
+  const sql = postgres(TEST_DB, { max: 1, onnotice: () => {} });
+  const services = await sql<{ key: string; id: string }[]>`select key, id from services`;
+  const vehicles = await sql<{ code: string; id: string }[]>`select code, id from vehicles`;
+  const instructors = await sql<{ slug: string; id: string }[]>`select slug, id from instructors`;
+  await sql.end();
+  return {
+    service: Object.fromEntries(services.map((s) => [s.key, s.id])) as Record<'stage1' | 'stage2' | 'mock_exam', string>,
+    vehicle: Object.fromEntries(vehicles.map((v) => [v.code, v.id])) as Record<'001' | '002' | '003', string>,
+    instructor: Object.fromEntries(instructors.map((i) => [i.slug, i.id])) as Record<string, string>,
+  };
+}
+
+export function rawSql() {
+  return postgres(TEST_DB, { max: 2, onnotice: () => {} });
+}

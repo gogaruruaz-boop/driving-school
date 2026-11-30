@@ -1,0 +1,220 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+ * Design tokens. The brand accent (--brand) is configured in Admin → Settings and injected at runtime
+ * on <html style="--brand: ...">; every other colour derives from these tokens.
+ */
+:root {
+  --brand: #2348d6;
+  --brand-foreground: #ffffff;
+  --brand-hover: color-mix(in oklab, var(--brand) 86%, black);
+  --brand-soft: color-mix(in oklab, var(--brand) 8%, white);
+  --brand-ring: color-mix(in oklab, var(--brand) 35%, transparent);
+
+  --background: #ffffff;
+  --surface: #f5f5f3;
+  --surface-2: #ececea;
+  --foreground: #17181a;
+  --graphite: #232427;
+  --muted-foreground: #5f6166;
+  --subtle-foreground: #8b8d92;
+  --border: #e4e4e0;
+  --border-strong: #cfcfca;
+  --input: #d9d9d4;
+
+  --success: #12794a;
+  --success-soft: #e7f4ed;
+  --warning: #9a5a06;
+  --warning-soft: #fbf1df;
+  --danger: #b92a2a;
+  --danger-soft: #fbeaea;
+  --info: #2457a6;
+  --info-soft: #e9f0fb;
+
+  /* Booking status palette (always paired with a text label) */
+  --status-pending: #b7791f;
+  --status-confirmed: #2f5fc4;
+  --status-paid: #15803d;
+  --status-progress: #6d4fc2;
+  --status-completed: #4b5563;
+  --status-cancelled: #9ca3af;
+  --status-noshow: #be3455;
+  --status-maintenance: #78716c;
+  --status-unavailable: #a8a29e;
+  --status-hold: #0e7490;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+
+  --shadow-xs: 0 1px 1px rgb(16 17 19 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(16 17 19 / 0.05), 0 1px 1px rgb(16 17 19 / 0.03);
+  --shadow-md: 0 1px 2px rgb(16 17 19 / 0.04), 0 8px 24px -12px rgb(16 17 19 / 0.14);
+  --shadow-lg: 0 2px 4px rgb(16 17 19 / 0.04), 0 24px 48px -20px rgb(16 17 19 / 0.22);
+
+  --header-height: 68px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-noto-sans), var(--font-noto-georgian), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-graphite: var(--graphite);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --color-status-pending: var(--status-pending);
+  --color-status-confirmed: var(--status-confirmed);
+  --color-status-paid: var(--status-paid);
+  --color-status-progress: var(--status-progress);
+  --color-status-completed: var(--status-completed);
+  --color-status-cancelled: var(--status-cancelled);
+  --color-status-noshow: var(--status-noshow);
+  --color-status-maintenance: var(--status-maintenance);
+  --color-status-unavailable: var(--status-unavailable);
+  --color-status-hold: var(--status-hold);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-lg);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --ease-out: var(--ease-out);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-height) + 16px);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'kern', 'liga';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  :lang(ka) h1,
+  :lang(ka) h2,
+  :lang(ka) h3 {
+    letter-spacing: 0;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  input[type='number']::-webkit-inner-spin-button {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 24px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 32px;
+    }
+  }
+  /* Small uppercase labels — never uppercase Georgian (would render as Mtavruli). */
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  :lang(ka) .eyebrow {
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 13px;
+  }
+  .prose-legal h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    color: var(--muted-foreground);
+    line-height: 1.75;
+  }
+  .prose-legal blockquote {
+    border-left: 3px solid var(--border-strong);
+    background: var(--surface);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    margin: 0 0 1.5rem;
+  }
+  .stripes {
+    background-image: repeating-linear-gradient(-45deg, transparent 0 6px, rgb(0 0 0 / 0.06) 6px 12px);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

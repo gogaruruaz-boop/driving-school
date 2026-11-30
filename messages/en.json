@@ -1,0 +1,876 @@
+{
+  "meta": {
+    "defaultTitle": "Practical driving lessons",
+    "defaultDescription": "Book practical driving lessons online: Stage 1 on the training course, Stage 2 in the city and mock exams. Manual and automatic cars, real-time availability.",
+    "pages": {
+      "home": {
+        "title": "Practical driving lessons — book online",
+        "description": "Stage 1, Stage 2 and mock practical exams with manual and automatic cars. Choose the car, instructor and time with real-time availability."
+      },
+      "vehicles": {
+        "title": "Vehicles",
+        "description": "Our training fleet: manual and automatic cars, each bookable individually with live availability."
+      },
+      "vehicle": {
+        "title": "{name} #{code} — {transmission}",
+        "description": "Book practical driving lessons in the {name} ({transmission}). See prices, assigned instructors and available times."
+      },
+      "stage1": {
+        "title": "Stage 1 — training course practice",
+        "description": "Practise core driving skills on a closed training course: starting, manoeuvres, reversing and parking."
+      },
+      "stage2": {
+        "title": "Stage 2 — city driving practice",
+        "description": "Practical city driving lessons in real traffic with an instructor's assessment after every lesson."
+      },
+      "mockExam": {
+        "title": "Mock practical exam",
+        "description": "Practise the exam format with a detailed instructor assessment. Not an official government examination."
+      },
+      "pricing": {
+        "title": "Prices",
+        "description": "Transparent prices for individual practical lessons and lesson packages in Georgian Lari."
+      },
+      "packages": {
+        "title": "Lesson packages",
+        "description": "Prepaid practical lesson packages with a lower price per lesson."
+      },
+      "instructors": {
+        "title": "Instructors",
+        "description": "Meet our driving instructors and book a lesson with the instructor of your choice."
+      },
+      "about": {
+        "title": "About the school",
+        "description": "A driving school focused exclusively on practical lessons."
+      },
+      "faq": {
+        "title": "Frequently asked questions",
+        "description": "Answers about booking, payment, cancellation, Stage 1, Stage 2 and mock exams."
+      },
+      "contacts": {
+        "title": "Contacts",
+        "description": "Contact details and training locations."
+      },
+      "booking": {
+        "title": "Book a lesson",
+        "description": "Choose the transmission, lesson type, car, instructor and time. No registration needed."
+      },
+      "manage": {
+        "title": "Manage booking",
+        "description": "View, reschedule or cancel your booking."
+      },
+      "confirmation": {
+        "title": "Booking confirmed",
+        "description": "Your booking details."
+      },
+      "payment": {
+        "title": "Payment",
+        "description": "Payment status."
+      },
+      "terms": {
+        "title": "Terms and conditions",
+        "description": "Terms and conditions of the driving school."
+      },
+      "privacy": {
+        "title": "Privacy policy",
+        "description": "How we process personal data."
+      },
+      "cancellation": {
+        "title": "Cancellation policy",
+        "description": "Rules for cancelling and rescheduling lessons."
+      },
+      "login": {
+        "title": "Sign in",
+        "description": "Sign in to your account."
+      },
+      "register": {
+        "title": "Create an account",
+        "description": "Create an account to manage your lessons and progress."
+      },
+      "forgot": {
+        "title": "Reset password",
+        "description": "Reset your password."
+      },
+      "reset": {
+        "title": "Set a new password",
+        "description": "Set a new password."
+      },
+      "mfa": {
+        "title": "Two-step verification",
+        "description": "Enter your verification code."
+      },
+      "account": {
+        "title": "My account",
+        "description": "Your lessons, progress and payments."
+      },
+      "instructorPortal": {
+        "title": "Instructor",
+        "description": "Instructor workspace."
+      },
+      "admin": {
+        "title": "Administration",
+        "description": "Business management."
+      },
+      "giftCertificates": {
+        "title": "Gift certificates",
+        "description": "Gift practical driving lessons."
+      },
+      "review": {
+        "title": "Review your lesson",
+        "description": "Share feedback about your lesson."
+      },
+      "waitlistOffer": {
+        "title": "Available time",
+        "description": "A time from the waiting list."
+      },
+      "checkin": {
+        "title": "Check-in",
+        "description": "Lesson attendance."
+      },
+      "offer": {
+        "title": "{title}",
+        "description": "{description}"
+      }
+    }
+  },
+  "common": {
+    "myAccount": "My account",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "bookLesson": "Book a lesson",
+    "book": "Book",
+    "details": "Details",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "skipToContent": "Skip to content",
+    "fromPrice": "Lessons from",
+    "from": "from",
+    "demo": "Demo",
+    "min": "min",
+    "lesson": "lesson",
+    "seeAll": "See all",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "all": "All",
+    "continue": "Continue",
+    "back": "Back",
+    "cancel": "Cancel",
+    "remove": "Remove",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "loading": "Loading…",
+    "search": "Search",
+    "optional": "optional",
+    "timezone": "GMT+4",
+    "apply": "Apply",
+    "actions": "Actions",
+    "view": "View",
+    "add": "Add",
+    "create": "Create",
+    "export": "Export CSV",
+    "print": "Print",
+    "notes": "Notes",
+    "status": "Status",
+    "date": "Date",
+    "time": "Time",
+    "total": "Total",
+    "none": "—",
+    "previous": "Previous",
+    "next": "Next",
+    "open": "Open",
+    "copy": "Copy",
+    "copied": "Copied",
+    "filter": "Filter",
+    "reset": "Reset",
+    "showAll": "Show all",
+    "previewMode": "Preview mode — unpublished drafts are shown.",
+    "previewManage": "Manage content"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "vehicles": "Vehicles",
+    "stage1": "Stage 1",
+    "stage2": "Stage 2",
+    "mockExam": "Mock exam",
+    "pricing": "Prices",
+    "instructors": "Instructors",
+    "contacts": "Contacts",
+    "packages": "Packages",
+    "faq": "FAQ",
+    "about": "About us",
+    "manageBooking": "Manage booking",
+    "booking": "Book a lesson",
+    "account": "My account",
+    "giftCertificates": "Gift certificates",
+    "terms": "Terms and conditions",
+    "privacy": "Privacy policy",
+    "cancellation": "Cancellation policy"
+  },
+  "footer": {
+    "tagline": "Practical driving lessons on the training course and in the city. Real-time availability and online booking.",
+    "services": "Lessons",
+    "school": "School",
+    "booking": "Booking",
+    "legal": "Legal",
+    "rights": "All rights reserved."
+  },
+  "demo": {
+    "banner": "Demonstration content: prices, instructors, locations and texts are placeholders until the school publishes its real information."
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "We use essential cookies to run the site. With your permission we also use analytics to improve the booking experience.",
+    "policy": "Privacy policy",
+    "accept": "Allow analytics",
+    "necessaryOnly": "Essential only"
+  },
+  "search": {
+    "label": "Find a lesson time",
+    "transmission": "Transmission",
+    "lesson": "Lesson",
+    "date": "Date",
+    "dateHint": "Optional. Leave empty to see the first available days.",
+    "time": "Time",
+    "anyTime": "Any time",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "submit": "Find a time"
+  },
+  "transmission": {
+    "manual": "Manual",
+    "automatic": "Automatic"
+  },
+  "availability": {
+    "none": "No free times in the next weeks",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "next": "Next available"
+  },
+  "services": {
+    "closedCourse": "Training course",
+    "city": "City"
+  },
+  "packages": {
+    "lessons": "{count} × {minutes}-minute lessons",
+    "perLesson": "{price} per lesson",
+    "saving": "You save {amount} compared to single lessons",
+    "validity": "Valid for {days} days",
+    "choose": "View package",
+    "eyebrow": "Packages",
+    "title": "Lesson packages",
+    "description": "Prepay several lessons and pay less per lesson. Book each lesson whenever it suits you.",
+    "emptyTitle": "No packages are available right now",
+    "emptyText": "Individual lessons can be booked at any time.",
+    "lessonsLabel": "Lessons",
+    "perLessonLabel": "Per lesson",
+    "validityLabel": "Valid",
+    "savingLabel": "Saving",
+    "days": "{count} days",
+    "buy": "Buy package",
+    "buyNote": "Packages are linked to your account so you can book lessons from your balance."
+  },
+  "instructors": {
+    "transmissions": "Transmission",
+    "languages": "Languages",
+    "vehicles": "Cars",
+    "bookWith": "Book with this instructor",
+    "eyebrow": "Team",
+    "title": "Instructors",
+    "description": "Choose a specific instructor or let us assign the first available one.",
+    "emptyTitle": "Instructor profiles will be published soon"
+  },
+  "reviews": {
+    "emptyTitle": "No reviews yet",
+    "emptyText": "Reviews from students who completed lessons will appear here after moderation. We never publish invented reviews.",
+    "basedOn": "Based on {count, plural, one {# verified review} other {# verified reviews}}",
+    "verifiedNote": "Only students with a completed lesson can leave a review.",
+    "formTitle": "How was your lesson?",
+    "instructorRating": "Instructor",
+    "cleanlinessRating": "Vehicle cleanliness",
+    "overallRating": "Overall experience",
+    "comment": "Your feedback",
+    "commentPlaceholder": "What went well? What could be better?",
+    "displayName": "Name shown with the review",
+    "submit": "Send review",
+    "thanksTitle": "Thank you for your feedback",
+    "thanksText": "Your review will be published after moderation.",
+    "notEligible": "Reviews can be left only for completed lessons.",
+    "alreadyReviewed": "You have already reviewed this lesson.",
+    "report": "Report review",
+    "reported": "Thank you. The review will be checked."
+  },
+  "locations": {
+    "closedCourse": "Closed training course",
+    "city": "City lessons",
+    "office": "Office",
+    "openMap": "Open map"
+  },
+  "contacts": {
+    "phone": "Phone",
+    "email": "E-mail",
+    "address": "Address",
+    "hours": "Working hours",
+    "notConfiguredTitle": "Contact details will be published soon",
+    "notConfiguredText": "You can already book lessons online — confirmation arrives by SMS.",
+    "eyebrow": "Contacts",
+    "title": "Get in touch",
+    "description": "Questions about lessons or your booking? Contact us or book online.",
+    "locationsTitle": "Training locations"
+  },
+  "how": {
+    "step1": {
+      "title": "Choose the lesson",
+      "text": "Manual or automatic, Stage 1, Stage 2 or a mock exam."
+    },
+    "step2": {
+      "title": "Pick a car and time",
+      "text": "See real availability of every car and instructor."
+    },
+    "step3": {
+      "title": "Leave your details",
+      "text": "Just a name and phone number — no registration needed."
+    },
+    "step4": {
+      "title": "Get a confirmation",
+      "text": "SMS confirmation with a link to manage your booking."
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Practical driving lessons",
+      "fallbackTitle": "Practical driving lessons, booked in minutes",
+      "points": {
+        "realtime": "Real-time availability",
+        "choose": "Choose your car and instructor",
+        "guest": "Book without registration",
+        "cancel": "Free cancellation up to {hours} h before"
+      }
+    },
+    "fleet": {
+      "eyebrow": "Fleet",
+      "title": "Choose your car",
+      "description": "Every car is booked individually — including the two identical automatic Volkswagen Jettas."
+    },
+    "earliest": {
+      "eyebrow": "Earliest lesson",
+      "title": "Next free times",
+      "text": "The nearest bookable lessons right now.",
+      "none": "No free times in the next weeks.",
+      "book": "Book this time"
+    },
+    "services": {
+      "eyebrow": "Lessons",
+      "title": "From the training course to the city",
+      "description": "Practical lessons only — step by step towards the practical exam."
+    },
+    "packages": {
+      "eyebrow": "Packages",
+      "title": "Save with a package",
+      "description": "Prepaid lessons with a lower price per lesson."
+    },
+    "instructors": {
+      "eyebrow": "Instructors",
+      "title": "Your instructors",
+      "description": "Book a specific instructor or the first available one."
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Booking takes about a minute"
+    },
+    "reviews": {
+      "eyebrow": "Reviews",
+      "title": "Verified student reviews"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions and answers"
+    },
+    "locations": {
+      "eyebrow": "Locations",
+      "title": "Where lessons take place"
+    },
+    "contact": {
+      "eyebrow": "Contacts",
+      "title": "Ready to start?",
+      "fromPrice": "Lessons from {price}"
+    }
+  },
+  "vehicles": {
+    "stages": "Lessons",
+    "duration": "Duration",
+    "eyebrow": "Fleet",
+    "title": "Vehicles",
+    "description": "Manual and automatic cars. Every car is booked individually with its own schedule.",
+    "filters": "Filters",
+    "maxPrice": "Max price, ₾",
+    "sort": "Sort",
+    "sortAvailability": "Earliest availability",
+    "sortPriceAsc": "Price: low to high",
+    "sortPriceDesc": "Price: high to low",
+    "availableSoon": "Available within 7 days",
+    "apply": "Apply",
+    "results": "{count, plural, =0 {No cars match} one {# car} other {# cars}}",
+    "emptyTitle": "No cars match these filters",
+    "emptyText": "Try another date or time of day, or join the waiting list in the booking form.",
+    "reset": "Reset filters",
+    "fuel": {
+      "petrol": "Petrol",
+      "diesel": "Diesel",
+      "hybrid": "Hybrid",
+      "electric": "Electric",
+      "lpg": "LPG",
+      "cng": "CNG"
+    },
+    "spec": {
+      "brand": "Make",
+      "model": "Model",
+      "year": "Year",
+      "notSpecified": "Not specified",
+      "transmission": "Transmission",
+      "fuel": "Fuel",
+      "seats": "Seats",
+      "color": "Colour",
+      "plate": "Licence plate",
+      "code": "Vehicle ID"
+    },
+    "bookThis": "Book this car",
+    "specsTitle": "Specifications",
+    "servicesTitle": "Lessons and prices",
+    "availabilityTitle": "Availability",
+    "availabilityText": "Free times for this car. Pick a time to continue booking.",
+    "notBookable": "This car is not available for online booking at the moment.",
+    "instructorsTitle": "Instructors for this car",
+    "lessonType": "Lesson type"
+  },
+  "servicePage": {
+    "closedCourse": "Training course",
+    "city": "City",
+    "aboutTitle": "About the lesson",
+    "highlights": {
+      "stage1": [
+        "Closed course without traffic",
+        "Starting, stopping and steering",
+        "Reversing and parking",
+        "Hill starts",
+        "Your own pace",
+        "Instructor feedback after each lesson"
+      ],
+      "stage2": [
+        "Real city traffic",
+        "Intersections and roundabouts",
+        "Lane changes and positioning",
+        "Parking in town",
+        "Road awareness",
+        "Recommendations for the next lesson"
+      ],
+      "mock_exam": [
+        "Exam-style route and tasks",
+        "Mistakes recorded by criteria",
+        "Overall assessment",
+        "Recommended follow-up lessons",
+        "Results saved in your account",
+        "Configurable duration"
+      ]
+    },
+    "mockDisclaimerTitle": "Not an official exam",
+    "mockDisclaimer": "A mock exam is a practice assessment by your instructor. Its result is not an official government examination result and does not guarantee the outcome of the real exam.",
+    "pricesTitle": "Prices",
+    "locationLabel": "Location",
+    "vehiclesTitle": "Available cars",
+    "packagesTitle": "Packages for this lesson type",
+    "faqTitle": "Questions"
+  },
+  "pricing": {
+    "eyebrow": "Prices",
+    "title": "Clear prices, no surprises",
+    "description": "All prices are in Georgian Lari (₾). The final price, including any discount, is always shown before you confirm.",
+    "individualTitle": "Individual lessons",
+    "individualText": "Pay for each lesson separately — on site or online.",
+    "lessonType": "Lesson",
+    "duration": "Duration",
+    "transmission": "Transmission",
+    "price": "Price",
+    "both": "Manual and automatic",
+    "transparent": "Free cancellation up to {hours} hours before the lesson. No hidden fees.",
+    "packagesTitle": "Packages",
+    "packagesText": "Prepay several lessons for a lower price per lesson.",
+    "ctaTitle": "Check free times now",
+    "ctaText": "Real-time availability of every car and instructor."
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "Practical lessons — nothing else",
+    "vehicles": "Cars in the fleet",
+    "instructors": "Instructors",
+    "transmissions": "Transmissions",
+    "transmissionsValue": "Manual and automatic",
+    "howTitle": "How booking works"
+  },
+  "faqPage": {
+    "eyebrow": "FAQ",
+    "title": "Frequently asked questions",
+    "description": "Can’t find an answer? Contact us — we are happy to help."
+  },
+  "legal": {
+    "updated": "Version {version}, updated {date}"
+  },
+  "booking": {
+    "eyebrow": "Online booking",
+    "title": "Book a practical lesson",
+    "intro": "Choose the lesson, car and time. Registration is not required.",
+    "progress": "Booking progress",
+    "steps": {
+      "lesson": "Lesson",
+      "time": "Date & time",
+      "details": "Details",
+      "review": "Confirm"
+    },
+    "transmissionTitle": "Transmission",
+    "serviceTitle": "Lesson type",
+    "vehicleTitle": "Car",
+    "anyVehicle": "Any available car",
+    "anyVehicleHint": "Shows the most free times",
+    "instructorTitle": "Instructor",
+    "anyInstructor": "Any available instructor",
+    "anyInstructorHint": "We assign a suitable instructor",
+    "durationTitle": "Duration",
+    "multiLessons": "Book several lessons (up to {max})",
+    "repeatWeekly": "Repeat weekly",
+    "noRepeat": "Once",
+    "weeks": "{count, plural, one {# week} other {# weeks}}",
+    "selectedLessons": "Selected lessons",
+    "someUnavailable": "Some times are no longer available",
+    "unavailable": "taken",
+    "sameTimeOtherVehicle": "Same time, another car",
+    "continueWithHeld": "Continue with {count, plural, one {# lesson} other {# lessons}}",
+    "detailsTitle": "Your details",
+    "detailsSignedIn": "We filled in the details from your account.",
+    "detailsGuest": "We only need your name and phone number. You can create an account after booking.",
+    "fields": {
+      "fullName": "Full name",
+      "phone": "Phone number",
+      "phoneHint": "The confirmation will be sent by SMS",
+      "email": "E-mail",
+      "emailHint": "Optional — for a copy of the confirmation",
+      "referral": "Referral code",
+      "referralHint": "Optional — if a friend invited you",
+      "notes": "Comment for the instructor",
+      "notesPlaceholder": "Optional — e.g. your experience so far"
+    },
+    "reviewTitle": "Check your booking",
+    "promoTitle": "Promo code",
+    "promoPlaceholder": "Enter code",
+    "apply": "Apply",
+    "promoApplied": "Code {code} applied",
+    "usePoints": "Use loyalty points ({points} available)",
+    "paymentTitle": "Payment method",
+    "pay": {
+      "onSite": "Pay on site",
+      "onSiteHint": "Cash or card before the lesson",
+      "online": "Pay online by card",
+      "onlineHint": "Secure payment page of the bank",
+      "testMode": "Test mode",
+      "package": "Use my lesson package",
+      "packageHint": "Deducted from your package balance",
+      "gift": "Gift certificate",
+      "giftHint": "Any remaining amount is paid on site",
+      "giftCode": "Certificate code",
+      "depositOnly": "Pay only a {percent}% deposit now ({amount}), the rest on site"
+    },
+    "acceptTerms": "I agree to the <terms>terms and conditions</terms>, <cancellation>cancellation policy</cancellation> and <privacy>privacy policy</privacy>.",
+    "marketingConsent": "I would like to receive occasional offers (optional)",
+    "cancellationNote": "Free cancellation up to {hours} hours before the lesson using the link in your confirmation.",
+    "payAndConfirm": "Continue to payment",
+    "confirm": "Confirm booking",
+    "summary": "Your booking",
+    "summaryRows": {
+      "transmission": "Transmission",
+      "lesson": "Lesson",
+      "vehicle": "Car",
+      "instructor": "Instructor",
+      "duration": "Duration",
+      "lessons": "Lessons"
+    },
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "total": "Total",
+    "estimate": "Estimated price",
+    "reservedUntil": "Reserved for you until {time}",
+    "priceNote": "The final price, including discounts, is shown before you confirm. Times are in Tbilisi time.",
+    "errors": {
+      "pickTime": "Please choose a time."
+    },
+    "calendar": {
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "daysLabel": "Days",
+      "freeTimes": "{count, plural, one {# free time} other {# free times}}",
+      "noFreeTimes": "no free times",
+      "legendAvailable": "Free times available",
+      "pickDay": "Choose a day",
+      "partOfDay": "Time of day",
+      "part": {
+        "any": "All day",
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "evening": "Evening"
+      },
+      "loadError": "Could not load availability. Please try again.",
+      "timesLabel": "Free times",
+      "noSlotsDay": "No free times for this selection on this day.",
+      "joinWaitlist": "Join the waiting list"
+    }
+  },
+  "waitlist": {
+    "title": "Waiting list",
+    "description": "We will let you know if a time becomes free on {date}.",
+    "successTitle": "You are on the waiting list",
+    "successText": "When a suitable time becomes free, we will send you an SMS and reserve it for you for a limited time.",
+    "from": "From",
+    "to": "Until",
+    "name": "Full name",
+    "phone": "Phone number",
+    "note": "A freed time is offered to one person at a time, in order of registration.",
+    "submit": "Join waiting list",
+    "offerTitle": "A time is reserved for you",
+    "offerText": "{date} at {time}. Confirm before {expires}, otherwise it will be offered to the next person.",
+    "accept": "Confirm this time",
+    "decline": "Decline",
+    "offerExpired": "This offer has expired or was already used.",
+    "declined": "Offer declined. Thank you for letting us know.",
+    "offerAccept": "Accept this time",
+    "offerDecline": "Decline",
+    "offerDeclined": "You declined the offer. The time will be offered to the next customer.",
+    "offerValidUntil": "The time is reserved for you until {time}.",
+    "offerAlreadyAccepted": "This offer has already been accepted.",
+    "offerBookOther": "Choose another time"
+  },
+  "manage": {
+    "eyebrow": "Your booking",
+    "title": "Manage booking",
+    "awaitingPaymentTitle": "Waiting for payment confirmation",
+    "pendingTitle": "Booking request received",
+    "confirmedTitle": "Your booking is confirmed",
+    "confirmedText": "Thank you{name, select, other {, {name}}}. We sent the details by SMS. Keep this page — you can manage your booking from here.",
+    "linkNote": "Anyone with this link can manage the booking. Do not share it.",
+    "service": "Lesson",
+    "vehicle": "Car",
+    "instructor": "Instructor",
+    "location": "Location",
+    "openMap": "Open map",
+    "payment": "Payment",
+    "methods": {
+      "on_site": "On site",
+      "online": "Online",
+      "package": "Lesson package",
+      "gift_certificate": "Gift certificate"
+    },
+    "paidPart": "{amount} paid",
+    "googleCalendar": "Google Calendar",
+    "appleCalendar": "Apple / Outlook (.ics)",
+    "tooLateToCancel": "Online cancellation is possible up to {hours} hours before the lesson. Please contact the school.",
+    "leaveReview": "Review this lesson",
+    "qrCaption": "Show this code to your instructor",
+    "createAccountTitle": "Create an account",
+    "createAccountText": "Track your lessons, progress and payments in one place.",
+    "createAccount": "Create account",
+    "bookMoreTitle": "Book the next lesson",
+    "bookMoreText": "Same lesson type and preferences, new time.",
+    "timezoneNote": "All times are in Tbilisi time.",
+    "reschedule": "Reschedule",
+    "rescheduleTitle": "Choose a new time",
+    "rescheduleText": "Only free times are shown.",
+    "rescheduled": "Booking rescheduled",
+    "confirmReschedule": "Move booking",
+    "cancel": "Cancel lesson",
+    "cancelTitle": "Cancel this lesson?",
+    "cancelText": "The time will be released for other students.",
+    "cancelLateText": "This is a late cancellation according to the cancellation policy.",
+    "confirmCancel": "Cancel lesson",
+    "keep": "Keep booking",
+    "cancelled": "Lesson cancelled",
+    "reasonPlaceholder": "Reason (optional)",
+    "lookupTitle": "Find your booking",
+    "lookupText": "Enter your booking reference and phone number. We will send the management link by SMS.",
+    "reference": "Booking reference",
+    "referenceHint": "For example DS-7K3M9Q — it is in your confirmation SMS",
+    "phone": "Phone number",
+    "sendLink": "Send link",
+    "linkSent": "If the details match a booking, the link has been sent to your phone."
+  },
+  "payment": {
+    "pendingTitle": "Confirming your payment",
+    "pendingText": "This usually takes a few seconds. The page updates automatically.",
+    "failedTitle": "Payment was not completed",
+    "failedText": "No money was taken. Your time stays reserved for a short while — you can try again or choose payment on site.",
+    "tryAgain": "Back to booking",
+    "contact": "Contact us",
+    "testModeLabel": "TEST MODE — no real payment",
+    "testTitle": "Test payment",
+    "testText": "Online payments are in test mode until the bank merchant credentials are configured. This page never charges a card.",
+    "reference": "Reference",
+    "amount": "Amount",
+    "status": "Status",
+    "simulateSuccess": "Simulate successful payment",
+    "simulateFailure": "Simulate failed payment",
+    "successTitle": "Payment received",
+    "testNotice": "Test mode — no money was charged.",
+    "packageActivated": "Your package is active. The balance is shown in your account.",
+    "giftIssued": "Your certificate is ready. Its code:",
+    "giftKeep": "Keep this code — it is needed to use the certificate.",
+    "toAccount": "Go to my account",
+    "bookNow": "Book a lesson"
+  },
+  "status": {
+    "hold": "Reserved",
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "paid": "Paid",
+    "in_progress": "In progress",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "no_show": "No-show",
+    "expired": "Expired",
+    "maintenance": "Maintenance",
+    "unavailable": "Unavailable",
+    "payment": {
+      "unpaid": "Unpaid",
+      "partially_paid": "Partially paid",
+      "paid": "Paid",
+      "refunded": "Refunded",
+      "partially_refunded": "Partially refunded"
+    }
+  },
+  "errors": {
+    "unexpected": "Something went wrong. Please try again.",
+    "validation": "Please check the highlighted fields.",
+    "rate_limited": "Too many attempts. Please wait a moment and try again.",
+    "unauthenticated": "Please sign in.",
+    "forbidden": "You do not have access to this action.",
+    "mfa_required": "Two-step verification is required.",
+    "not_found": "Not found.",
+    "no_slots_selected": "Please choose at least one time.",
+    "slot_taken": "Sorry, this time was just booked by someone else. Please choose another time.",
+    "slot_unavailable": "This time is not available. Please choose another time.",
+    "slot_too_soon": "This time is too close to now. Please choose a later time.",
+    "checkout_not_found": "Your reservation has expired. Please choose the time again.",
+    "daily_limit": "You can book at most {max} lessons per day.",
+    "too_many_lessons": "You can book at most {max} lessons at once.",
+    "invalid_duration": "This duration is not available for the selected lesson.",
+    "promo_invalid": "This promo code is not valid.",
+    "promo_expired": "This promo code has expired.",
+    "promo_used_up": "This promo code has already been used.",
+    "promo_not_eligible": "This promo code does not apply to this booking.",
+    "payment_method_unavailable": "This payment method is not available.",
+    "payment_provider_error": "The payment page could not be opened. Please try again or choose payment on site.",
+    "package_unavailable": "No suitable active package with enough lessons.",
+    "gift_invalid": "The gift certificate is not valid or has no balance.",
+    "booking_not_found": "Booking not found.",
+    "booking_not_cancellable": "This booking can no longer be cancelled.",
+    "cancel_not_allowed": "Online cancellation is disabled. Please contact the school.",
+    "cancel_too_late": "Online cancellation is possible up to {hours} hours before the lesson.",
+    "booking_not_reschedulable": "This booking can no longer be rescheduled.",
+    "reschedule_not_allowed": "Online rescheduling is disabled. Please contact the school.",
+    "reschedule_too_late": "Rescheduling is possible up to {hours} hours before the lesson.",
+    "reschedule_limit": "This booking has already been rescheduled the maximum number of times ({max}).",
+    "resource_unavailable": "The selected car or instructor is not available at this time.",
+    "invalid_status_transition": "This status change is not possible.",
+    "checkin_too_early": "It is too early to start this lesson.",
+    "lesson_not_started": "The lesson has not started yet.",
+    "payment_not_found": "Payment not found.",
+    "payment_not_refundable": "This payment cannot be refunded.",
+    "invalid_amount": "Invalid amount.",
+    "refund_failed": "The refund failed at the payment provider.",
+    "waitlist_disabled": "The waiting list is not available.",
+    "waitlist_range_too_short": "The time range is shorter than the lesson.",
+    "waitlist_date_past": "Please choose a future date.",
+    "waitlist_duplicate": "You are already on the waiting list for this day.",
+    "waitlist_not_found": "Waiting list entry not found.",
+    "offer_not_found": "Offer not found.",
+    "offer_expired": "This offer has expired.",
+    "invalid_credentials": "Incorrect e-mail or password.",
+    "locked": "Too many attempts. The account is temporarily locked — try again in 15 minutes.",
+    "email_taken": "An account with this e-mail already exists.",
+    "weak_password": "The password must have at least 10 characters including letters and digits.",
+    "email_not_confirmed": "Please confirm your e-mail first.",
+    "unavailable": "The service is temporarily unavailable.",
+    "invalid_code": "Invalid verification code.",
+    "invalid_token": "The link is invalid or has expired.",
+    "conflict": "A record with these details already exists.",
+    "in_use": "This item is in use and cannot be deleted.",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page may have been moved or no longer exists.",
+    "home": "Home page",
+    "book": "Book a lesson",
+    "pageErrorTitle": "Something went wrong",
+    "pageErrorText": "Please try again. If the problem persists, contact the school.",
+    "retry": "Try again",
+    "forbiddenTitle": "Access denied",
+    "forbiddenText": "Your account does not have access to this page.",
+    "date_in_past": "Date is in the past.",
+    "feedback_not_available": "Feedback can be added only to a lesson that has started or finished.",
+    "invalid_file": "This file type or size is not allowed.",
+    "not_mock_exam": "This lesson is not a mock exam.",
+    "review_exists": "A review for this lesson has already been submitted.",
+    "review_not_eligible": "You can review a lesson only after it has been completed."
+  },
+  "validation": {
+    "name": "Please enter your full name.",
+    "phone": "Please enter a valid phone number.",
+    "email": "Please enter a valid e-mail address.",
+    "terms": "Please accept the terms to continue.",
+    "required": "This field is required.",
+    "password": "At least 10 characters including letters and digits.",
+    "passwordMismatch": "Passwords do not match.",
+    "invalid": "Invalid value."
+  },
+  "gift": {
+    "eyebrow": "Gift certificate",
+    "title": "Give driving lessons as a gift",
+    "description": "The certificate can be used for any lesson or package and is valid for one year.",
+    "buyTitle": "Buy a certificate",
+    "amount": "Amount",
+    "yourName": "Your name",
+    "yourPhone": "Your phone",
+    "yourEmail": "Your e-mail",
+    "recipient": "Recipient's name",
+    "message": "Message",
+    "buy": "Continue to payment",
+    "offlineOnly": "Online purchase is not available yet. Certificates can be bought at the office.",
+    "checkTitle": "Check balance",
+    "checkText": "Enter the certificate code.",
+    "code": "Certificate code",
+    "check": "Check",
+    "balance": "Balance: {amount}",
+    "validUntil": "valid until {date}",
+    "rule1": "Enter the code when paying for a booking.",
+    "rule2": "Any unused balance stays on the certificate until it expires.",
+    "rule3": "Certificates cannot be exchanged for cash.",
+    "statuses": {
+      "pending_payment": "Awaiting payment",
+      "active": "Active",
+      "redeemed": "Fully used",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    }
+  },
+  "offers": {
+    "book": "Book now",
+    "validUntil": "The offer is valid until {date}.",
+    "ended": "This offer has ended.",
+    "codesTitle": "Promo code",
+    "percentOff": "{value}% off",
+    "amountOff": "{amount} off",
+    "firstBooking": "first booking only",
+    "until": "until {date}",
+    "termsNote": "The code is filled in automatically when you book. The final discount is shown before payment."
+  }
+}
