@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHero } from '@/components/site/section';
 import { Markdown } from '@/components/site/markdown';
 import { getLegalDocument } from '@/server/catalog';
+import { isPreviewMode } from '@/server/content';
 import { pageMetadata } from '@/lib/seo';
 import { t18n } from '@/lib/i18n-text';
 import { formatDate } from '@/lib/time';
@@ -20,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('legal');
-  const doc = await getLegalDocument('terms');
+  const doc = await getLegalDocument('terms', await isPreviewMode());
   if (!doc) notFound();
   return (
     <>

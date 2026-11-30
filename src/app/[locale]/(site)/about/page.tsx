@@ -7,6 +7,7 @@ import { Markdown } from '@/components/site/markdown';
 import { HowItWorks } from '@/components/site/blocks';
 import { getContent, getPublicVehicles, getPublicInstructors } from '@/server/catalog';
 import { t18n } from '@/lib/i18n-text';
+import { isPreviewMode } from '@/server/content';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,7 +20,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('about');
-  const [content, vehicles, instructors] = await Promise.all([getContent(['about.body']), getPublicVehicles(), getPublicInstructors()]);
+  const [content, vehicles, instructors] = await Promise.all([isPreviewMode().then((pv) => getContent(['about.body'], pv)), getPublicVehicles(), getPublicInstructors()]);
   return (
     <>
       <PageHero eyebrow={t('eyebrow')} title={t('title')} />

@@ -35,8 +35,9 @@ export interface StudentContact {
 
 /**
  * Finds a student by linked profile or phone number, or creates one.
- * Existing records are never overwritten with guest-provided names (prevents tampering);
- * missing fields are filled in.
+ * Existing records are never overwritten with guest-provided names (prevents tampering), and an
+ * existing phone-number record is never linked to an account here: linking requires proof of
+ * ownership (the booking's secure management link) — see linkStudentByManageToken().
  */
 export async function findOrCreateStudent(db: Queryable, c: StudentContact): Promise<{ id: string; created: boolean }> {
   if (c.profileId) {
@@ -48,12 +49,7 @@ export async function findOrCreateStudent(db: Queryable, c: StudentContact): Pro
   `;
   if (byPhone.length) {
     const s = byPhone[0];
-    await db`
-      update students set
-        email = coalesce(email, ${c.email ?? null}),
-        profile_id = coalesce(profile_id, ${c.profileId ?? null})
-      where id = ${s.id}
-    `;
+    await db`update students set email = coalesce(email, ${c.email ?? null}) where id = ${s.id}`;
     return { id: s.id, created: false };
   }
   const rows = await db<{ id: string }[]>`
@@ -77,4 +73,18 @@ export async function findDuplicateCandidates(db: Queryable, studentId: string) 
         or regexp_replace(lower(s.full_name), '\\s+', ' ', 'g') = regexp_replace(lower(me.full_name), '\\s+', ' ', 'g'))
     limit 20
   `;
+}
+
+/** Links the student behind a booking-management token to an account (proof of ownership = the token). */
+export async function linkStudentByManageToken(db: Queryable, manageTokenHash: string, profileId: string): Promise<string | null> {
+  const rows = await db<{ student_id: string }[]>`
+    select b.student_id from bookings b join students s on s.id = b.student_id
+    where b.manage_token_hash = ${manageTokenHash} and s.profile_id is null and s.anonymized_at is null
+    limit 1
+  `;
+  if (!rows.length) return null;
+  const existing = await db`select 1 from students where profile_id = ${profileId}`;
+  if (existing.length) return null;
+  await db`update students set profile_id = ${profileId} where id = ${rows[0].student_id}`;
+  return rows[0].student_id;
 }

@@ -248,11 +248,13 @@ export const getContent = cache(async (keys: string[], preview = false) => {
   return Object.fromEntries(rows.map((r) => [r.key, preview && r.draft_value ? r.draft_value : r.value])) as Record<string, I18nText>;
 });
 
-export const getLegalDocument = cache(async (key: string) => {
-  const rows = await sql<{ title: I18nText; body: I18nText; is_template: boolean; updated_at: Date; version: number }[]>`
-    select title, body, is_template, updated_at, version from legal_documents where key = ${key} and published_at is not null
+export const getLegalDocument = cache(async (key: string, preview = false) => {
+  const rows = await sql<{ title: I18nText; body: I18nText; draft_body: I18nText | null; is_template: boolean; updated_at: Date; version: number }[]>`
+    select title, body, draft_body, is_template, updated_at, version from legal_documents where key = ${key} and published_at is not null
   `;
-  return rows[0] ?? null;
+  const d = rows[0];
+  if (!d) return null;
+  return preview && d.draft_body ? { ...d, body: d.draft_body } : d;
 });
 
 // ---------------------------------------------------------------------------------------------

@@ -3,38 +3,134 @@
     "defaultTitle": "Practical driving lessons",
     "defaultDescription": "Book practical driving lessons online: Stage 1 on the training course, Stage 2 in the city and mock exams. Manual and automatic cars, real-time availability.",
     "pages": {
-      "home": { "title": "Practical driving lessons — book online", "description": "Stage 1, Stage 2 and mock practical exams with manual and automatic cars. Choose the car, instructor and time with real-time availability." },
-      "vehicles": { "title": "Vehicles", "description": "Our training fleet: manual and automatic cars, each bookable individually with live availability." },
-      "vehicle": { "title": "{name} #{code} — {transmission}", "description": "Book practical driving lessons in the {name} ({transmission}). See prices, assigned instructors and available times." },
-      "stage1": { "title": "Stage 1 — training course practice", "description": "Practise core driving skills on a closed training course: starting, manoeuvres, reversing and parking." },
-      "stage2": { "title": "Stage 2 — city driving practice", "description": "Practical city driving lessons in real traffic with an instructor's assessment after every lesson." },
-      "mockExam": { "title": "Mock practical exam", "description": "Practise the exam format with a detailed instructor assessment. Not an official government examination." },
-      "pricing": { "title": "Prices", "description": "Transparent prices for individual practical lessons and lesson packages in Georgian Lari." },
-      "packages": { "title": "Lesson packages", "description": "Prepaid practical lesson packages with a lower price per lesson." },
-      "instructors": { "title": "Instructors", "description": "Meet our driving instructors and book a lesson with the instructor of your choice." },
-      "about": { "title": "About the school", "description": "A driving school focused exclusively on practical lessons." },
-      "faq": { "title": "Frequently asked questions", "description": "Answers about booking, payment, cancellation, Stage 1, Stage 2 and mock exams." },
-      "contacts": { "title": "Contacts", "description": "Contact details and training locations." },
-      "booking": { "title": "Book a lesson", "description": "Choose the transmission, lesson type, car, instructor and time. No registration needed." },
-      "manage": { "title": "Manage booking", "description": "View, reschedule or cancel your booking." },
-      "confirmation": { "title": "Booking confirmed", "description": "Your booking details." },
-      "payment": { "title": "Payment", "description": "Payment status." },
-      "terms": { "title": "Terms and conditions", "description": "Terms and conditions of the driving school." },
-      "privacy": { "title": "Privacy policy", "description": "How we process personal data." },
-      "cancellation": { "title": "Cancellation policy", "description": "Rules for cancelling and rescheduling lessons." },
-      "login": { "title": "Sign in", "description": "Sign in to your account." },
-      "register": { "title": "Create an account", "description": "Create an account to manage your lessons and progress." },
-      "forgot": { "title": "Reset password", "description": "Reset your password." },
-      "reset": { "title": "Set a new password", "description": "Set a new password." },
-      "mfa": { "title": "Two-step verification", "description": "Enter your verification code." },
-      "account": { "title": "My account", "description": "Your lessons, progress and payments." },
-      "instructorPortal": { "title": "Instructor", "description": "Instructor workspace." },
-      "admin": { "title": "Administration", "description": "Business management." },
-      "giftCertificates": { "title": "Gift certificates", "description": "Gift practical driving lessons." },
-      "review": { "title": "Review your lesson", "description": "Share feedback about your lesson." },
-      "waitlistOffer": { "title": "Available time", "description": "A time from the waiting list." },
-      "checkin": { "title": "Check-in", "description": "Lesson attendance." },
-      "offer": { "title": "{title}", "description": "{description}" }
+      "home": {
+        "title": "Practical driving lessons — book online",
+        "description": "Stage 1, Stage 2 and mock practical exams with manual and automatic cars. Choose the car, instructor and time with real-time availability."
+      },
+      "vehicles": {
+        "title": "Vehicles",
+        "description": "Our training fleet: manual and automatic cars, each bookable individually with live availability."
+      },
+      "vehicle": {
+        "title": "{name} #{code} — {transmission}",
+        "description": "Book practical driving lessons in the {name} ({transmission}). See prices, assigned instructors and available times."
+      },
+      "stage1": {
+        "title": "Stage 1 — training course practice",
+        "description": "Practise core driving skills on a closed training course: starting, manoeuvres, reversing and parking."
+      },
+      "stage2": {
+        "title": "Stage 2 — city driving practice",
+        "description": "Practical city driving lessons in real traffic with an instructor's assessment after every lesson."
+      },
+      "mockExam": {
+        "title": "Mock practical exam",
+        "description": "Practise the exam format with a detailed instructor assessment. Not an official government examination."
+      },
+      "pricing": {
+        "title": "Prices",
+        "description": "Transparent prices for individual practical lessons and lesson packages in Georgian Lari."
+      },
+      "packages": {
+        "title": "Lesson packages",
+        "description": "Prepaid practical lesson packages with a lower price per lesson."
+      },
+      "instructors": {
+        "title": "Instructors",
+        "description": "Meet our driving instructors and book a lesson with the instructor of your choice."
+      },
+      "about": {
+        "title": "About the school",
+        "description": "A driving school focused exclusively on practical lessons."
+      },
+      "faq": {
+        "title": "Frequently asked questions",
+        "description": "Answers about booking, payment, cancellation, Stage 1, Stage 2 and mock exams."
+      },
+      "contacts": {
+        "title": "Contacts",
+        "description": "Contact details and training locations."
+      },
+      "booking": {
+        "title": "Book a lesson",
+        "description": "Choose the transmission, lesson type, car, instructor and time. No registration needed."
+      },
+      "manage": {
+        "title": "Manage booking",
+        "description": "View, reschedule or cancel your booking."
+      },
+      "confirmation": {
+        "title": "Booking confirmed",
+        "description": "Your booking details."
+      },
+      "payment": {
+        "title": "Payment",
+        "description": "Payment status."
+      },
+      "terms": {
+        "title": "Terms and conditions",
+        "description": "Terms and conditions of the driving school."
+      },
+      "privacy": {
+        "title": "Privacy policy",
+        "description": "How we process personal data."
+      },
+      "cancellation": {
+        "title": "Cancellation policy",
+        "description": "Rules for cancelling and rescheduling lessons."
+      },
+      "login": {
+        "title": "Sign in",
+        "description": "Sign in to your account."
+      },
+      "register": {
+        "title": "Create an account",
+        "description": "Create an account to manage your lessons and progress."
+      },
+      "forgot": {
+        "title": "Reset password",
+        "description": "Reset your password."
+      },
+      "reset": {
+        "title": "Set a new password",
+        "description": "Set a new password."
+      },
+      "mfa": {
+        "title": "Two-step verification",
+        "description": "Enter your verification code."
+      },
+      "account": {
+        "title": "My account",
+        "description": "Your lessons, progress and payments."
+      },
+      "instructorPortal": {
+        "title": "Instructor",
+        "description": "Instructor workspace."
+      },
+      "admin": {
+        "title": "Administration",
+        "description": "Business management."
+      },
+      "giftCertificates": {
+        "title": "Gift certificates",
+        "description": "Gift practical driving lessons."
+      },
+      "review": {
+        "title": "Review your lesson",
+        "description": "Share feedback about your lesson."
+      },
+      "waitlistOffer": {
+        "title": "Available time",
+        "description": "A time from the waiting list."
+      },
+      "checkin": {
+        "title": "Check-in",
+        "description": "Lesson attendance."
+      },
+      "offer": {
+        "title": "{title}",
+        "description": "{description}"
+      }
     }
   },
   "common": {
@@ -93,7 +189,9 @@
     "copied": "Copied",
     "filter": "Filter",
     "reset": "Reset",
-    "showAll": "Show all"
+    "showAll": "Show all",
+    "previewMode": "Preview mode — unpublished drafts are shown.",
+    "previewManage": "Manage content"
   },
   "nav": {
     "main": "Main navigation",
@@ -228,10 +326,22 @@
     "locationsTitle": "Training locations"
   },
   "how": {
-    "step1": { "title": "Choose the lesson", "text": "Manual or automatic, Stage 1, Stage 2 or a mock exam." },
-    "step2": { "title": "Pick a car and time", "text": "See real availability of every car and instructor." },
-    "step3": { "title": "Leave your details", "text": "Just a name and phone number — no registration needed." },
-    "step4": { "title": "Get a confirmation", "text": "SMS confirmation with a link to manage your booking." }
+    "step1": {
+      "title": "Choose the lesson",
+      "text": "Manual or automatic, Stage 1, Stage 2 or a mock exam."
+    },
+    "step2": {
+      "title": "Pick a car and time",
+      "text": "See real availability of every car and instructor."
+    },
+    "step3": {
+      "title": "Leave your details",
+      "text": "Just a name and phone number — no registration needed."
+    },
+    "step4": {
+      "title": "Get a confirmation",
+      "text": "SMS confirmation with a link to manage your booking."
+    }
   },
   "home": {
     "hero": {
@@ -244,16 +354,54 @@
         "cancel": "Free cancellation up to {hours} h before"
       }
     },
-    "fleet": { "eyebrow": "Fleet", "title": "Choose your car", "description": "Every car is booked individually — including the two identical automatic Volkswagen Jettas." },
-    "earliest": { "eyebrow": "Earliest lesson", "title": "Next free times", "text": "The nearest bookable lessons right now.", "none": "No free times in the next weeks.", "book": "Book this time" },
-    "services": { "eyebrow": "Lessons", "title": "From the training course to the city", "description": "Practical lessons only — step by step towards the practical exam." },
-    "packages": { "eyebrow": "Packages", "title": "Save with a package", "description": "Prepaid lessons with a lower price per lesson." },
-    "instructors": { "eyebrow": "Instructors", "title": "Your instructors", "description": "Book a specific instructor or the first available one." },
-    "how": { "eyebrow": "How it works", "title": "Booking takes about a minute" },
-    "reviews": { "eyebrow": "Reviews", "title": "Verified student reviews" },
-    "faq": { "eyebrow": "FAQ", "title": "Questions and answers" },
-    "locations": { "eyebrow": "Locations", "title": "Where lessons take place" },
-    "contact": { "eyebrow": "Contacts", "title": "Ready to start?", "fromPrice": "Lessons from {price}" }
+    "fleet": {
+      "eyebrow": "Fleet",
+      "title": "Choose your car",
+      "description": "Every car is booked individually — including the two identical automatic Volkswagen Jettas."
+    },
+    "earliest": {
+      "eyebrow": "Earliest lesson",
+      "title": "Next free times",
+      "text": "The nearest bookable lessons right now.",
+      "none": "No free times in the next weeks.",
+      "book": "Book this time"
+    },
+    "services": {
+      "eyebrow": "Lessons",
+      "title": "From the training course to the city",
+      "description": "Practical lessons only — step by step towards the practical exam."
+    },
+    "packages": {
+      "eyebrow": "Packages",
+      "title": "Save with a package",
+      "description": "Prepaid lessons with a lower price per lesson."
+    },
+    "instructors": {
+      "eyebrow": "Instructors",
+      "title": "Your instructors",
+      "description": "Book a specific instructor or the first available one."
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Booking takes about a minute"
+    },
+    "reviews": {
+      "eyebrow": "Reviews",
+      "title": "Verified student reviews"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions and answers"
+    },
+    "locations": {
+      "eyebrow": "Locations",
+      "title": "Where lessons take place"
+    },
+    "contact": {
+      "eyebrow": "Contacts",
+      "title": "Ready to start?",
+      "fromPrice": "Lessons from {price}"
+    }
   },
   "vehicles": {
     "stages": "Lessons",
@@ -273,8 +421,26 @@
     "emptyTitle": "No cars match these filters",
     "emptyText": "Try another date or time of day, or join the waiting list in the booking form.",
     "reset": "Reset filters",
-    "fuel": { "petrol": "Petrol", "diesel": "Diesel", "hybrid": "Hybrid", "electric": "Electric", "lpg": "LPG", "cng": "CNG" },
-    "spec": { "brand": "Make", "model": "Model", "year": "Year", "notSpecified": "Not specified", "transmission": "Transmission", "fuel": "Fuel", "seats": "Seats", "color": "Colour", "plate": "Licence plate", "code": "Vehicle ID" },
+    "fuel": {
+      "petrol": "Petrol",
+      "diesel": "Diesel",
+      "hybrid": "Hybrid",
+      "electric": "Electric",
+      "lpg": "LPG",
+      "cng": "CNG"
+    },
+    "spec": {
+      "brand": "Make",
+      "model": "Model",
+      "year": "Year",
+      "notSpecified": "Not specified",
+      "transmission": "Transmission",
+      "fuel": "Fuel",
+      "seats": "Seats",
+      "color": "Colour",
+      "plate": "Licence plate",
+      "code": "Vehicle ID"
+    },
     "bookThis": "Book this car",
     "specsTitle": "Specifications",
     "servicesTitle": "Lessons and prices",
@@ -289,9 +455,30 @@
     "city": "City",
     "aboutTitle": "About the lesson",
     "highlights": {
-      "stage1": ["Closed course without traffic", "Starting, stopping and steering", "Reversing and parking", "Hill starts", "Your own pace", "Instructor feedback after each lesson"],
-      "stage2": ["Real city traffic", "Intersections and roundabouts", "Lane changes and positioning", "Parking in town", "Road awareness", "Recommendations for the next lesson"],
-      "mock_exam": ["Exam-style route and tasks", "Mistakes recorded by criteria", "Overall assessment", "Recommended follow-up lessons", "Results saved in your account", "Configurable duration"]
+      "stage1": [
+        "Closed course without traffic",
+        "Starting, stopping and steering",
+        "Reversing and parking",
+        "Hill starts",
+        "Your own pace",
+        "Instructor feedback after each lesson"
+      ],
+      "stage2": [
+        "Real city traffic",
+        "Intersections and roundabouts",
+        "Lane changes and positioning",
+        "Parking in town",
+        "Road awareness",
+        "Recommendations for the next lesson"
+      ],
+      "mock_exam": [
+        "Exam-style route and tasks",
+        "Mistakes recorded by criteria",
+        "Overall assessment",
+        "Recommended follow-up lessons",
+        "Results saved in your account",
+        "Configurable duration"
+      ]
     },
     "mockDisclaimerTitle": "Not an official exam",
     "mockDisclaimer": "A mock exam is a practice assessment by your instructor. Its result is not an official government examination result and does not guarantee the outcome of the real exam.",
@@ -340,7 +527,12 @@
     "title": "Book a practical lesson",
     "intro": "Choose the lesson, car and time. Registration is not required.",
     "progress": "Booking progress",
-    "steps": { "lesson": "Lesson", "time": "Date & time", "details": "Details", "review": "Confirm" },
+    "steps": {
+      "lesson": "Lesson",
+      "time": "Date & time",
+      "details": "Details",
+      "review": "Confirm"
+    },
     "transmissionTitle": "Transmission",
     "serviceTitle": "Lesson type",
     "vehicleTitle": "Car",
@@ -399,14 +591,23 @@
     "payAndConfirm": "Continue to payment",
     "confirm": "Confirm booking",
     "summary": "Your booking",
-    "summaryRows": { "transmission": "Transmission", "lesson": "Lesson", "vehicle": "Car", "instructor": "Instructor", "duration": "Duration", "lessons": "Lessons" },
+    "summaryRows": {
+      "transmission": "Transmission",
+      "lesson": "Lesson",
+      "vehicle": "Car",
+      "instructor": "Instructor",
+      "duration": "Duration",
+      "lessons": "Lessons"
+    },
     "subtotal": "Subtotal",
     "discount": "Discount",
     "total": "Total",
     "estimate": "Estimated price",
     "reservedUntil": "Reserved for you until {time}",
     "priceNote": "The final price, including discounts, is shown before you confirm. Times are in Tbilisi time.",
-    "errors": { "pickTime": "Please choose a time." },
+    "errors": {
+      "pickTime": "Please choose a time."
+    },
     "calendar": {
       "prevMonth": "Previous month",
       "nextMonth": "Next month",
@@ -416,7 +617,12 @@
       "legendAvailable": "Free times available",
       "pickDay": "Choose a day",
       "partOfDay": "Time of day",
-      "part": { "any": "All day", "morning": "Morning", "afternoon": "Afternoon", "evening": "Evening" },
+      "part": {
+        "any": "All day",
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "evening": "Evening"
+      },
       "loadError": "Could not load availability. Please try again.",
       "timesLabel": "Free times",
       "noSlotsDay": "No free times for this selection on this day.",
@@ -455,7 +661,12 @@
     "location": "Location",
     "openMap": "Open map",
     "payment": "Payment",
-    "methods": { "on_site": "On site", "online": "Online", "package": "Lesson package", "gift_certificate": "Gift certificate" },
+    "methods": {
+      "on_site": "On site",
+      "online": "Online",
+      "package": "Lesson package",
+      "gift_certificate": "Gift certificate"
+    },
     "paidPart": "{amount} paid",
     "googleCalendar": "Google Calendar",
     "appleCalendar": "Apple / Outlook (.ics)",
@@ -517,7 +728,13 @@
     "expired": "Expired",
     "maintenance": "Maintenance",
     "unavailable": "Unavailable",
-    "payment": { "unpaid": "Unpaid", "partially_paid": "Partially paid", "paid": "Paid", "refunded": "Refunded", "partially_refunded": "Partially refunded" }
+    "payment": {
+      "unpaid": "Unpaid",
+      "partially_paid": "Partially paid",
+      "paid": "Paid",
+      "refunded": "Refunded",
+      "partially_refunded": "Partially refunded"
+    }
   },
   "errors": {
     "unexpected": "Something went wrong. Please try again.",

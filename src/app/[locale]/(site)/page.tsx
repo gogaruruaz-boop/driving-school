@@ -24,6 +24,7 @@ import {
   nextAvailableForVehicles,
 } from '@/server/catalog';
 import { getSettings } from '@/server/settings';
+import { isPreviewMode } from '@/server/content';
 import { pageMetadata } from '@/lib/seo';
 import { t18n } from '@/lib/i18n-text';
 import { formatMoney } from '@/lib/money';
@@ -46,7 +47,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const tn = await getTranslations('nav');
   const [settings, content, services, vehicles, next, earliest, packages, instructors, reviews, faqs, locations] = await Promise.all([
     getSettings(),
-    getContent(['home.hero.title', 'home.hero.subtitle']),
+    isPreviewMode().then((pv) => getContent(['home.hero.title', 'home.hero.subtitle'], pv)),
     getPublicServices(),
     getPublicVehicles(),
     nextAvailableForVehicles(),
