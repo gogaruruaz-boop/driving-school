@@ -548,7 +548,7 @@ When you cancel in time, the package lesson is returned to your balance.`,
 
 export const CONTENT: Record<string, T3> = {
   'home.hero.title': t(
-    'პრაქტიკული მართვის გაკვეთილები — დაჯავშნე წუთებში',
+    'მართვის პრაქტიკული გაკვეთილები მარტივი ონლაინ ჯავშნით',
     'Practical driving lessons, booked in minutes',
     'Практические уроки вождения — запись за пару минут',
   ),
