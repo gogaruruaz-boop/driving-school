@@ -31,7 +31,8 @@ export interface InstructorLesson {
   has_exam: boolean;
 }
 
-const LESSON_COLUMNS = sql`
+// Built per query (not at module load) so that importing this module never needs a database connection.
+const lessonColumns = () => sql`
   b.id, b.reference, b.starts_at, b.ends_at, b.status, b.transmission, b.checked_in_at, b.customer_notes,
   s.name as service, s.is_mock_exam, l.name as location, b.vehicle_id, v.brand || ' ' || v.model as vehicle, v.code as vehicle_code, v.license_plate as plate,
   st.id as student_id, st.full_name as student_name, st.phone as student_phone,
@@ -39,7 +40,7 @@ const LESSON_COLUMNS = sql`
   exists (select 1 from mock_exam_results r where r.booking_id = b.id) as has_exam
 `;
 
-const LESSON_JOINS = sql`
+const lessonJoins = () => sql`
   join services s on s.id = b.service_id
   join training_locations l on l.id = b.location_id
   join vehicles v on v.id = b.vehicle_id
@@ -51,7 +52,7 @@ export async function instructorLessons(instructorId: string, fromDate: string, 
   const from = dayStart(fromDate);
   const to = dayStart(addDays(toDate, 1));
   return sql<InstructorLesson[]>`
-    select ${LESSON_COLUMNS} from bookings b ${LESSON_JOINS}
+    select ${lessonColumns()} from bookings b ${lessonJoins()}
     where b.instructor_id = ${instructorId} and b.status not in ('hold', 'expired')
       and b.starts_at >= ${from} and b.starts_at < ${to}
     order by b.starts_at
@@ -60,7 +61,7 @@ export async function instructorLessons(instructorId: string, fromDate: string, 
 
 export async function instructorLesson(instructorId: string, bookingId: string) {
   const rows = await sql<InstructorLesson[]>`
-    select ${LESSON_COLUMNS} from bookings b ${LESSON_JOINS}
+    select ${lessonColumns()} from bookings b ${lessonJoins()}
     where b.id = ${bookingId} and b.instructor_id = ${instructorId} and b.status not in ('hold', 'expired')
   `;
   return rows[0] ?? null;

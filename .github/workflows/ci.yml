@@ -49,7 +49,12 @@ jobs:
       - run: npm test
       - name: Migrate and seed demo data
         run: npm run db:migrate && npm run db:seed
-      - run: npm run build
+      # The build must not need a database (hosting platforms may build before one is attached).
+      - name: Build (without a database)
+        run: npm run build
+        env:
+          DATABASE_URL: ''
+          TEST_DATABASE_URL: ''
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: End-to-end tests
