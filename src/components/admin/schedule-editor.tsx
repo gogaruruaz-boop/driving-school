@@ -28,7 +28,7 @@ export function ScheduleEditor({ resourceType, resourceId, initial, inheritsNote
         {[1, 2, 3, 4, 5, 6, 7].map((wd) => {
           const list = windows.map((w, i) => ({ w, i })).filter(({ w }) => w.weekday === wd);
           return (
-            <li key={wd} className="grid grid-cols-[110px_1fr] items-start gap-3 text-sm">
+            <li key={wd} className="grid items-start gap-1 text-sm sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-3">
               <span className="pt-1.5 font-medium capitalize">{formatWeekday(addDays('2030-01-07', wd - 1), locale, 'long')}</span>
               <div className="flex flex-wrap items-center gap-2">
                 {list.length === 0 && <span className="pt-1.5 text-muted-foreground">{t('closed')}</span>}

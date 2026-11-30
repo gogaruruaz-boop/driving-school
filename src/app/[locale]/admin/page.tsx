@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Alert } from '@/components/ui/alert';
 import { PageHeader, Panel, StatCard } from '@/components/admin/ui';
 import { RangeFilter } from '@/components/admin/range-filter';
-import { BarList, HourBarsChart, RevenueTrendChart } from '@/components/admin/charts';
+import { HourBarsChart, RevenueTrendChart } from '@/components/admin/charts';
+import { BarList } from '@/components/admin/bar-list';
 import { StatusBadge } from '@/components/booking/status-badge';
 import { EmptyState } from '@/components/ui/empty-state';
 import { requirePagePermission } from '@/server/auth/guards';
@@ -126,14 +127,14 @@ export default async function DashboardPage({ params, searchParams }: { params: 
           )}
         </Panel>
         <Panel title={t('peakHours')}>
-          <HourBarsChart data={Array.from({ length: 14 }, (_, i) => i + 8).map((h) => ({ hour: `${h}:00`, count: hours.find((x) => x.hour === h)?.count ?? 0 }))} label={t('lessons')} />
+          <HourBarsChart data={Array.from({ length: 14 }, (_, i) => i + 8).map((h) => ({ hour: `${h}:00`, count: hours.find((x) => x.hour === h)?.count ?? 0 }))} label={t('lessons')} empty={t('noData')} />
         </Panel>
       </div>
 
       {finance && (
         <div className="mt-6 grid gap-6 xl:grid-cols-3">
           <Panel title={t('revenueTrend')} className="xl:col-span-3">
-            <RevenueTrendChart data={series.map((s) => ({ day: s.day, label: formatDate(s.day, locale, 'short'), revenue: s.revenue }))} label={t('confirmedRevenue')} />
+            <RevenueTrendChart data={series.map((s) => ({ day: s.day, label: formatDate(s.day, locale, 'short'), revenue: s.revenue }))} label={t('confirmedRevenue')} empty={t('noData')} />
           </Panel>
           <Panel title={t('byStage')}>
             <BarList rows={byService.map((r) => ({ label: t18n(r.label as never, locale), value: r.amount }))} format={money} empty={t('noData')} />

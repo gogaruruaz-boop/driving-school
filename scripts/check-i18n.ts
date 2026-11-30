@@ -1,10 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-/** Verifies that ka/en/ru message catalogues have identical key sets and no empty strings. */
+/** Verifies that ka/en/ru message catalogues have identical key sets, no empty strings and no cross-file conflicts. */
 type Json = { [k: string]: Json | string | string[] };
 const locales = ['ka', 'en', 'ru'];
-const load = (l: string) => JSON.parse(fs.readFileSync(path.resolve('messages', `${l}.json`), 'utf8')) as Json;
+const read = (f: string) => JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')) as Json;
+function merge(a: Json, b: Json): Json {
+  for (const [k, v] of Object.entries(b)) {
+    if (k in a && (typeof a[k] !== 'object' || typeof v !== 'object')) throw new Error(`Conflicting key "${k}" between catalogue files`);
+    a[k] = typeof v === 'object' && !Array.isArray(v) && typeof a[k] === 'object' ? merge({ ...(a[k] as Json) }, v as Json) : v;
+  }
+  return a;
+}
+/** Public site + portals + back office catalogues, merged as in src/i18n/messages.ts. */
+const load = (l: string) => merge(merge(read(`messages/${l}.json`), read(`messages/app/${l}.json`)), read(`messages/admin/${l}.json`));
 
 function keys(obj: Json, prefix = ''): string[] {
   return Object.entries(obj).flatMap(([k, v]) => {

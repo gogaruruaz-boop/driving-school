@@ -4,7 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Table, TableWrap, Td, Th, Tr } from '@/components/ui/table';
 import { PageHeader, Panel, StatCard } from '@/components/admin/ui';
 import { RangeFilter } from '@/components/admin/range-filter';
-import { BarList, MonthlyBarsChart } from '@/components/admin/charts';
+import { MonthlyBarsChart } from '@/components/admin/charts';
+import { BarList } from '@/components/admin/bar-list';
 import { CompensationControls, CompensationRowActions } from '@/components/admin/finance-ui';
 import { requirePagePermission } from '@/server/auth/guards';
 import { costPerLesson, dashboardKpis, expenseBreakdown, monthlyRevenue, presetRange, revenueBy, unallocatedRevenue, vehicleProfitability } from '@/server/reports';
@@ -91,7 +92,7 @@ export default async function FinancePage({ params, searchParams }: { params: Pr
         <StatCard label={t('packagesGifts')} value={money((unallocated.package ?? 0) + (unallocated.gift_certificate ?? 0))} hint={t('packagesGiftsHint')} />
       </div>
       <Panel title={t('monthlyTitle')} className="mb-6">
-        <MonthlyBarsChart data={monthly.map((m) => ({ label: formatMonth(`${m.month}-01`, locale), revenue: m.revenue, expenses: m.expenses }))} labels={{ revenue: t('revenue'), expenses: t('expenses'), title: t('monthlyTitle') }} />
+        <MonthlyBarsChart data={monthly.map((m) => ({ label: formatMonth(`${m.month}-01`, locale), revenue: m.revenue, expenses: m.expenses }))} labels={{ empty: t('noData'), revenue: t('revenue'), expenses: t('expenses'), title: t('monthlyTitle') }} />
         <details className="mt-3 text-sm">
           <summary className="cursor-pointer text-muted-foreground">{t('showTable')}</summary>
           <table className="mt-2 w-full text-sm">

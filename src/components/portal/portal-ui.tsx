@@ -49,12 +49,12 @@ export function PortalNav() {
         </ul>
       </nav>
       <nav aria-label={t('label')} className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
-        <ul className="grid grid-cols-5">
+        <ul className="grid grid-cols-[repeat(5,minmax(0,1fr))]">
           {NAV.map(({ href, key, Icon }) => (
             <li key={href}>
-              <Link href={href} aria-current={active(href) ? 'page' : undefined} className={cn('flex flex-col items-center gap-1 py-2.5 text-[11px]', active(href) ? 'text-foreground' : 'text-muted-foreground')}>
+              <Link href={href} aria-current={active(href) ? 'page' : undefined} className={cn('flex flex-col items-center gap-1 py-2.5 text-[10px] tracking-[-0.01em]', active(href) ? 'text-foreground' : 'text-muted-foreground')}>
                 <Icon className="size-5" />
-                <span className="max-w-full truncate px-1">{t(key)}</span>
+                <span className="max-w-full truncate px-0.5">{t(key)}</span>
               </Link>
             </li>
           ))}

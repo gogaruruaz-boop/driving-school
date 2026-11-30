@@ -112,7 +112,7 @@ export function BookingWizard({
   instructors: WizardInstructor[];
   config: WizardConfig;
   user: WizardUser | null;
-  initial: { transmission?: Transmission; serviceId?: string; vehicleId?: string; instructorId?: string; duration?: number; date?: string; time?: string; part?: DayPart };
+  initial: { transmission?: Transmission; serviceId?: string; vehicleId?: string; instructorId?: string; duration?: number; date?: string; time?: string; part?: DayPart; promo?: string };
 }) {
   const t = useTranslations('booking');
   const tc = useTranslations('common');
@@ -127,9 +127,9 @@ export function BookingWizard({
   const [step, setStep] = useState(0);
   const [transmission, setTransmission] = useState<Transmission | null>(initial.transmission ?? initialVehicle?.transmission ?? null);
   const [serviceId, setServiceId] = useState<string | null>(initial.serviceId ?? null);
-  const [vehicleId, setVehicleId] = useState<string | null>(initial.vehicleId ?? null);
-  const [instructorId, setInstructorId] = useState<string | null>(initial.instructorId ?? null);
-  const [duration, setDuration] = useState<number | null>(initial.duration ?? null);
+  const [vehicleIdRaw, setVehicleId] = useState<string | null>(initial.vehicleId ?? null);
+  const [instructorIdRaw, setInstructorId] = useState<string | null>(initial.instructorId ?? null);
+  const [durationRaw, setDuration] = useState<number | null>(initial.duration ?? null);
   const [multi, setMulti] = useState(false);
   const [weeks, setWeeks] = useState(1);
   const [cart, setCart] = useState<SlotView[]>([]);
@@ -140,7 +140,7 @@ export function BookingWizard({
   const [contactErrors, setContactErrors] = useState<Record<string, string>>({});
   const [method, setMethod] = useState<'on_site' | 'online' | 'package' | 'gift_certificate'>(config.payments.onSite ? 'on_site' : 'online');
   const [payDeposit, setPayDeposit] = useState(false);
-  const [promo, setPromo] = useState('');
+  const [promo, setPromo] = useState(initial.promo ?? '');
   const [gift, setGift] = useState('');
   const [points, setPoints] = useState(0);
   const [terms, setTerms] = useState(false);
@@ -158,6 +158,8 @@ export function BookingWizard({
     () => vehicles.filter((v) => (!transmission || v.transmission === transmission) && (!serviceId || v.serviceIds.includes(serviceId))),
     [vehicles, transmission, serviceId],
   );
+  // Dependent choices are derived, so a selection that no longer fits (e.g. after switching transmission) is dropped.
+  const vehicleId = vehicleIdRaw && vehicleOptions.some((v) => v.id === vehicleIdRaw) ? vehicleIdRaw : null;
   const instructorOptions = useMemo(
     () =>
       instructors.filter(
@@ -172,18 +174,10 @@ export function BookingWizard({
     () => (service?.durations ?? []).filter((d) => !d.transmission || d.transmission === transmission).sort((a, b) => a.minutes - b.minutes),
     [service, transmission],
   );
+  const instructorId = instructorIdRaw && instructorOptions.some((i) => i.id === instructorIdRaw) ? instructorIdRaw : null;
+  const duration = durationOptions.length && !durationOptions.some((d) => d.minutes === durationRaw) ? durationOptions[0].minutes : durationRaw;
   const price = durationOptions.find((d) => d.minutes === duration)?.priceTetri ?? null;
 
-  // Keep dependent choices valid.
-  useEffect(() => {
-    if (vehicleId && !vehicleOptions.some((v) => v.id === vehicleId)) setVehicleId(null);
-  }, [vehicleOptions, vehicleId]);
-  useEffect(() => {
-    if (instructorId && !instructorOptions.some((i) => i.id === instructorId)) setInstructorId(null);
-  }, [instructorOptions, instructorId]);
-  useEffect(() => {
-    if (durationOptions.length && !durationOptions.some((d) => d.minutes === duration)) setDuration(durationOptions[0].minutes);
-  }, [durationOptions, duration]);
 
   const lessonReady = !!(transmission && serviceId && duration);
   const query = lessonReady ? { service: serviceId!, transmission: transmission!, duration: duration!, vehicle: vehicleId, instructor: instructorId } : null;
@@ -347,7 +341,7 @@ export function BookingWizard({
         {/* Stepper */}
         <ol className="mb-8 grid grid-cols-4 gap-2" aria-label={t('progress')}>
           {STEPS.map((s, i) => (
-            <li key={s}>
+            <li key={s} className="min-w-0">
               <button
                 type="button"
                 disabled={i > step || pending}
@@ -356,9 +350,18 @@ export function BookingWizard({
                 className="group w-full text-left disabled:cursor-default"
               >
                 <span className={cn('block h-1 rounded-full transition-colors', i <= step ? 'bg-foreground' : 'bg-border')} />
-                <span className={cn('mt-2 flex items-center gap-1.5 text-xs font-medium sm:text-[13px]', i === step ? 'text-foreground' : 'text-muted-foreground')}>
-                  {i < step && <Check className="size-3.5" aria-hidden />}
-                  <span className="hidden sm:inline">{i + 1}.</span> {t(`steps.${s}`)}
+                <span className={cn('mt-2 flex min-w-0 items-center gap-1.5 text-xs font-medium sm:text-[13px]', i === step ? 'text-foreground' : 'text-muted-foreground')}>
+                  {i < step && <Check className="size-3.5 shrink-0" aria-hidden />}
+                  {/* Phones show the current step's name only; the others keep their number (full names stay available to screen readers). */}
+                  <span className={cn('min-w-0 truncate', i !== step && 'sr-only sm:not-sr-only')}>
+                    <span className="hidden sm:inline">{i + 1}. </span>
+                    {t(`steps.${s}`)}
+                  </span>
+                  {i !== step && (
+                    <span aria-hidden className="sm:hidden">
+                      {i + 1}
+                    </span>
+                  )}
                 </span>
               </button>
             </li>

@@ -37,14 +37,14 @@ export async function SiteFooter({ locale, settings, logoUrl }: { locale: Locale
             )}
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-8 min-[360px]:grid-cols-2 sm:grid-cols-4">
           {cols.map((c) => (
-            <div key={c.title}>
+            <div key={c.title} className="min-w-0">
               <p className="mb-3 text-sm font-medium">{c.title}</p>
               <ul className="grid gap-2">
                 {c.links.map(([href, label]) => (
                   <li key={href}>
-                    <Link href={href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                    <Link href={href} className="text-sm [overflow-wrap:anywhere] text-muted-foreground transition-colors hover:text-foreground">
                       {label}
                     </Link>
                   </li>

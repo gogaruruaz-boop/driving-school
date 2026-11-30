@@ -44,7 +44,7 @@ export default async function NotificationsPage({ params, searchParams }: { para
         <Panel title={t('providers')}>
           <ul className="grid gap-1.5 text-sm">
             {providers.map(([name, p]) => (
-              <li key={name} className="flex justify-between">
+              <li key={name} className="flex flex-wrap justify-between gap-x-3 gap-y-1">
                 <span>{name}</span>
                 <Badge variant={p === 'mock' ? 'warning' : 'success'}>{p === 'mock' ? t('mock') : p}</Badge>
               </li>

@@ -12,3 +12,8 @@ export const localeNames: Record<Locale, { native: string; short: string; bcp47:
 export function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && (locales as readonly string[]).includes(value);
 }
+
+/** Remembers the visitor's language choice (read by src/proxy.ts on the next visit to "/"). Browser only. */
+export function rememberLocale(locale: Locale) {
+  document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
+}

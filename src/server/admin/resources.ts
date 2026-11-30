@@ -64,7 +64,7 @@ const SERVER: Record<string, ServerResource> = {
     table: 'expenses',
     permission: 'finance.manage',
     orderBy: 'incurred_on desc, created_at desc',
-    transform: (r, isCreate) => r,
+    transform: (r) => r,
   },
   customer_tags: { table: 'customer_tags', permission: 'customers.manage', orderBy: 'name' },
   skills: { table: 'skills', permission: 'services.manage', idColumn: 'key', orderBy: 'sort_order' },

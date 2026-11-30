@@ -1,23 +1,22 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import Script from 'next/script';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { getConsent, setConsent } from '@/lib/analytics-client';
 
+function subscribeConsent(onChange: () => void) {
+  window.addEventListener('ds-consent', onChange);
+  return () => window.removeEventListener('ds-consent', onChange);
+}
+
 /** Cookie consent: analytics integrations load only after explicit consent. */
 export function ConsentBanner({ gaId, pixelId }: { gaId: string; pixelId: string }) {
   const t = useTranslations('consent');
-  const [consent, setState] = useState<'analytics' | 'necessary' | null | undefined>(undefined);
-
-  useEffect(() => {
-    setState(getConsent());
-    const on = (e: Event) => setState((e as CustomEvent).detail);
-    window.addEventListener('ds-consent', on);
-    return () => window.removeEventListener('ds-consent', on);
-  }, []);
+  // The choice lives in a cookie; `undefined` on the server so nothing is rendered before hydration.
+  const consent = useSyncExternalStore(subscribeConsent, getConsent, () => undefined);
 
   return (
     <>

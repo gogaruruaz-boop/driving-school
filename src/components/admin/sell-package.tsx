@@ -22,7 +22,7 @@ export function SellPackage({ packages, presetStudent }: { packages: { id: strin
   const [method, setMethod] = useState('cash');
   const [pending, start] = useTransition();
   useEffect(() => {
-    if (q.trim().length < 2) return setResults([]);
+    if (q.trim().length < 2) return;
     const id = setTimeout(async () => {
       const r = await searchStudentsAction(q);
       if (r.ok) setResults(r.data);
@@ -34,7 +34,7 @@ export function SellPackage({ packages, presetStudent }: { packages: { id: strin
       {!student ? (
         <Field label={t('customer')} htmlFor="sp-q">
           <Input id="sp-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('searchCustomer')} />
-          {results.length > 0 && (
+          {q.trim().length >= 2 && results.length > 0 && (
             <ul className="divide-y divide-border rounded-md border border-border">
               {results.map((r) => (
                 <li key={r.id}>

@@ -27,7 +27,7 @@ export function PageHero({ eyebrow, title, description, children }: { eyebrow?: 
     <div className="border-b border-border bg-surface">
       <div className="container-page py-12 sm:py-16">
         {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-        <h1 className="max-w-3xl text-[30px] leading-[1.15] font-semibold sm:text-[40px]">{title}</h1>
+        <h1 className="max-w-3xl text-[26px] leading-[1.15] font-semibold [overflow-wrap:break-word] min-[375px]:text-[30px] sm:text-[40px]">{title}</h1>
         {description && <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">{description}</p>}
         {children}
       </div>

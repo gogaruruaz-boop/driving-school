@@ -192,7 +192,12 @@ export async function notifyBookings(bookingIds: string[], key: string, extra: R
       booking_url: `${env.siteUrl}/${locale}/booking`,
       ...extra,
     };
-    const stamp = key === 'booking_rescheduled' || key.endsWith('_reassigned') ? `:${first.starts_at.getTime()}:${Date.now()}` : '';
+    const stamp =
+      key === 'booking_rescheduled' || key.endsWith('_reassigned')
+        ? `:${first.starts_at.getTime()}:${Date.now()}`
+        : key.startsWith('booking_reminder')
+          ? `:${first.starts_at.getTime()}` // a rescheduled lesson gets a fresh reminder
+          : '';
     await notifyStudent(first.student_id, key as TemplateKey, vars, {
       dedupe: `${key}:${grouped ? (first.group_id ?? first.id) : first.id}${stamp}`,
       bookingId: first.id,

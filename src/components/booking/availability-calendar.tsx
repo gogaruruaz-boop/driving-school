@@ -53,13 +53,19 @@ export function AvailabilityCalendar({
   const t = useTranslations('booking.calendar');
   const locale = useLocale() as Locale;
   const [month, setMonth] = useState<string>((initialDate ?? new Date().toISOString().slice(0, 10)).slice(0, 7));
-  const [days, setDays] = useState<Record<string, number> | null>(null);
+  // Results are stored with the request they answer; a pending request simply has no matching result yet.
+  const [daysRes, setDaysRes] = useState<{ k: string; days: Record<string, number> } | null>(null);
   const [bounds, setBounds] = useState<{ today: string; maxDate: string } | null>(null);
   const [date, setDate] = useState<string | null>(initialDate ?? null);
-  const [slots, setSlots] = useState<SlotView[] | null>(null);
+  const [slotsRes, setSlotsRes] = useState<{ k: string; slots: SlotView[] } | null>(null);
   const [part, setPart] = useState<DayPart>(initialPart);
-  const [error, setError] = useState(false);
+  const [errorKey, setErrorKey] = useState<string | null>(null);
   const key = qs(query, {});
+  const daysKey = `${key}|${month}`;
+  const slotsKey = date ? `${key}|${date}` : null;
+  const days = daysRes?.k === daysKey ? daysRes.days : null;
+  const slots = !slotsKey ? [] : slotsRes?.k === slotsKey ? slotsRes.slots : null;
+  const error = errorKey !== null && (errorKey === daysKey || errorKey === slotsKey);
   // Jump forward (at most 3 months) when the visible month has no free times and no date was requested.
   const autoAdvance = useRef(initialDate ? 0 : 3);
   useEffect(() => {
@@ -68,8 +74,7 @@ export function AvailabilityCalendar({
 
   useEffect(() => {
     const ctrl = new AbortController();
-    setDays(null);
-    setError(false);
+    const k = daysKey;
     fetch(`/api/availability?${qs(query, { month })}`, { signal: ctrl.signal, cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(r)))
       .then((data: { days: Record<string, number>; today: string; maxDate: string }) => {
@@ -82,7 +87,7 @@ export function AvailabilityCalendar({
           return;
         }
         if (hasAny) autoAdvance.current = 0;
-        setDays(data.days);
+        setDaysRes({ k, days: data.days });
         setBounds({ today: data.today, maxDate: data.maxDate });
         setDate((d) => {
           if (d && d.startsWith(month) && (data.days[d] ?? 0) > 0) return d;
@@ -92,26 +97,23 @@ export function AvailabilityCalendar({
         });
       })
       .catch((e) => {
-        if (e?.name !== 'AbortError') setError(true);
+        if (e?.name !== 'AbortError') setErrorKey(k);
       });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, month]);
 
   useEffect(() => {
-    if (!date) {
-      setSlots([]);
-      return;
-    }
+    if (!date) return;
     const ctrl = new AbortController();
-    setSlots(null);
+    const k = `${key}|${date}`;
     fetch(`/api/availability?${qs(query, { date })}`, { signal: ctrl.signal, cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(r)))
       .then((data: { slots: SlotView[] }) => {
-        setSlots(data.slots);
+        setSlotsRes({ k, slots: data.slots });
       })
       .catch((e) => {
-        if (e?.name !== 'AbortError') setError(true);
+        if (e?.name !== 'AbortError') setErrorKey(k);
       });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -171,7 +173,7 @@ export function AvailabilityCalendar({
                 role="gridcell"
                 disabled={!days || !inRange}
                 onClick={() => setDate(d)}
-                aria-pressed={isSelected}
+                aria-selected={isSelected}
                 aria-label={`${formatDate(d, locale, 'long')}${inRange ? ` — ${available ? t('freeTimes', { count: count! }) : t('noFreeTimes')}` : ''}`}
                 className={cn(
                   'relative flex aspect-square flex-col items-center justify-center rounded-md text-sm tabular transition-colors',

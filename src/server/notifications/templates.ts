@@ -23,6 +23,8 @@ export const TEMPLATE_KEYS = [
   'booking_link',
   'password_reset',
   'review_request',
+  'vehicle_issue_reported',
+  'time_off_requested',
 ] as const;
 
 export type TemplateKey = (typeof TEMPLATE_KEYS)[number];
@@ -46,6 +48,8 @@ export const TEMPLATE_VARIABLES: Record<TemplateKey, string[]> = {
   booking_link: ['business', 'manage_url'],
   password_reset: ['business', 'reset_url'],
   review_request: ['business', 'name', 'review_url'],
+  vehicle_issue_reported: ['business', 'vehicle', 'severity', 'description'],
+  time_off_requested: ['business', 'instructor', 'from', 'to'],
 };
 
 type T = { subject: string; body: string };
@@ -141,10 +145,20 @@ export const DEFAULT_TEMPLATES: Record<TemplateKey, Record<Locale, T>> = {
     en: { subject: 'How was your lesson?', body: 'Thank you for your lesson. You can rate it here: {{review_url}}' },
     ru: { subject: 'Как прошло занятие?', body: 'Спасибо за занятие. Вы можете оценить его здесь: {{review_url}}' },
   },
+  vehicle_issue_reported: {
+    ka: { subject: 'ავტომობილის პრობლემა', body: 'მანქანა {{vehicle}} — {{severity}}: {{description}}' },
+    en: { subject: 'Vehicle issue reported', body: 'Vehicle {{vehicle}} — {{severity}}: {{description}}' },
+    ru: { subject: 'Сообщение о неисправности', body: 'Автомобиль {{vehicle}} — {{severity}}: {{description}}' },
+  },
+  time_off_requested: {
+    ka: { subject: 'დასვენების მოთხოვნა', body: '{{instructor}} ითხოვს დასვენებას: {{from}} — {{to}}. საჭიროებს განხილვას.' },
+    en: { subject: 'Time-off request', body: '{{instructor}} requested time off: {{from}} — {{to}}. Needs review.' },
+    ru: { subject: 'Запрос отгула', body: '{{instructor}} запрашивает отгул: {{from}} — {{to}}. Требуется решение.' },
+  },
 };
 
 /** Staff-facing templates are only delivered in-app / by e-mail to staff. */
-export const STAFF_TEMPLATES: TemplateKey[] = ['instructor_schedule_changed', 'vehicle_maintenance_due', 'booking_conflict'];
+export const STAFF_TEMPLATES: TemplateKey[] = ['instructor_schedule_changed', 'vehicle_maintenance_due', 'booking_conflict', 'vehicle_issue_reported', 'time_off_requested'];
 
 export function renderTemplate(text: string, vars: Record<string, string | number | null | undefined>): string {
   return text.replace(/\{\{\s*([a-z0-9_]+)\s*\}\}/gi, (_m, k: string) => {

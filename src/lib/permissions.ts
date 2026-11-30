@@ -84,8 +84,8 @@ export const ROLE_PERMISSIONS: Record<RoleKey, readonly Permission[]> = {
 export const ROLE_NAMES: Record<RoleKey, { ka: string; en: string; ru: string }> = {
   owner: { ka: 'მფლობელი', en: 'Owner', ru: 'Владелец' },
   admin: { ka: 'ადმინისტრატორი', en: 'Administrator', ru: 'Администратор' },
-  receptionist: { ka: 'რეცეფციონისტი', en: 'Receptionist', ru: 'Администратор ресепшн' },
+  receptionist: { ka: 'რეცეფციონისტი', en: 'Receptionist', ru: 'Сотрудник ресепшн' },
   instructor: { ka: 'ინსტრუქტორი', en: 'Instructor', ru: 'Инструктор' },
   accountant: { ka: 'ბუღალტერი', en: 'Accountant', ru: 'Бухгалтер' },
-  student: { ka: 'სტუდენტი', en: 'Student', ru: 'Ученик' },
+  student: { ka: 'მოსწავლე', en: 'Student', ru: 'Ученик' },
 };

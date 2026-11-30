@@ -32,7 +32,7 @@ export default async function AccountLayout({ children, params }: { children: Re
   const [settings, messages] = await Promise.all([getSettings(), getMessages()]);
   const t = await getTranslations('account');
   return (
-    <NextIntlClientProvider messages={pick(messages, ['account', 'common', 'errors', 'validation', 'status', 'transmission', 'booking', 'manage', 'reviews'])}>
+    <NextIntlClientProvider messages={{ ...pick(messages, ['account', 'common', 'errors', 'validation', 'status', 'transmission', 'booking', 'manage', 'reviews', 'gift']), admin: { profilePage: (messages.admin as Record<string, unknown> | undefined)?.profilePage } }}>
       <div className="min-h-dvh bg-surface/40">
         <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
           <div className="container-page flex h-14 max-w-5xl items-center justify-between gap-3">

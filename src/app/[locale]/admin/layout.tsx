@@ -26,7 +26,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
   const name = t18n(settings.brand.name, locale);
   return (
     <NextIntlClientProvider messages={pick(messages, ['admin', 'common', 'errors', 'validation', 'status', 'transmission', 'booking', 'manage', 'availability', 'nav'])}>
-      <div className="min-h-dvh bg-surface/50 lg:grid lg:grid-cols-[248px_1fr]">
+      <div className="min-h-dvh bg-surface/50 lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
         <aside className="sticky top-0 hidden h-dvh flex-col gap-6 overflow-y-auto border-r border-border bg-background px-3 py-5 lg:flex">
           <div className="px-3">
             <Logo name={name} logoUrl={settings.brand.logoMediaId ? `/api/media/${settings.brand.logoMediaId}` : null} />

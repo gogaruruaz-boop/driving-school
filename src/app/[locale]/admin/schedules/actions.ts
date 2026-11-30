@@ -18,10 +18,14 @@ const windowSchema = z.object({ weekday: z.number().int().min(1).max(7), start: 
 /** Replaces the weekly schedule of a resource. Existing bookings are never changed. */
 export async function saveScheduleAction(resourceType: 'business' | 'location' | 'instructor' | 'vehicle', resourceId: string | null, windows: z.input<typeof windowSchema>[]) {
   return runAction(async () => {
-    const perm = resourceType === 'instructor' ? ['calendar.manage', 'instructors.manage'] : ['calendar.manage'];
-    const user = await requirePermission(perm as never);
     const type = z.enum(['business', 'location', 'instructor', 'vehicle']).parse(resourceType);
     const rid = type === 'business' ? null : z.uuid().parse(resourceId);
+    const user = await requirePermission(type === 'instructor' ? ['calendar.manage', 'instructors.manage', 'instructor.availability'] : ['calendar.manage']);
+    if (!user.permissions.has('calendar.manage') && !user.permissions.has('instructors.manage')) {
+      // Instructors may edit only their own weekly schedule, and only when the owner allowed it.
+      const own = await sql`select 1 from instructors where id = ${rid} and profile_id = ${user.id} and can_manage_availability`;
+      if (!own.length) throw new DomainError('forbidden');
+    }
     const list = z.array(windowSchema).max(50).parse(windows);
     for (const w of list) if (timeToMinutes(w.end) <= timeToMinutes(w.start)) throw new DomainError('validation');
     await sql.begin(async (tx) => {

@@ -5,7 +5,7 @@ import { isLocale, LOCALE_COOKIE } from './lib/locales';
 
 const intl = createMiddleware(routing);
 
-const PROTECTED = /^\/(ka|en|ru)\/(account|admin|instructor)(\/|$)/;
+const PROTECTED = /^\/(ka|en|ru)\/(account|admin|instructor|checkin)(\/|$)/;
 
 export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;

@@ -100,6 +100,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
           date: sp.date && isValidLocalDate(sp.date) ? sp.date : undefined,
           time: sp.time,
           part: (['morning', 'afternoon', 'evening'].includes(sp.part ?? '') ? sp.part : undefined) as DayPart | undefined,
+          promo: sp.promo && /^[A-Za-z0-9_-]{2,40}$/.test(sp.promo) ? sp.promo.toUpperCase() : undefined,
         }}
       />
     </div>

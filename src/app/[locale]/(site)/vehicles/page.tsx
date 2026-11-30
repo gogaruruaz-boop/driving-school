@@ -81,7 +81,7 @@ export default async function VehiclesPage({ params, searchParams }: { params: P
     <>
       <PageHero eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
       <div className="container-page py-10">
-        <form method="get" className="mb-8 grid gap-3 rounded-lg border border-border bg-background p-4 sm:grid-cols-2 lg:grid-cols-[repeat(6,minmax(0,1fr))_auto]" aria-label={t('filters')}>
+        <form method="get" className="mb-8 grid gap-3 rounded-lg border border-border bg-background p-4 *:min-w-0 sm:grid-cols-2 lg:grid-cols-[repeat(6,minmax(0,1fr))_auto]" aria-label={t('filters')}>
           <label className="grid gap-1 text-xs font-medium text-muted-foreground">
             {ts('transmission')}
             <select name="transmission" defaultValue={transmission ?? ''} className={field}>
@@ -126,8 +126,8 @@ export default async function VehiclesPage({ params, searchParams }: { params: P
               <option value="price_desc">{t('sortPriceDesc')}</option>
             </select>
           </label>
-          <div className="flex items-end gap-3 sm:col-span-2 lg:col-span-1">
-            <label className="flex h-10 items-center gap-2 text-sm whitespace-nowrap">
+          <div className="flex flex-wrap items-end gap-3 sm:col-span-2 lg:col-span-1 lg:flex-nowrap">
+            <label className="flex min-h-10 items-center gap-2 text-sm">
               <input type="checkbox" name="available" value="1" defaultChecked={onlyAvailable} className="size-4 accent-[var(--brand)]" />
               {t('availableSoon')}
             </label>

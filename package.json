@@ -20,7 +20,7 @@
     "db:seed": "tsx scripts/seed.ts",
     "db:reset": "tsx scripts/reset.ts",
     "create-owner": "tsx scripts/create-owner.ts",
-    "i18n:check": "tsx scripts/check-i18n.ts"
+    "i18n:check": "tsx scripts/check-i18n.ts && tsx scripts/check-i18n-usage.ts"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",

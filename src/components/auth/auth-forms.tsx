@@ -37,7 +37,7 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string | n
       </Field>
       <div className="flex justify-end">
         <Link href="/forgot-password" className="text-sm text-muted-foreground hover:text-foreground hover:underline">
-          {t('forgot')}
+          {t('forgotLink')}
         </Link>
       </div>
       <SubmitButton variant="primary" size="lg">
@@ -46,7 +46,7 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string | n
       <p className="text-center text-sm text-muted-foreground">
         {t('noAccount')}{' '}
         <Link href="/register" className="font-medium text-foreground underline-offset-4 hover:underline">
-          {t('register')}
+          {t('registerLink')}
         </Link>
       </p>
     </form>

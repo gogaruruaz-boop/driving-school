@@ -3,7 +3,7 @@
 import { useLocale } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { usePathname, useRouter } from '@/i18n/navigation';
-import { locales, localeNames, LOCALE_COOKIE, type Locale } from '@/lib/locales';
+import { locales, localeNames, rememberLocale, type Locale } from '@/lib/locales';
 import { cn } from '@/lib/utils';
 import { useTransition } from 'react';
 
@@ -16,7 +16,7 @@ export function LanguageSwitcher({ className, variant = 'inline' }: { className?
   const [pending, start] = useTransition();
 
   function switchTo(locale: Locale) {
-    document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
+    rememberLocale(locale);
     const qs = search.toString();
     start(() => router.replace(`${pathname}${qs ? `?${qs}` : ''}`, { locale }));
   }

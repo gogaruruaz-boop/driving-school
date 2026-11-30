@@ -54,7 +54,7 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
                   <div className="flex flex-col items-start gap-3 sm:items-end">
                     <p className="text-3xl font-semibold tabular">{formatMoney(p.price_tetri, locale)}</p>
                     <Button asChild variant="brand">
-                      <Link href={`/account/packages?buy=${p.id}`}>{t('buy')}</Link>
+                      <Link href={`/account/payments?buy=${p.id}`}>{t('buy')}</Link>
                     </Button>
                     <p className="max-w-56 text-xs text-muted-foreground sm:text-right">{t('buyNote')}</p>
                   </div>

@@ -102,20 +102,20 @@ export function AdminMobileNav({ groups }: { groups: { group: string; items: Adm
   return (
     <>
       <nav aria-label={t('label')} className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        <ul className="grid grid-cols-5">
+        <ul className="grid grid-cols-[repeat(5,minmax(0,1fr))]">
           {primary.map((i) => {
             const active = isActive(pathname, i.href);
             return (
               <li key={i.href}>
-                <Link href={i.href} aria-current={active ? 'page' : undefined} className={cn('flex flex-col items-center gap-1 py-2.5 text-[11px]', active ? 'text-foreground' : 'text-muted-foreground')}>
+                <Link href={i.href} aria-current={active ? 'page' : undefined} className={cn('flex flex-col items-center gap-1 py-2.5 text-[10px] tracking-[-0.01em]', active ? 'text-foreground' : 'text-muted-foreground')}>
                   <Icon name={i.icon} className="size-5" />
-                  <span className="max-w-full truncate px-1">{t(i.key)}</span>
+                  <span className="max-w-full truncate px-0.5">{t.has(`mobile.${i.key}`) ? t(`mobile.${i.key}`) : t(i.key)}</span>
                 </Link>
               </li>
             );
           })}
           <li>
-            <button type="button" onClick={() => setOpen(true)} className="flex w-full flex-col items-center gap-1 py-2.5 text-[11px] text-muted-foreground">
+            <button type="button" onClick={() => setOpen(true)} className="flex w-full flex-col items-center gap-1 py-2.5 text-[10px] tracking-[-0.01em] text-muted-foreground">
               <Menu className="size-5" />
               {t('more')}
             </button>

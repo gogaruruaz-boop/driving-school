@@ -11,6 +11,7 @@ import { Field, Input, Select } from '@/components/ui/input';
 import { STATUS_COLOR_CLASS, displayStatus } from '@/components/booking/status-badge';
 import { staffRescheduleAction } from '@/app/[locale]/admin/bookings/actions';
 import { createExceptionAction } from '@/app/[locale]/admin/calendar/actions';
+import { useNow } from '@/lib/use-now';
 import { cn } from '@/lib/utils';
 import { addDays, daysInMonth, formatDate, formatMonth, formatTime, formatWeekday, isoWeekday, localToUtc, timeToMinutes, toLocalDate, toLocalTime } from '@/lib/time';
 import type { CalendarBlock, CalendarEvent } from '@/server/admin/calendar';
@@ -110,7 +111,7 @@ export function MasterCalendar({
   const legend = ['pending', 'confirmed', 'paid', 'in_progress', 'completed', 'no_show', 'cancelled', 'hold'];
 
   return (
-    <div className="grid gap-4">
+    <div className="grid min-w-0 gap-4 *:min-w-0">
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-1">
@@ -154,14 +155,14 @@ export function MasterCalendar({
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('search')} className="h-8 w-56 rounded-md border border-input bg-background pr-2 pl-8 text-sm" aria-label={t('search')} />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('search')} className="h-8 w-56 max-w-full rounded-md border border-input bg-background pr-2 pl-8 text-sm" aria-label={t('search')} />
         </div>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={includeCancelled} onChange={(e) => nav({ cancelled: e.target.checked })} className="size-4 accent-[var(--brand)]" />
           {t('showCancelled')}
         </label>
         {canManage && (
-          <div className="ml-auto flex gap-2">
+          <div className="ml-auto flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={() => setBlockOpen(true)}>
               <Lock />
               {t('blockTime')}
@@ -295,7 +296,8 @@ function DayTimeline({
   const [ghost, setGhost] = useState<{ id: string; dx: number; dy: number } | null>(null);
   const dayFrom = localToUtc(date, '00:00');
   const dayTo = localToUtc(addDays(date, 1), '00:00');
-  const nowMin = toLocalDate(Date.now()) === date ? timeToMinutes(toLocalTime(Date.now())) : null;
+  const now = useNow();
+  const nowMin = toLocalDate(now) === date ? timeToMinutes(toLocalTime(now)) : null;
 
   const xFor = (iso: string) => ((Math.max(minutesOf(iso), dayStart) - dayStart) / 60) * HOUR_W;
 
@@ -452,6 +454,7 @@ function WeekGrid({
   onOpen: (e: CalendarEvent) => void;
   onDay: (d: string) => void;
 }) {
+  const today = toLocalDate(useNow());
   const days = Array.from({ length: 7 }, (_, i) => addDays(date, i));
   const drag = useRef<{ id: string; x: number; y: number; moved: boolean; colW: number } | null>(null);
   const [ghost, setGhost] = useState<{ id: string; dx: number; dy: number } | null>(null);
@@ -463,7 +466,7 @@ function WeekGrid({
       <div className="grid min-w-[880px] grid-cols-[56px_repeat(7,minmax(0,1fr))]">
         <div className="border-b border-border" />
         {days.map((d) => (
-          <button key={d} type="button" onClick={() => onDay(d)} className={cn('border-b border-l border-border px-2 py-2 text-left text-xs hover:bg-surface', d === toLocalDate(Date.now()) && 'bg-brand-soft')}>
+          <button key={d} type="button" onClick={() => onDay(d)} className={cn('border-b border-l border-border px-2 py-2 text-left text-xs hover:bg-surface', d === today && 'bg-brand-soft')}>
             <span className="block text-muted-foreground capitalize">{formatWeekday(d, locale)}</span>
             <span className="text-sm font-semibold tabular">{Number(d.slice(8))}</span>
           </button>
@@ -550,6 +553,7 @@ function MonthGrid({ date, events, locale, onDay, moreLabel }: { date: string; e
   const first = `${date.slice(0, 7)}-01`;
   const lead = isoWeekday(first) - 1;
   const total = daysInMonth(first);
+  const today = toLocalDate(useNow());
   const cells = Array.from({ length: Math.ceil((lead + total) / 7) * 7 }, (_, i) => (i < lead || i >= lead + total ? null : addDays(first, i - lead)));
   const byDay = new Map<string, CalendarEvent[]>();
   for (const e of events) {
@@ -570,7 +574,7 @@ function MonthGrid({ date, events, locale, onDay, moreLabel }: { date: string; e
             <div key={i} className={cn('min-h-28 border-b border-l border-border p-1.5 first:border-l-0 [&:nth-child(7n+1)]:border-l-0', !d && 'bg-surface/50')}>
               {d && (
                 <button type="button" onClick={() => onDay(d)} className="w-full text-left">
-                  <span className={cn('inline-grid size-6 place-items-center rounded-full text-xs tabular', d === toLocalDate(Date.now()) && 'bg-graphite text-white')}>{Number(d.slice(8))}</span>
+                  <span className={cn('inline-grid size-6 place-items-center rounded-full text-xs tabular', d === today && 'bg-graphite text-white')}>{Number(d.slice(8))}</span>
                   <ul className="mt-1 grid gap-0.5">
                     {list.slice(0, 3).map((e) => (
                       <li key={e.id} className="flex items-center gap-1 truncate text-[11px]">
@@ -597,7 +601,7 @@ function BlockTimeDialog({ open, onOpenChange, resources, date }: { open: boolea
   const te = useTranslations('errors');
   const router = useRouter();
   const [pending, start] = useTransition();
-  const [f, setF] = useState({ resourceType: 'vehicle' as 'business' | Group, resourceId: '', startDate: date, startTime: '09:00', endDate: date, endTime: '18:00', kind: 'maintenance' as 'maintenance', reason: '' });
+  const [f, setF] = useState({ resourceType: 'vehicle' as 'business' | Group, resourceId: '', startDate: date, startTime: '09:00', endDate: date, endTime: '18:00', kind: 'maintenance' as const, reason: '' });
   const list = f.resourceType === 'business' ? [] : resources[f.resourceType];
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

@@ -56,15 +56,11 @@ export function StaffBookingForm({
 
   const service = services.find((s) => s.id === f.serviceId);
   const durations = useMemo(() => (service?.durations ?? []).filter((d) => !d.transmission || d.transmission === f.transmission), [service, f.transmission]);
-  useEffect(() => {
-    if (durations.length && !durations.some((d) => d.minutes === f.durationMinutes)) setF((x) => ({ ...x, durationMinutes: durations[0].minutes }));
-  }, [durations, f.durationMinutes]);
+  // A duration that does not exist for the chosen lesson type falls back to the first available one.
+  const durationMinutes = durations.length && !durations.some((d) => d.minutes === f.durationMinutes) ? durations[0].minutes : f.durationMinutes;
 
   useEffect(() => {
-    if (query.trim().length < 2) {
-      setResults([]);
-      return;
-    }
+    if (query.trim().length < 2) return;
     const id = setTimeout(async () => {
       const res = await searchStudentsAction(query);
       if (res.ok) setResults(res.data);
@@ -76,7 +72,7 @@ export function StaffBookingForm({
     e.preventDefault();
     start(async () => {
       setError(null);
-      const res = await createStaffBookingAction({ ...f, studentId: picked?.id ?? '' });
+      const res = await createStaffBookingAction({ ...f, durationMinutes, studentId: picked?.id ?? '' });
       if (!res.ok) {
         const data = res.data as { alternatives?: { start: string }[] } | undefined;
         setError({ msg: te.has(res.error) ? te(res.error) : te('unexpected'), alternatives: data?.alternatives });
@@ -139,7 +135,7 @@ export function StaffBookingForm({
           </Select>
         </Field>
         <Field label={t('duration')} htmlFor="du">
-          <Select id="du" value={f.durationMinutes} onChange={(e) => setF({ ...f, durationMinutes: Number(e.target.value) })}>
+          <Select id="du" value={durationMinutes} onChange={(e) => setF({ ...f, durationMinutes: Number(e.target.value) })}>
             {durations.map((d) => (
               <option key={d.minutes} value={d.minutes}>
                 {d.minutes} min · {(d.price / 100).toFixed(0)} ₾
@@ -193,7 +189,7 @@ export function StaffBookingForm({
             <Field label={t('findStudent')} htmlFor="sq" hint={t('findStudentHint')}>
               <Input id="sq" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
             </Field>
-            {results.length > 0 && (
+            {query.trim().length >= 2 && results.length > 0 && (
               <ul className="divide-y divide-border rounded-md border border-border">
                 {results.map((r) => (
                   <li key={r.id}>

@@ -20,6 +20,7 @@ import {
   updateInternalNotesAction,
 } from '@/app/[locale]/admin/bookings/actions';
 import { localToUtc, toLocalDate, toLocalTime } from '@/lib/time';
+import { useNow } from '@/lib/use-now';
 
 type Opt = { id: string; label: string };
 
@@ -79,7 +80,8 @@ export function BookingActions({
   const [refund, setRefund] = useState<{ paymentId: string; amount: string; reason: string } | null>(null);
   const [notes, setNotes] = useState(booking.internalNotes ?? '');
   const active = ['pending', 'confirmed'].includes(booking.status);
-  const past = Date.parse(booking.startsAt) <= Date.now();
+  const now = useNow();
+  const past = Date.parse(booking.startsAt) <= now;
 
   return (
     <div className="grid gap-4">

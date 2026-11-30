@@ -645,7 +645,13 @@
     "accept": "Confirm this time",
     "decline": "Decline",
     "offerExpired": "This offer has expired or was already used.",
-    "declined": "Offer declined. Thank you for letting us know."
+    "declined": "Offer declined. Thank you for letting us know.",
+    "offerAccept": "Accept this time",
+    "offerDecline": "Decline",
+    "offerDeclined": "You declined the offer. The time will be offered to the next customer.",
+    "offerValidUntil": "The time is reserved for you until {time}.",
+    "offerAlreadyAccepted": "This offer has already been accepted.",
+    "offerBookOther": "Choose another time"
   },
   "manage": {
     "eyebrow": "Your booking",
@@ -714,7 +720,14 @@
     "amount": "Amount",
     "status": "Status",
     "simulateSuccess": "Simulate successful payment",
-    "simulateFailure": "Simulate failed payment"
+    "simulateFailure": "Simulate failed payment",
+    "successTitle": "Payment received",
+    "testNotice": "Test mode — no money was charged.",
+    "packageActivated": "Your package is active. The balance is shown in your account.",
+    "giftIssued": "Your certificate is ready. Its code:",
+    "giftKeep": "Keep this code — it is needed to use the certificate.",
+    "toAccount": "Go to my account",
+    "bookNow": "Book a lesson"
   },
   "status": {
     "hold": "Reserved",
@@ -801,7 +814,13 @@
     "pageErrorText": "Please try again. If the problem persists, contact the school.",
     "retry": "Try again",
     "forbiddenTitle": "Access denied",
-    "forbiddenText": "Your account does not have access to this page."
+    "forbiddenText": "Your account does not have access to this page.",
+    "date_in_past": "Date is in the past.",
+    "feedback_not_available": "Feedback can be added only to a lesson that has started or finished.",
+    "invalid_file": "This file type or size is not allowed.",
+    "not_mock_exam": "This lesson is not a mock exam.",
+    "review_exists": "A review for this lesson has already been submitted.",
+    "review_not_eligible": "You can review a lesson only after it has been completed."
   },
   "validation": {
     "name": "Please enter your full name.",
@@ -812,5 +831,46 @@
     "password": "At least 10 characters including letters and digits.",
     "passwordMismatch": "Passwords do not match.",
     "invalid": "Invalid value."
+  },
+  "gift": {
+    "eyebrow": "Gift certificate",
+    "title": "Give driving lessons as a gift",
+    "description": "The certificate can be used for any lesson or package and is valid for one year.",
+    "buyTitle": "Buy a certificate",
+    "amount": "Amount",
+    "yourName": "Your name",
+    "yourPhone": "Your phone",
+    "yourEmail": "Your e-mail",
+    "recipient": "Recipient's name",
+    "message": "Message",
+    "buy": "Continue to payment",
+    "offlineOnly": "Online purchase is not available yet. Certificates can be bought at the office.",
+    "checkTitle": "Check balance",
+    "checkText": "Enter the certificate code.",
+    "code": "Certificate code",
+    "check": "Check",
+    "balance": "Balance: {amount}",
+    "validUntil": "valid until {date}",
+    "rule1": "Enter the code when paying for a booking.",
+    "rule2": "Any unused balance stays on the certificate until it expires.",
+    "rule3": "Certificates cannot be exchanged for cash.",
+    "statuses": {
+      "pending_payment": "Awaiting payment",
+      "active": "Active",
+      "redeemed": "Fully used",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    }
+  },
+  "offers": {
+    "book": "Book now",
+    "validUntil": "The offer is valid until {date}.",
+    "ended": "This offer has ended.",
+    "codesTitle": "Promo code",
+    "percentOff": "{value}% off",
+    "amountOff": "{amount} off",
+    "firstBooking": "first booking only",
+    "until": "until {date}",
+    "termsNote": "The code is filled in automatically when you book. The final discount is shown before payment."
   }
 }

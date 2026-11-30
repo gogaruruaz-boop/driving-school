@@ -76,7 +76,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <div className="container-page relative grid items-center gap-10 pt-10 pb-28 sm:pt-14 lg:grid-cols-[1fr_1.1fr] lg:gap-6 lg:pt-20 lg:pb-36">
           <div className="max-w-xl">
             <p className="eyebrow">{t('hero.eyebrow')}</p>
-            <h1 className="mt-4 text-[30px] leading-[1.15] font-semibold sm:text-[38px] lg:text-[42px] xl:text-[46px]">
+            <h1 className="mt-4 text-[26px] leading-[1.15] font-semibold [overflow-wrap:break-word] min-[375px]:text-[30px] sm:text-[38px] lg:text-[42px] xl:text-[46px]">
               {t18n(content['home.hero.title'], locale) || t('hero.fallbackTitle')}
             </h1>
             <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">{t18n(content['home.hero.subtitle'], locale)}</p>

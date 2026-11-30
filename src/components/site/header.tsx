@@ -43,7 +43,10 @@ export async function SiteHeader({ locale, brandName, logoUrl, accountHref }: { 
             </Link>
           </Button>
           <Button asChild variant="brand" size="sm" className="h-9 px-4 whitespace-nowrap">
-            <Link href="/booking">{tc('bookLesson')}</Link>
+            <Link href="/booking">
+              <span className="sm:hidden">{tc('book')}</span>
+              <span className="hidden sm:inline">{tc('bookLesson')}</span>
+            </Link>
           </Button>
           <MobileMenu
             items={[...NAV, ...MORE].map((n) => ({ href: n.href, label: t(n.key) }))}

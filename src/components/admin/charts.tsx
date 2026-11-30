@@ -1,10 +1,9 @@
 'use client';
 
+import { SERIES_1, SERIES_2 } from '@/lib/chart-colors';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 /** Chart tokens (validated: scripts/validate_palette.js — series-1/2 pass CVD & normal-vision checks). */
-const SERIES_1 = '#257de0';
-const SERIES_2 = '#f47230';
 const GRID = '#ececea';
 const AXIS = '#8b8d92';
 const TEXT = '#17181a';
@@ -32,7 +31,8 @@ function TooltipBox({ active, payload, label, format }: { active?: boolean; payl
   );
 }
 
-export function RevenueTrendChart({ data, label }: { data: { day: string; label: string; revenue: number }[]; label: string }) {
+export function RevenueTrendChart({ data, label, empty }: { data: { day: string; label: string; revenue: number }[]; label: string; empty?: string }) {
+  if (empty && data.every((d) => d.revenue === 0)) return <EmptyChart text={empty} className="h-56" />;
   return (
     <div className="h-56 w-full" role="img" aria-label={label}>
       <ResponsiveContainer>
@@ -54,7 +54,8 @@ export function RevenueTrendChart({ data, label }: { data: { day: string; label:
   );
 }
 
-export function MonthlyBarsChart({ data, labels }: { data: { label: string; revenue: number; expenses: number }[]; labels: { revenue: string; expenses: string; title: string } }) {
+export function MonthlyBarsChart({ data, labels }: { data: { label: string; revenue: number; expenses: number }[]; labels: { revenue: string; expenses: string; title: string; empty?: string } }) {
+  if (labels.empty && data.every((d) => d.revenue === 0 && d.expenses === 0)) return <EmptyChart text={labels.empty} className="h-64" />;
   return (
     <div className="h-64 w-full" role="img" aria-label={labels.title}>
       <ResponsiveContainer>
@@ -72,7 +73,8 @@ export function MonthlyBarsChart({ data, labels }: { data: { label: string; reve
   );
 }
 
-export function HourBarsChart({ data, label }: { data: { hour: string; count: number }[]; label: string }) {
+export function HourBarsChart({ data, label, empty }: { data: { hour: string; count: number }[]; label: string; empty?: string }) {
+  if (empty && data.every((d) => d.count === 0)) return <EmptyChart text={empty} className="h-48" />;
   return (
     <div className="h-48 w-full" role="img" aria-label={label}>
       <ResponsiveContainer>
@@ -89,23 +91,8 @@ export function HourBarsChart({ data, label }: { data: { hour: string; count: nu
 }
 
 /** Ranked magnitude list (one hue). Values are labelled directly; no colour-only encoding. */
-export function BarList({ rows, format, empty }: { rows: { label: string; value: number; hint?: string }[]; format: (v: number) => string; empty: string }) {
-  const max = Math.max(1, ...rows.map((r) => r.value));
-  if (!rows.length || rows.every((r) => r.value === 0)) return <p className="text-sm text-muted-foreground">{empty}</p>;
-  return (
-    <ul className="grid gap-3">
-      {rows.map((r) => (
-        <li key={r.label} className="grid gap-1">
-          <div className="flex justify-between gap-3 text-sm">
-            <span className="truncate">{r.label}</span>
-            <span className="font-medium tabular">{format(r.value)}</span>
-          </div>
-          <div className="h-1.5 rounded-full bg-surface-2">
-            <div className="h-full rounded-full" style={{ width: `${(r.value / max) * 100}%`, background: SERIES_1 }} />
-          </div>
-          {r.hint && <p className="text-xs text-muted-foreground">{r.hint}</p>}
-        </li>
-      ))}
-    </ul>
-  );
+
+/** Shown instead of an axis-only plot when the period has no data. */
+function EmptyChart({ text, className }: { text: string; className: string }) {
+  return <p className={`grid place-items-center rounded-md border border-dashed border-border text-sm text-muted-foreground ${className}`}>{text}</p>;
 }

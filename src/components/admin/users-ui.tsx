@@ -95,9 +95,10 @@ export function ProfileForms({ fullName, locale, mfaEnabled }: { fullName: strin
       <section className="grid content-start gap-3 rounded-lg border border-border bg-background p-4">
         <h2 className="text-sm font-semibold">{t('mfa')}</h2>
         <p className="text-sm text-muted-foreground">{mfaEnabled ? t('mfaOn') : t('mfaOff')}</p>
-        {!mfaEnabled && !setup && <Button size="sm" className="w-fit" disabled={pending} onClick={async () => { const r = await mfaStartAction(); if (r.ok) setSetup(r.data); }}>{t('mfaSetup')}</Button>}
+        {!mfaEnabled && !setup && <Button size="sm" className="w-fit" disabled={pending} onClick={async () => { const r = await mfaStartAction(); if (r.ok) setSetup(r.data); }}>{t('mfaStart')}</Button>}
         {setup && !mfaEnabled && (
           <div className="grid gap-2">
+            <p className="text-sm text-muted-foreground">{t('mfaSetup')}</p>
             <div className="w-40 rounded-md border border-border bg-white p-2 [&_svg]:h-auto [&_svg]:w-full" dangerouslySetInnerHTML={{ __html: setup.qr }} />
             <p className="text-xs text-muted-foreground">{t('mfaManual')}: <code className="break-all">{setup.secret}</code></p>
           </div>
