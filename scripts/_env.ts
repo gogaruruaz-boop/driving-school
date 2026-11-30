@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { resolveDatabaseUrl } from '../src/lib/database-url';
 
 /** Loads .env.local then .env (without overriding variables already set). */
 export function loadEnv() {
@@ -15,9 +16,9 @@ export function loadEnv() {
   }
 }
 
-export function requireDatabaseUrl(): string {
+export function requireDatabaseUrl(kind: 'runtime' | 'migration' = 'runtime'): string {
   loadEnv();
-  const url = process.env.DATABASE_URL;
+  const url = resolveDatabaseUrl(kind);
   if (!url) {
     console.error('DATABASE_URL is not set. Copy .env.example to .env.local and configure it.');
     process.exit(1);

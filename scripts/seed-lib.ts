@@ -4,6 +4,7 @@ import { PERMISSIONS, ROLES, ROLE_NAMES, ROLE_PERMISSIONS, STAFF_ROLES } from '.
 import { settingsSchema } from '../src/lib/settings-schema';
 import { DEFAULT_TEMPLATES, TEMPLATE_KEYS } from '../src/server/notifications/templates';
 import { hashPassword } from '../src/server/auth/password';
+import { cleanDatabaseUrl, sslOption } from '../src/lib/database-url';
 import {
   BUSINESS_HOURS,
   CONTENT,
@@ -35,7 +36,7 @@ function code(n: number) {
 
 export async function seed(databaseUrl: string, opts: SeedOptions = {}) {
   const log = opts.log ?? console.log;
-  const sql = postgres(databaseUrl, { max: 1, onnotice: () => {}, prepare: false });
+  const sql = postgres(cleanDatabaseUrl(databaseUrl), { max: 1, onnotice: () => {}, prepare: false, ssl: sslOption(databaseUrl) });
   try {
     await sql.begin(async (tx) => {
       // Roles & permissions

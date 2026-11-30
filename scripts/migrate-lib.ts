@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import postgres from 'postgres';
+import { cleanDatabaseUrl, sslOption } from '../src/lib/database-url';
 
 const MIGRATIONS_DIR = path.resolve(process.cwd(), 'supabase/migrations');
 
@@ -10,7 +11,7 @@ const MIGRATIONS_DIR = path.resolve(process.cwd(), 'supabase/migrations');
  * `npm run db:migrate` and `supabase db push` agree on what has been applied.
  */
 export async function runMigrations(databaseUrl: string, log: (msg: string) => void = console.log) {
-  const sql = postgres(databaseUrl, { max: 1, onnotice: () => {}, prepare: false });
+  const sql = postgres(cleanDatabaseUrl(databaseUrl), { max: 1, onnotice: () => {}, prepare: false, ssl: sslOption(databaseUrl) });
   try {
     await sql.unsafe(`
       create schema if not exists supabase_migrations;

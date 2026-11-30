@@ -13,6 +13,7 @@ import postgres from 'postgres';
 import { createClient } from '@supabase/supabase-js';
 import { requireDatabaseUrl } from './_env';
 import { hashPassword, isStrongPassword } from '../src/server/auth/password';
+import { cleanDatabaseUrl, sslOption } from '../src/lib/database-url';
 
 function askHidden(question: string): Promise<string> {
   return new Promise((resolve) => {
@@ -63,7 +64,7 @@ async function main() {
     process.exit(1);
   }
 
-  const sql = postgres(url, { max: 1, onnotice: () => {} });
+  const sql = postgres(cleanDatabaseUrl(url), { max: 1, onnotice: () => {}, prepare: false, ssl: sslOption(url) });
   try {
     const existing = await sql<{ id: string }[]>`select id from profiles where email = ${email}`;
     let id = existing[0]?.id;

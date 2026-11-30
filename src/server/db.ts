@@ -1,5 +1,6 @@
 import 'server-only';
 import postgres from 'postgres';
+import { cleanDatabaseUrl, resolveDatabaseUrl, sslOption } from '@/lib/database-url';
 
 type Sql = postgres.Sql<Record<string, never>>;
 
@@ -8,9 +9,10 @@ declare global {
 }
 
 function create(): Sql {
-  const url = process.env.DATABASE_URL;
+  const url = resolveDatabaseUrl();
   if (!url) throw new Error('DATABASE_URL is not configured. See .env.example.');
-  return postgres(url, {
+  return postgres(cleanDatabaseUrl(url), {
+    ssl: sslOption(url),
     // Supabase's transaction pooler (port 6543) does not support prepared statements.
     prepare: process.env.DATABASE_PREPARE === 'true',
     max: Number(process.env.DATABASE_POOL_MAX ?? (process.env.NODE_ENV === 'production' ? 5 : 10)),

@@ -1,17 +1,34 @@
 import 'server-only';
+import crypto from 'node:crypto';
+import { resolveDatabaseUrl } from '@/lib/database-url';
 
 function bool(v: string | undefined, def = false) {
   if (v === undefined || v === '') return def;
   return ['1', 'true', 'yes', 'on'].includes(v.toLowerCase());
 }
 
+/** Public URL of a Vercel deployment when NEXT_PUBLIC_SITE_URL is not set (stable per branch for previews). */
+function vercelUrl(): string {
+  const host = process.env.VERCEL_ENV === 'production' ? process.env.VERCEL_PROJECT_PRODUCTION_URL : process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
+  return host ? `https://${host}` : '';
+}
+
+/**
+ * Without SESSION_SECRET, a signing key is derived from the Supabase JWT secret that Vercel's Supabase integration
+ * provides, so test deployments work without manual secrets. Set SESSION_SECRET explicitly for production.
+ */
+function derivedSecret(): string {
+  const base = process.env.SUPABASE_JWT_SECRET;
+  return base ? crypto.createHmac('sha256', base).update('driving-school:session-secret:v1').digest('base64') : '';
+}
+
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   isProd: process.env.NODE_ENV === 'production',
-  databaseUrl: process.env.DATABASE_URL ?? '',
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
+  databaseUrl: resolveDatabaseUrl(),
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || vercelUrl() || 'http://localhost:3000').replace(/\/$/, ''),
   authProvider: (process.env.AUTH_PROVIDER === 'supabase' ? 'supabase' : 'local') as 'supabase' | 'local',
-  sessionSecret: process.env.SESSION_SECRET ?? '',
+  sessionSecret: process.env.SESSION_SECRET || derivedSecret(),
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? '',
   supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '',
   supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY ?? '',

@@ -2,6 +2,7 @@ import postgres from 'postgres';
 import { isLocalDatabase, requireDatabaseUrl, wantDemoUsers } from './_env';
 import { runMigrations } from './migrate-lib';
 import { seed } from './seed-lib';
+import { cleanDatabaseUrl, sslOption } from '../src/lib/database-url';
 
 async function main() {
   const url = requireDatabaseUrl();
@@ -9,7 +10,7 @@ async function main() {
     console.error('Refusing to reset: this deletes all data and is meant for local databases only (use --force if you really mean it).');
     process.exit(1);
   }
-  const sql = postgres(url, { max: 1, onnotice: () => {} });
+  const sql = postgres(cleanDatabaseUrl(url), { max: 1, onnotice: () => {}, ssl: sslOption(url) });
   await sql.unsafe(`
     drop schema if exists public cascade;
     create schema public;
