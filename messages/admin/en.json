@@ -426,7 +426,8 @@
       "anonymize": "Anonymise",
       "anonymizeTitle": "Anonymise this customer?",
       "anonymizeText": "Name, phone, e-mail and notes are removed permanently. Upcoming bookings must be cancelled first.",
-      "anonymized": "Customer anonymised."
+      "anonymized": "Customer anonymised.",
+      "deletionRequest": "Deletion requested by the customer on {date}. Export their data if needed, cancel upcoming lessons, then anonymise the profile."
     },
     "waitlistPage": {
       "title": "Waiting list",

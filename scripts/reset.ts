@@ -1,12 +1,12 @@
 import postgres from 'postgres';
-import { requireDatabaseUrl } from './_env';
+import { isLocalDatabase, requireDatabaseUrl, wantDemoUsers } from './_env';
 import { runMigrations } from './migrate-lib';
 import { seed } from './seed-lib';
 
 async function main() {
   const url = requireDatabaseUrl();
-  if (process.env.NODE_ENV === 'production' && !process.argv.includes('--force')) {
-    console.error('Refusing to reset a database with NODE_ENV=production (use --force if you really mean it).');
+  if ((process.env.NODE_ENV === 'production' || !isLocalDatabase(url)) && !process.argv.includes('--force')) {
+    console.error('Refusing to reset: this deletes all data and is meant for local databases only (use --force if you really mean it).');
     process.exit(1);
   }
   const sql = postgres(url, { max: 1, onnotice: () => {} });
@@ -23,7 +23,7 @@ async function main() {
   });
   await sql.end();
   await runMigrations(url);
-  await seed(url, { demoUsers: !process.argv.includes('--no-demo-users') });
+  await seed(url, { demoUsers: wantDemoUsers(url) });
 }
 
 main().catch((err) => {

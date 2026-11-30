@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { PageHeader, Panel, StatCard, KeyValue } from '@/components/admin/ui';
@@ -28,10 +29,11 @@ export default async function CustomerPage({ params }: { params: Promise<{ local
   const data = await customerProfile(id);
   if (!data) notFound();
   const t = await getTranslations('admin.customer');
-  const [bookings, duplicates, packages] = await Promise.all([
+  const [bookings, duplicates, packages, deletionRequests] = await Promise.all([
     listBookings({ studentId: id, limit: 100, order: 'desc' }),
     findDuplicateCandidates(sql, id),
     sql<{ id: string; name: I18nText; price_tetri: number }[]>`select id, name, price_tetri from lesson_packages where is_active order by sort_order`,
+    sql<{ requested_at: Date; note: string | null }[]>`select requested_at, note from data_requests where student_id = ${id} and kind = 'deletion' and status = 'requested' order by requested_at`,
   ]);
   const s = data.student;
   const finance = user.permissions.has('payments.view');
@@ -53,6 +55,12 @@ export default async function CustomerPage({ params }: { params: Promise<{ local
           )
         }
       />
+      {deletionRequests.length > 0 && (
+        <Alert variant="warning" className="mb-6">
+          {t('deletionRequest', { date: formatDate(deletionRequests[0].requested_at, locale) })}
+          {deletionRequests[0].note ? ` — ${deletionRequests[0].note}` : ''}
+        </Alert>
+      )}
       {s.anonymized_at && <p className="mb-4 text-sm text-danger">{t('anonymized')}</p>}
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         <StatCard label={t('completed')} value={data.stats.completed} />

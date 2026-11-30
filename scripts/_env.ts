@@ -24,3 +24,23 @@ export function requireDatabaseUrl(): string {
   }
   return url;
 }
+
+/** True for databases on this machine (localhost, 127.0.0.1, ::1 or a Unix socket). */
+export function isLocalDatabase(url: string): boolean {
+  try {
+    const host = new URL(url).hostname.replace(/^\[|\]$/g, '');
+    return host === '' || host === 'localhost' || host === '127.0.0.1' || host === '::1';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Demo accounts have a published password, so they are created only for local databases
+ * (or when explicitly requested with --demo-users, e.g. for a disposable staging database).
+ */
+export function wantDemoUsers(url: string): boolean {
+  if (process.argv.includes('--no-demo-users')) return false;
+  if (process.argv.includes('--demo-users')) return true;
+  return isLocalDatabase(url) && process.env.NODE_ENV !== 'production';
+}

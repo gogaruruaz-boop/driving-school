@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ds
+          POSTGRES_PASSWORD: ds_ci_password
+          POSTGRES_DB: driving_school
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ds" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://ds:ds_ci_password@localhost:5432/driving_school
+      TEST_DATABASE_URL: postgres://ds:ds_ci_password@localhost:5432/driving_school_test
+      AUTH_PROVIDER: local
+      NEXT_PUBLIC_SITE_URL: http://localhost:3100
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Throwaway secrets for this run only (never stored).
+      - name: Generate ephemeral secrets
+        run: |
+          echo "SESSION_SECRET=$(openssl rand -base64 48 | tr -d '\n')" >> "$GITHUB_ENV"
+          echo "CRON_SECRET=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - name: Create test database
+        run: PGPASSWORD=ds_ci_password psql -h localhost -U ds -d driving_school -c 'create database driving_school_test'
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run i18n:check
+      - run: npm test
+      - name: Migrate and seed demo data
+        run: npm run db:migrate && npm run db:seed
+      - run: npm run build
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end tests
+        run: npm run test:e2e -- --trace off
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

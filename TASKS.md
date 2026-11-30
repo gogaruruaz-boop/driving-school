@@ -1,72 +1,94 @@
 # TASKS — implementation checklist
 
-Legend: `[x]` done & verified · `[~]` partially implemented (see note) · `[ ]` pending
+Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented with a known gap (see note) ·
+`[ ]` pending. Last updated: 2026-11-30.
 
 ## Milestone 0 — Project setup
 - [x] Inspect repository (empty skeleton: README + .gitignore)
 - [x] PROJECT_SPEC.md, CLAUDE.md, TASKS.md
-- [ ] Next.js 16 + TypeScript + Tailwind 4 + next-intl scaffold
-- [ ] Lint / typecheck / test / build scripts
-- [ ] Environment template (.env.example)
+- [x] Next.js 16 + TypeScript (strict) + Tailwind 4 + next-intl scaffold
+- [x] Lint / typecheck / i18n / test / build scripts
+- [x] Environment template (`.env.example`, every variable documented)
 
 ## Milestone 1 — Database & core libraries
-- [ ] SQL migrations (schema, constraints, RLS, functions)
-- [ ] Migration runner + demo seed (3 vehicles, services, prices, locations, schedules, demo staff)
-- [ ] DB client, time (Asia/Tbilisi), money (tetri), I18nText helpers
-- [ ] Auth adapters (local + Supabase), sessions, RBAC permissions, guards
-- [ ] Rate limiting, audit log
+- [x] SQL migrations: schema, exclusion constraints, triggers, RLS on every table, Supabase-compatible roles
+- [x] Migration runner, idempotent demo seed (3 cars, services, prices, locations, schedules, staff), reset
+- [x] Demo accounts only for local databases; `create-owner` script for production
+- [x] DB client (pooler-safe), time (Asia/Tbilisi), money (tetri), I18nText helpers
+- [~] Auth adapters: local (scrypt + DB sessions) verified end to end; Supabase adapter implemented but
+      **not yet tested against a live Supabase project** (no project credentials in the build environment)
+- [x] RBAC permissions + guards on every action/route, TOTP two-step verification for staff
+- [x] Rate limiting, audit log
 
 ## Milestone 2 — Booking engine (Phase 1 core)
-- [ ] Availability engine (vehicle, instructor, location capacity, buffers, lead time, advance limit)
-- [ ] Automatic vehicle / instructor allocation (configurable strategy)
-- [ ] Temporary holds + expiry, DB-level exclusion constraints
-- [ ] Confirm, cancel, reschedule (policy rules), booking reference, secure manage link
-- [ ] Earliest available slot, alternative suggestions, ICS + Google Calendar link
-- [ ] Multi-lesson + recurring booking, repeat previous booking
-- [ ] Integration tests: concurrency, double booking, cancellation, rescheduling, maintenance
+- [x] Availability engine (car, instructor, location capacity, buffers, lead time, advance limit, exceptions)
+- [x] Automatic car / instructor allocation (balanced / priority / continuity)
+- [x] Checkout holds + expiry sharing the DB exclusion constraints
+- [x] Confirm, cancel, reschedule (policy rules), booking reference, secure manage link
+- [x] Earliest available slot, alternative suggestions, ICS + Google Calendar link
+- [x] Multi-lesson and weekly recurring booking, repeat previous booking
+- [x] Integration tests: concurrency, double booking, cancellation, rescheduling, maintenance
 
 ## Milestone 3 — Public website (Phase 1 core)
-- [ ] Design tokens, typography (Noto Sans + Noto Sans Georgian), UI components
-- [ ] Header, language switcher (keeps current page, remembers choice), footer, demo banner
-- [ ] Homepage sections 1–14, sticky mobile booking button
-- [ ] Vehicles list with filters, vehicle detail with booking calendar
-- [ ] Stage 1, Stage 2, Mock exam, Pricing, Packages, Instructors, About, FAQ, Contacts
-- [ ] Booking wizard (10 steps), confirmation page, booking management page
-- [ ] Legal pages (terms, privacy, cancellation)
-- [ ] SEO: metadata, hreflang, canonical, sitemap, robots, JSON-LD
+- [x] Design tokens, typography (Noto Sans + Noto Sans Georgian), UI components
+- [x] Header, language switcher (keeps page, remembers choice), footer, demo banner, consent banner
+- [x] Home page, sticky mobile booking button
+- [x] Cars list with filters and live next-free time, car detail with booking calendar
+- [x] Stage 1, Stage 2, mock exam, pricing, packages, instructors, about, FAQ, contacts
+- [x] Booking wizard, confirmation page (QR, ICS), booking management page
+- [x] Gift certificates page (purchase in test mode, balance check), campaign landing pages
+- [x] Legal pages (seeded as clearly marked *templates* — need legal review)
+- [x] SEO: metadata, hreflang, canonical, sitemap, robots, JSON-LD
+- [x] Layout verified without horizontal scrolling down to 320 px in ka/en/ru
 
 ## Milestone 4 — Administration (Phase 1 core)
-- [ ] Admin shell + navigation by permission
-- [ ] Dashboard KPIs from real data with date range
-- [ ] Master calendar (day/week/month, vehicle/instructor/location timelines, drag & drop)
-- [ ] Bookings list/detail, manual booking, walk-in, edit, cancel, reassign
-- [ ] Manual payment recording
-- [ ] Fleet basics, services/prices/durations, locations, schedules, exceptions
-- [ ] Business settings (booking rules, allocation strategy, brand)
+- [x] Admin shell + navigation filtered by permission, mobile bottom bar
+- [x] Dashboard KPIs from real data with date range (empty states when there is no data)
+- [x] Master calendar (day/week/month, grouping, drag to move, block time, iCal feeds)
+- [x] Bookings list/detail, staff booking (phone/walk-in), cancel, reschedule, reassign with notification
+- [x] Manual payments and refunds
+- [x] Fleet, services/prices/durations, locations, working hours, exceptions
+- [x] Business settings (booking rules, allocation strategy, brand, payments, loyalty, notifications)
 
 ## Phase 2 — Business automation
-- [ ] Student portal
-- [ ] Instructor portal
-- [ ] CRM
-- [ ] Notifications (outbox, templates, providers, reminders)
-- [ ] Lesson packages
-- [ ] Vehicle maintenance & fleet reminders
-- [ ] Finance & expenses, reports, CSV export
-- [ ] Payment provider adapters (BOG, TBC) in test mode
+- [x] Student portal (lessons, progress, payments/receipts, packages, rewards, notifications, profile, privacy)
+- [x] Instructor portal (today, schedule, own students, attendance, feedback, mock exams, time off, own hours, car issues, QR scan)
+- [x] CRM (notes, tags, duplicates/merge, export, anonymisation, deletion-request notice)
+- [~] Notifications: outbox, templates (3 languages), reminders, review requests, staff alerts done;
+      SMSOffice parameter names to verify with the provider; **Telegram chat linking and the web-push
+      opt-in button are not built** (senders exist)
+- [x] Lesson packages (sale online/office, balance, expiry)
+- [x] Vehicle maintenance, fleet reminders, condition reports
+- [x] Finance & expenses, reports, instructor compensation, CSV export
+- [~] Payment adapters (BOG, TBC): written and wired (callbacks, reconciliation, refunds) but **not verified
+      against the banks' official documentation/sandboxes**; stay in test mode until verified
+- [ ] Refunds do not yet adjust package lesson balances or gift-certificate balances automatically
 
 ## Phase 3 — Advanced
-- [ ] Mock examinations
-- [ ] Skill tracking / learning record
-- [ ] Waiting list
-- [ ] Loyalty, referrals, gift certificates, promo codes
-- [ ] QR check-in
-- [ ] PWA (manifest, icons, service worker, offline public pages)
-- [ ] Analytics (funnel, UTM attribution, consent)
-- [ ] CMS with preview
+- [x] Mock examinations (criteria, severity counts, outcome, recommendations)
+- [x] Skill tracking / learning record
+- [x] Waiting list (single-customer offers with expiry)
+- [x] Loyalty, referrals, gift certificates, promo codes, automatic discounts, campaigns
+- [x] QR check-in (staff-only, no personal data in the code)
+- [x] PWA (manifest, icons, service worker for public pages, offline page)
+- [x] Analytics (first-party funnel, UTM attribution, consent-gated GA4/Meta Pixel)
+- [x] CMS with draft and preview
+
+## Scheduled jobs & deployment
+- [x] `/api/cron/frequent` and `/api/cron/daily` (bearer-protected, idempotent)
+- [x] `vercel.json` (daily job; frequent job documented for Vercel Pro / Supabase pg_cron / external scheduler)
+- [x] Deployment, integration, operations and testing documentation (`docs/`)
+- [~] GitHub Actions CI workflow added; not yet confirmed running on GitHub
 
 ## Quality
-- [ ] Unit tests
-- [ ] Integration tests (real Postgres)
-- [ ] E2E tests (3 languages, mobile, roles)
-- [ ] Production build passes
-- [ ] README, deployment, integration docs
+- [x] Unit tests
+- [x] Integration tests against real PostgreSQL (71 tests in total)
+- [x] E2E tests: booking in 3 languages, all roles, language switching, phone layouts (17 tests)
+- [x] Production build passes; full role/page crawl with no server errors or missing translations
+- [x] README and docs
+
+## Needs the owner (cannot be done without real information or credentials)
+- [ ] Real business details, prices, locations, car photos, instructor profiles (with consent)
+- [ ] Legal texts reviewed by a lawyer (terms, privacy, cancellation policy)
+- [ ] Supabase project, Vercel project and domain
+- [ ] Bank merchant agreements and API credentials (BOG and/or TBC); SMS and e-mail provider accounts
