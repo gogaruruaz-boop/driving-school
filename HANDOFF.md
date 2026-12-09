@@ -17,6 +17,7 @@
 | Рабочая ветка (с неё идёт публикация) | `claude/driving-school-platform` |
 | Pull request (черновик) | https://github.com/gogaruruaz-boop/driving-school/pull/1 |
 | Упрощение сайта, SEO и мобильные цены | https://github.com/gogaruruaz-boop/driving-school/pull/2 |
+| Мобильный редизайн и новый шрифт | https://github.com/gogaruruaz-boop/driving-school/pull/3 |
 | Хостинг | Vercel, проект `driving-school` (команда `dri15`), регион `fra1` (Франкфурт) |
 | База данных | Neon (PostgreSQL), проект `rapid-recipe-49022563` — https://console.neon.tech |
 
@@ -170,6 +171,12 @@ npx playwright test --trace off
 контакты школы для новых баз, не заменяя существующие настройки. Проверка PR #2: локальные lint/typecheck/build,
 55 unit tests, полное CI с отдельным PostgreSQL (88 unit/integration и 22 Playwright; без пропусков),
 проверка desktop и мобильного интерфейса. Проверки production не создают записей.
+
+Мобильный редизайн (PR #3): публичный сайт использует локальные FiraGO 400/500 с лицензией в `src/fonts/firago`.
+Белая/графитовая палитра и типографика ограничены `.site-shell` в `globals.css`; публичная палитра переопределяет
+цвет акцента из настроек, служебные разделы сохраняют прежние шрифты и цвета. В мобильное меню через портал
+передаётся тот же шрифт. Главная использует единый прайс и форму, строки услуг/машин вместо повторных карточек;
+полный CMS-заголовок сохранён, часть после тире показана меньшим размером. Фото и данные базы не менялись.
 
 Миграции запуска (уже применены в боевой базе): `20261210000000_poti_launch.sql`,
 `20261211000000_hours_and_routes.sql`, `20261212000000_cash_payment_one_jetta.sql`.
