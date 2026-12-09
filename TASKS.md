@@ -72,13 +72,17 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
       preserve Render/Vercel discovery and local development, with a production deployment URL fallback.
 - [x] Add six URL regression tests, including production metadata, JSON-LD and robots consistency when
       `NEXT_PUBLIC_SITE_URL` is not configured. All 55 unit tests pass.
-- [~] Individual prices use mobile cards below `md`, keeping service, price, billing unit and transmission visible
-      without the desktop table's horizontal scroll. Desktop table retained; local browser QA is still pending.
+- [x] Individual prices use mobile cards below `md`, keeping service, price, billing unit and transmission visible
+      without the desktop table's horizontal scroll. Desktop table retained.
+- [x] Add a mobile price-visibility regression for 320/390/430 px and collect a 390 px pricing screenshot in CI
+      artifacts, including successful runs.
 - [x] Local lint, TypeScript and translation checks pass (2,185 keys per catalogue, no missing keys).
-- [~] Production build attempted on Windows: Turbopack is blocked by junction creation permissions;
-      the Webpack fallback is blocked by `EPERM` creating a generated `.next` route directory.
-      Recheck the normal build in CI/Linux before release. Integration and local booking E2E tests were not run:
-      no separate local PostgreSQL test database is configured. No deployment or production data changes made.
+- [x] Full Linux CI for PR #2 passed: 55 unit + 33 integration tests, production build without a database,
+      and 15 Playwright tests passed / 1 skipped. CI uses its own PostgreSQL service and temporary data.
+- [~] Local Windows build remains blocked by filesystem permissions (Turbopack junction creation / Webpack
+      generated-route `EPERM`); verified the normal production build in Linux CI instead. Local integration/E2E
+      tests need a separate PostgreSQL test database. Vercel preview builds successfully; opening it requires
+      Vercel authentication. Production branch and customer data have not been changed.
 
 ## Milestone 4 — Administration (Phase 1 core)
 - [x] Admin shell + navigation filtered by permission, mobile bottom bar
