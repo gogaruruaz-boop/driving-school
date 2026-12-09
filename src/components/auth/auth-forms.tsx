@@ -43,12 +43,6 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string | n
       <SubmitButton variant="primary" size="lg">
         {t('signIn')}
       </SubmitButton>
-      <p className="text-center text-sm text-muted-foreground">
-        {t('noAccount')}{' '}
-        <Link href="/register" className="font-medium text-foreground underline-offset-4 hover:underline">
-          {t('registerLink')}
-        </Link>
-      </p>
     </form>
   );
 }

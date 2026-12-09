@@ -8,74 +8,76 @@ import type { Locale } from '@/lib/locales';
 import type { BusinessSettings } from '@/lib/settings-schema';
 
 export async function SiteFooter({ locale, settings, logoUrl }: { locale: Locale; settings: BusinessSettings; logoUrl: string | null }) {
-  const t = await getTranslations({ locale, namespace: 'footer' });
-  const nav = await getTranslations({ locale, namespace: 'nav' });
+  const [t, nav] = await Promise.all([
+    getTranslations({ locale, namespace: 'footer' }),
+    getTranslations({ locale, namespace: 'nav' }),
+  ]);
   const name = t18n(settings.brand.name, locale);
   const year = new Date().getFullYear();
-  const social = Object.entries(settings.social).filter(([, url]) => url);
-  const cols = [
-    { title: t('services'), links: [['/stage-1', nav('stage1')], ['/stage-2', nav('stage2')], ['/packages', nav('packages')], ['/pricing', nav('pricing')]] },
-    { title: t('school'), links: [['/vehicles', nav('vehicles')], ['/about', nav('about')], ['/faq', nav('faq')], ['/contacts', nav('contacts')]] },
-    { title: t('booking'), links: [['/booking', nav('booking')], ['/manage', nav('manageBooking')], ['/account', nav('account')]] },
-    { title: t('legal'), links: [['/terms', nav('terms')], ['/privacy', nav('privacy')], ['/cancellation-policy', nav('cancellation')]] },
+  const whatsapp = settings.contact.whatsapp ? whatsappLink(settings.contact.whatsapp, '') : null;
+  const links = [
+    ['/#lessons', nav('lessons')],
+    ['/pricing', nav('pricing')],
+    ['/vehicles', nav('vehicles')],
+    ['/contacts', nav('contacts')],
+    ['/faq', nav('faq')],
+  ];
+  const legal = [
+    ['/terms', nav('terms')],
+    ['/privacy', nav('privacy')],
+    ['/cancellation-policy', nav('cancellation')],
+    ['/admin', t('staff')],
   ];
   return (
     <footer className="border-t border-border bg-surface/60">
-      <div className="container-page grid gap-12 py-14 lg:grid-cols-[1.3fr_3fr]">
-        <div className="grid content-start gap-4">
-          <Logo name={name} logoUrl={logoUrl} />
-          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">{t('tagline')}</p>
-          <div className="grid gap-1 text-sm">
-            {settings.contact.phone && (
-              <a href={`tel:${settings.contact.phone.replace(/\s/g, '')}`} className="w-fit hover:underline">
-                {formatPhone(settings.contact.phone)}
-              </a>
-            )}
-            {settings.contact.whatsapp && (
-              <a href={whatsappLink(settings.contact.whatsapp, '') ?? '#'} target="_blank" rel="noopener noreferrer" className="w-fit hover:underline">
-                WhatsApp
-              </a>
-            )}
-            {settings.contact.email && (
-              <a href={`mailto:${settings.contact.email}`} className="w-fit hover:underline">
-                {settings.contact.email}
-              </a>
-            )}
-          </div>
-        </div>
-        <div className="grid grid-cols-1 gap-x-6 gap-y-8 min-[360px]:grid-cols-2 sm:grid-cols-4">
-          {cols.map((c) => (
-            <div key={c.title} className="min-w-0">
-              <p className="mb-3 text-sm font-medium">{c.title}</p>
-              <ul className="grid gap-2">
-                {c.links.map(([href, label]) => (
-                  <li key={href}>
-                    <Link href={href} className="text-sm [overflow-wrap:anywhere] text-muted-foreground transition-colors hover:text-foreground">
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+      <div className="container-page py-10 sm:py-12">
+        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-12">
+          <div className="grid max-w-sm gap-3">
+            <Logo name={name} logoUrl={logoUrl} />
+            <p className="text-sm leading-relaxed text-muted-foreground">{t('tagline')}</p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              {settings.contact.phone && (
+                <a href={`tel:${settings.contact.phone.replace(/\s/g, '')}`} className="py-1 hover:underline">
+                  {formatPhone(settings.contact.phone)}
+                </a>
+              )}
+              {whatsapp && (
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="py-1 hover:underline">
+                  {t('whatsapp')}
+                </a>
+              )}
+              {settings.social.instagram && (
+                <a href={settings.social.instagram} target="_blank" rel="noopener noreferrer" className="py-1 hover:underline">
+                  {t('instagram')}
+                </a>
+              )}
             </div>
-          ))}
-        </div>
-      </div>
-      <div className="border-t border-border">
-        <div className="container-page flex flex-col gap-3 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {settings.company.legalName || name}. {t('rights')}
-          </p>
-          {social.length > 0 && (
-            <ul className="flex flex-wrap gap-4">
-              {social.map(([k, url]) => (
-                <li key={k}>
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="capitalize hover:text-foreground">
-                    {k}
-                  </a>
+          </div>
+          <nav aria-label={t('navigation')} className="md:max-w-sm">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {links.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
+                    {label}
+                  </Link>
                 </li>
               ))}
             </ul>
-          )}
+          </nav>
+        </div>
+        <div className="mt-8 flex flex-col gap-4 border-t border-border pt-5 text-xs text-muted-foreground lg:flex-row lg:items-center lg:justify-between">
+          <p>© {year} {settings.company.legalName || name}. {t('rights')}</p>
+          <nav aria-label={t('legal')}>
+            <ul className="flex flex-wrap gap-x-4 gap-y-2">
+              {legal.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="inline-block py-1 [overflow-wrap:anywhere] hover:text-foreground">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

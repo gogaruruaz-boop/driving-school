@@ -10,11 +10,13 @@
 
 | Что | Где |
 |---|---|
-| Живой сайт | https://driving-school-one-coral.vercel.app/ka |
-| Админка | https://driving-school-one-coral.vercel.app/ka/admin |
+| Живой сайт | https://driveschoolpoti.ge/ka |
+| Админка | https://driveschoolpoti.ge/ka/admin |
+| Технический адрес Vercel | https://driving-school-one-coral.vercel.app/ka |
 | Репозиторий | https://github.com/gogaruruaz-boop/driving-school |
 | Рабочая ветка (с неё идёт публикация) | `claude/driving-school-platform` |
 | Pull request (черновик) | https://github.com/gogaruruaz-boop/driving-school/pull/1 |
+| Упрощение сайта, SEO и мобильные цены | https://github.com/gogaruruaz-boop/driving-school/pull/2 (в работе; проверка перед публикацией) |
 | Хостинг | Vercel, проект `driving-school` (команда `dri15`), регион `fra1` (Франкфурт) |
 | База данных | Neon (PostgreSQL), проект `rapid-recipe-49022563` — https://console.neon.tech |
 
@@ -81,16 +83,16 @@ Production Branch). Codex обычно делает свои pull request'ы в 
 
 ## 5. Хостинг и переменные окружения
 
-**Vercel** (Settings → Environment Variables) сейчас содержит только:
+**Vercel** (Settings → Environment Variables) сейчас содержит:
 - `DATABASE_URL` — строка подключения к Neon (секрет; взять в Neon → проект → Connect).
 - `DEPLOY_SEED`, `SEED_DEMO_PASSWORD` — разовое заполнение пустой базы демо-данными (уже не нужно, см. п. 8).
+- `NEXT_PUBLIC_SITE_URL=https://driveschoolpoti.ge` — установлен для **Production** 09.12.2026; выполнен Redeploy.
 
 **Нужно добавить (важно):**
 - `CRON_SECRET` — любая случайная строка от 32 символов. **Без неё ежедневная фоновая задача (`/api/cron/daily`,
   напоминания, очередь уведомлений, обслуживание) отвечает 401 и не выполняется.**
 - `SESSION_SECRET` — случайная строка от 32 символов (сейчас ключ сессий выводится из `DATABASE_URL`; явный ключ надёжнее;
   после добавления все войдут заново).
-- `NEXT_PUBLIC_SITE_URL` — адрес сайта (когда будет свой домен, например `https://driveschoolpoti.ge`).
 
 Случайную строку можно получить командой:
 ```bash
@@ -98,8 +100,17 @@ openssl rand -base64 48
 ```
 После изменения переменных: Vercel → Deployments → последний → Redeploy.
 
-**Свой домен:** купить домен → Vercel → Settings → Domains → Add → прописать DNS-записи, которые покажет Vercel →
-поменять `NEXT_PUBLIC_SITE_URL` → Redeploy.
+**Свой домен подключён 09.12.2026:** `driveschoolpoti.ge` ведёт на Production, `www.driveschoolpoti.ge`
+перенаправляется на него с кодом **308**, сохраняя путь и query. Регистратор — Domenebi.ge;
+NS — `ns1.vercel-dns.com`, `ns2.vercel-dns.com`. Включена DNS-зона Vercel, оба имени имеют
+Valid Configuration и выпущенные HTTPS-сертификаты. Смена регистратора не выполнялась.
+
+Redeploy `dpl_7qYC84hmG53Hn3NnXdLBCorJAnbn` собран из прежнего production-коммита `a3d51694`
+ветки `claude/driving-school-platform`; PR #2 не сливался. Проверены главная и цены (HTTP 200),
+canonical/JSON-LD, robots/sitemap на новом домене, редирект www и переход админки к форме входа.
+Проверка через авторитетные DNS с обычной TLS-валидацией успешна; публичный резолвер 1.1.1.1 уже
+возвращает Vercel. На момент проверки локальный DNS-кеш ещё возвращал старую парковку Domenebi —
+распространение новых DNS может завершиться позже.
 
 **База (Neon):** бэкапы и точки восстановления — в консоли Neon (Branches / Restore). Подробнее `docs/OPERATIONS.md`.
 
@@ -167,10 +178,9 @@ npx playwright test --trace off
    нужны для расписания.
 4. Ссылка Google Maps (профиль компании) → карта на странице контактов + кнопка «оставить отзыв в Google».
 5. Реальная длительность одного маршрута по городу (сейчас 30 мин).
-6. Свой домен (п. 5).
-7. Юридическая проверка текстов «Правила», «Конфиденциальность», «Отмена» (сейчас шаблон, адаптированный под школу).
-8. Если на вторую Jetta (№003) были будущие записи — перенести их в календаре админки (система их не меняла).
-9. Остальное по платформе — см. `TASKS.md` (пункты `[ ]` и `[~]`).
+6. Юридическая проверка текстов «Правила», «Конфиденциальность», «Отмена» (сейчас шаблон, адаптированный под школу).
+7. Если на вторую Jetta (№003) были будущие записи — перенести их в календаре админки (система их не меняла).
+8. Остальное по платформе — см. `TASKS.md` (пункты `[ ]` и `[~]`).
 
 ---
 

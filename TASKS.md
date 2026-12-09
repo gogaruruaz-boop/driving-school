@@ -42,12 +42,12 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Layout verified without horizontal scrolling down to 320 px in ka/en/ru
 
 ## Launch for Drive School Poti (owner data, December 2026)
-- [x] Simple home page: gearbox → training ground / city / both → package or per lesson → prepared WhatsApp message
+- [x] Home booking panel: gearbox and ground/city choices together; WhatsApp and guest calendar available immediately
 - [x] Owner's data: phone / WhatsApp, Instagram, address in Poti, prices (ground 45 ₾/hour, city 50 ₾/route,
       4 routes 200 ₾), Škoda Octavia 2009 and Volkswagen Jetta 2015, city meeting point at the MIA Service Agency
       (address from sa.gov.ge) — migration `20261210000000_poti_launch.sql`
 - [x] Public site in Georgian only (`siteLocales`); /en and /ru links redirect; staff areas keep ka/en/ru
-- [x] Floating WhatsApp / Instagram buttons; Instagram on the contacts page
+- [x] One floating WhatsApp button; Instagram remains in the footer and on the contacts page
 - [x] Demo mode off, online test payment off (on-site payment only), theory and mock exams switched off
 - [x] Placeholder instructor profiles hidden from public pages (still used by the booking engine until real
       instructors are added)
@@ -62,7 +62,7 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
       hides the instructor choice in booking, the instructors page (404), and instructor names on the vehicle,
       about, booking-management and student-portal pages; the booking action ignores a requested instructor
 - [x] Training ground at 195 Guria St; open every day 08:00–20:00 (site, booking engine, structured data);
-      a city route is booked as 30 minutes for now (4 routes ≈ 2 hours, owner's estimate) —
+      a city route is booked as 30 minutes internally for now (public copy does not promise a duration) —
       migration `20261211000000_hours_and_routes.sql`
 - [ ] Google Business Profile (owner is setting it up), Facebook page (none yet)
 - [ ] Real instructor profiles (with consent)
@@ -79,10 +79,28 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Local lint, TypeScript and translation checks pass (2,185 keys per catalogue, no missing keys).
 - [x] Full Linux CI for PR #2 passed: 55 unit + 33 integration tests, production build without a database,
       and 15 Playwright tests passed / 1 skipped. CI uses its own PostgreSQL service and temporary data.
-- [~] Local Windows build remains blocked by filesystem permissions (Turbopack junction creation / Webpack
-      generated-route `EPERM`); verified the normal production build in Linux CI instead. Local integration/E2E
-      tests need a separate PostgreSQL test database. Vercel preview builds successfully; opening it requires
-      Vercel authentication. Production branch and customer data have not been changed.
+- [x] Local Windows production build passes after the filesystem permissions reset. Local integration/E2E
+      tests still need a separate PostgreSQL test database; full verification uses the isolated PostgreSQL in CI.
+
+## Public UI / UX simplification — 2026-12-09
+- [x] Prices in the hero, two lesson cards with meeting points, a single booking panel, compact process / fleet /
+      FAQ / contacts, and reviews only when real published reviews exist. No new photos or placeholder photo blocks.
+- [x] Remove student account links and registration prompts from public navigation, login and guest management;
+      preserve existing accounts, server authorization and staff access via the footer.
+- [x] Four public navigation links, one WhatsApp shortcut, guest calendar with chosen service/gearbox prefilled;
+      route bundles prepare a WhatsApp request and explain that the calendar books one lesson.
+- [~] Review translated copy and production data migration, run the full database/browser CI, inspect desktop and
+      mobile screenshots, then publish PR #2 to the configured production branch.
+
+## Custom domain — 2026-12-09
+- [x] Connect `driveschoolpoti.ge` to Production and configure `www.driveschoolpoti.ge` as a 308 redirect to apex.
+- [x] Enable Vercel DNS; both domains have valid configuration and HTTPS certificates. Registrar remains Domenebi.ge.
+- [x] Set `NEXT_PUBLIC_SITE_URL=https://driveschoolpoti.ge` for Production and redeploy the existing production
+      commit `a3d51694` successfully (`dpl_7qYC84hmG53Hn3NnXdLBCorJAnbn`). PR #2 remains a draft.
+- [x] Verify HTTPS, home/pricing HTTP 200, canonical/JSON-LD, robots/sitemap, www path/query preservation,
+      and the admin-to-login redirect using the authoritative Vercel DNS address with normal TLS validation.
+- [~] Public resolver 1.1.1.1 has the new records; the local resolver still cached the former Domenebi parking
+      address at verification time. Full DNS cache propagation is external to the application.
 
 ## Milestone 4 — Administration (Phase 1 core)
 - [x] Admin shell + navigation filtered by permission, mobile bottom bar

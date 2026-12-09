@@ -154,16 +154,7 @@ export async function ManageView({ token, bookings, locale, justBooked }: { toke
         ))}
       </ul>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {!first.studentHasAccount && (
-          <div className="rounded-lg border border-border p-5">
-            <p className="font-semibold">{t('createAccountTitle')}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{t('createAccountText')}</p>
-            <Button asChild size="sm" className="mt-4">
-              <Link href={`/register?t=${encodeURIComponent(token)}`}>{t('createAccount')}</Link>
-            </Button>
-          </div>
-        )}
+      <div className="mt-8">
         <div className="rounded-lg border border-border p-5">
           <p className="font-semibold">{t('bookMoreTitle')}</p>
           <p className="mt-1 text-sm text-muted-foreground">{t('bookMoreText')}</p>

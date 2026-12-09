@@ -1,14 +1,57 @@
 import { expect, test } from '@playwright/test';
 import { acceptNecessaryOnly, hasNoHorizontalScroll, login, msg } from './helpers';
 
-test('public pages fit the phone screen and the home page starts with the chooser', async ({ page, context, baseURL }) => {
+test('public pages fit the phone screen and the home offers a simple lesson choice', async ({ page, context, baseURL }) => {
   await acceptNecessaryOnly(context, baseURL!);
   for (const url of ['/ka', '/ka/vehicles', '/ka/pricing', '/ka/booking', '/ka/contacts', '/ka/faq']) {
     await page.goto(url);
     expect(await hasNoHorizontalScroll(page), url).toBe(true);
   }
   await page.goto('/ka');
-  await expect(page.getByRole('heading', { name: msg('ka', 'chooser.kindTitle') })).toBeVisible();
+  await expect(page.getByRole('heading', { name: msg('ka', 'chooser.title'), exact: true })).toBeVisible();
+});
+
+test('home prices and lesson names fit small phones', async ({ page, context, baseURL }, testInfo) => {
+  await acceptNecessaryOnly(context, baseURL!);
+  for (const width of [320, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/ka');
+    await page.evaluate(async () => { await document.fonts.ready; });
+    expect(await hasNoHorizontalScroll(page), `home at ${width}px`).toBe(true);
+
+    const priceSummary = page.locator('[data-home-prices]');
+    await expect(priceSummary).toBeVisible();
+    const prices = priceSummary.getByText(/\d[\d\s.,]*\s*₾/);
+    expect(await prices.count(), `home prices at ${width}px`).toBeGreaterThanOrEqual(2);
+    const lessons = page.locator('#lessons');
+    await expect(lessons.getByRole('heading', { name: msg('ka', 'home.refresh.lessonsTitle'), exact: true })).toBeVisible();
+    const names = lessons.getByRole('heading', { level: 3 });
+    expect(await names.count(), `lesson names at ${width}px`).toBeGreaterThanOrEqual(2);
+    for (const item of [...await prices.all(), ...await names.all()]) {
+      await expect(item).toBeVisible();
+      const bounds = await item.boundingBox();
+      const label = `${width}px: ${await item.innerText()}`;
+      expect(bounds, label).not.toBeNull();
+      expect(bounds!.x, `${label} left edge`).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width, `${label} right edge`).toBeLessThanOrEqual(width);
+    }
+
+    if (width === 390 && process.env.CI && !process.env.E2E_BASE_URL) {
+      await page.screenshot({ path: testInfo.outputPath('home-mobile-390.png'), fullPage: true, animations: 'disabled' });
+    }
+  }
+});
+
+test('mobile menu provides public lessons without a student account entry', async ({ page, context, baseURL }) => {
+  await acceptNecessaryOnly(context, baseURL!);
+  await page.goto('/ka');
+  await page.getByRole('button', { name: msg('ka', 'common.menu'), exact: true }).click();
+  const menu = page.getByRole('dialog');
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole('link', { name: msg('ka', 'nav.lessons'), exact: true })).toBeVisible();
+  await expect(page.locator('a[href^="/ka/account"], a[href^="/ka/register"], a[href^="/ka/login"]')).toHaveCount(0);
+  await menu.getByRole('button', { name: msg('ka', 'common.close'), exact: true }).click();
+  await expect(page.locator('footer a[href$="/admin"]')).toBeVisible();
 });
 
 test('individual lesson prices fit phone widths without sideways scrolling', async ({ page, context, baseURL }, testInfo) => {
@@ -36,8 +79,8 @@ test('individual lesson prices fit phone widths without sideways scrolling', asy
       expect(bounds!.x + bounds!.width, `${label} right edge`).toBeLessThanOrEqual(width);
     }
 
-    if (width === 390) {
-      await individualPrices.screenshot({ path: testInfo.outputPath('pricing-mobile-390.png') });
+    if (width === 390 && process.env.CI && !process.env.E2E_BASE_URL) {
+      await page.screenshot({ path: testInfo.outputPath('pricing-mobile-390.png'), fullPage: true, animations: 'disabled' });
     }
   }
 });
