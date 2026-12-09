@@ -219,6 +219,16 @@ export const getPackages = cache(async () => {
   `;
 });
 
+/** Regular opening hours of the school (weekday 1 = Monday … 7 = Sunday), for structured data. */
+export const getBusinessHours = cache(async () =>
+  sql<{ weekday: number; start: string; end: string }[]>`
+    select weekday, to_char(start_time, 'HH24:MI') as start, to_char(end_time, 'HH24:MI') as end
+    from availability_schedules
+    where resource_type = 'business' and valid_from is null and valid_to is null
+    order by weekday, start_time
+  `,
+);
+
 export const getFaqs = cache(async () => sql<{ id: string; question: I18nText; answer: I18nText; is_demo: boolean }[]>`
   select id, question, answer, is_demo from faqs where is_active order by sort_order, created_at
 `);

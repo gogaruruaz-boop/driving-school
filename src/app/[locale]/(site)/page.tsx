@@ -8,7 +8,7 @@ import { VehicleMedia } from '@/components/site/vehicle-media';
 import { ContactBlock, FaqList } from '@/components/site/blocks';
 import { QuickChooser, type ChooserService } from '@/components/site/quick-chooser';
 import { JsonLd, localBusinessJsonLd } from '@/components/site/json-ld';
-import { getContent, getFaqs, getPackages, getPublicServices, getPublicVehicles, type PublicService } from '@/server/catalog';
+import { getContent, getFaqs, getBusinessHours, getPackages, getPublicServices, getPublicVehicles, type PublicService } from '@/server/catalog';
 import { getSettings } from '@/server/settings';
 import { isPreviewMode } from '@/server/content';
 import { pageMetadata } from '@/lib/seo';
@@ -33,13 +33,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const t = await getTranslations('home');
   const tc = await getTranslations('common');
   const tt = await getTranslations('transmission');
-  const [settings, content, services, vehicles, packages, faqs] = await Promise.all([
+  const [settings, content, services, vehicles, packages, faqs, hours] = await Promise.all([
     getSettings(),
     isPreviewMode().then((pv) => getContent(['home.hero.title', 'home.hero.subtitle'], pv)),
     getPublicServices(),
     getPublicVehicles(),
     getPackages(),
     getFaqs(),
+    getBusinessHours(),
   ]);
 
   const ground = toChooserService(services.find((s) => s.locationKind === 'closed_course' && !s.isMockExam), locale);
@@ -53,7 +54,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
   return (
     <>
-      <JsonLd data={localBusinessJsonLd(settings, locale, services)} />
+      <JsonLd data={localBusinessJsonLd(settings, locale, services, hours)} />
 
       {/* Start: one question at a time, ending in a prepared message to the school. */}
       <section id="start" className="scroll-mt-20 border-b border-border bg-surface">

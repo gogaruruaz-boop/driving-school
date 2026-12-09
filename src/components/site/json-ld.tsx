@@ -10,7 +10,22 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 const site = () => (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 /** schema.org DrivingSchool (a LocalBusiness / EducationalOrganization subtype). Only configured facts are included. */
-export function localBusinessJsonLd(settings: BusinessSettings, locale: Locale, services: PublicService[]) {
+const DAYS = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+/** Groups identical opening intervals into schema.org OpeningHoursSpecification entries. */
+export function openingHoursJsonLd(hours: { weekday: number; start: string; end: string }[]) {
+  const groups = new Map<string, number[]>();
+  for (const h of hours) {
+    const key = `${h.start}-${h.end}`;
+    groups.set(key, [...(groups.get(key) ?? []), h.weekday]);
+  }
+  return [...groups.entries()].map(([key, days]) => {
+    const [opens, closes] = key.split('-');
+    return { '@type': 'OpeningHoursSpecification', dayOfWeek: days.map((d) => DAYS[d]).filter(Boolean), opens, closes };
+  });
+}
+
+export function localBusinessJsonLd(settings: BusinessSettings, locale: Locale, services: PublicService[], hours: { weekday: number; start: string; end: string }[] = []) {
   const c = settings.contact;
   const address = t18n(c.address, locale);
   return {
@@ -21,6 +36,8 @@ export function localBusinessJsonLd(settings: BusinessSettings, locale: Locale, 
     ...(c.phone ? { telephone: c.phone } : {}),
     ...(c.email ? { email: c.email } : {}),
     ...(address ? { address: { '@type': 'PostalAddress', streetAddress: address, addressCountry: 'GE' } } : {}),
+    ...(c.mapUrl ? { hasMap: c.mapUrl } : {}),
+    ...(hours.length ? { openingHoursSpecification: openingHoursJsonLd(hours) } : {}),
     currenciesAccepted: 'GEL',
     ...(Object.values(settings.social).filter(Boolean).length ? { sameAs: Object.values(settings.social).filter(Boolean) } : {}),
     hasOfferCatalog: {

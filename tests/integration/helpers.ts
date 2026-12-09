@@ -16,6 +16,14 @@ export async function resetDatabase(opts: { demoUsers?: boolean } = {}) {
   await admin.end();
   await runMigrations(TEST_DB, () => {});
   await seed(TEST_DB, { demoUsers: opts.demoUsers ?? true, log: () => {} });
+  // Engine tests use 60-minute city lessons; the seeded catalogue books a city route as 30 minutes.
+  const fixture = postgres(TEST_DB, { max: 1, onnotice: () => {} });
+  await fixture`
+    insert into service_durations (service_id, transmission, duration_minutes, price_tetri, sort_order)
+    select id, null, 60, 5000, 1 from services where key = 'stage2'
+    on conflict (service_id, transmission, duration_minutes) do nothing
+  `;
+  await fixture.end();
 }
 
 /** Next local date (>= minDaysAhead) that falls on the given ISO weekday. */

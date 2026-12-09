@@ -52,7 +52,10 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Placeholder instructor profiles hidden from public pages (still used by the booking engine until real
       instructors are added)
 - [ ] Car photos (official press photos could not be downloaded from this environment; owner to upload photos)
-- [ ] Training ground address (not given yet), working hours, Google Business Profile
+- [x] Training ground at 195 Guria St; open every day 08:00–20:00 (site, booking engine, structured data);
+      a city route is booked as 30 minutes for now (4 routes ≈ 2 hours, owner's estimate) —
+      migration `20261211000000_hours_and_routes.sql`
+- [ ] Google Business Profile (owner is setting it up), Facebook page (none yet)
 - [ ] Real instructor profiles (with consent)
 
 ## Milestone 4 — Administration (Phase 1 core)
@@ -102,7 +105,7 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] README and docs
 
 ## Needs the owner (cannot be done without real information or credentials)
-- [ ] Remaining business details: training ground address, working hours, car photos, instructor profiles (with consent)
+- [ ] Remaining business details: car photos, instructor profiles (with consent), real route duration
 - [ ] Legal texts reviewed by a lawyer (terms, privacy, cancellation policy) — the public "template" banner was removed at the owner's request; the documents stay flagged `is_template` in the database
 - [ ] Supabase project, Vercel project and domain
 - [ ] Bank merchant agreements and API credentials (BOG and/or TBC); SMS and e-mail provider accounts

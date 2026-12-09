@@ -33,9 +33,9 @@ export const SERVICES = [
     unit: 'route',
     name: t('ქალაქი', 'City', 'Город'),
     short: t(
-      'მართვა ქალაქში მარშრუტების მიხედვით — სულ 4 მარშრუტი.',
-      'City driving by routes — 4 routes in total.',
-      'Вождение в городе по маршрутам — всего 4 маршрута.',
+      'მართვა ქალაქში მარშრუტების მიხედვით — სულ 4 მარშრუტი, დაახლოებით 2 საათი.',
+      'City driving by routes — 4 routes, about 2 hours in total.',
+      'Вождение в городе по маршрутам — всего 4 маршрута, около 2 часов.',
     ),
     description: t(
       'ქალაქში მართავთ ინსტრუქტორთან ერთად რეალურ საგზაო მოძრაობაში. გაკვეთილები ითვლება არა საათებით, არამედ მარშრუტებით: ერთი მარშრუტი — ერთი გაკვეთილი, სულ საჭიროა 4 მარშრუტის გავლა.',
@@ -70,7 +70,8 @@ export const SERVICES = [
 export const DURATIONS: Record<string, { minutes: number; price: number }[]> = {
   // Prices provided by the school: training ground 45 ₾ per hour, city 50 ₾ per route.
   stage1: [{ minutes: 60, price: 4500 }],
-  stage2: [{ minutes: 60, price: 5000 }],
+  // One city route is booked as 30 minutes for now (4 routes ≈ 2 hours, owner's estimate).
+  stage2: [{ minutes: 30, price: 5000 }],
   mock_exam: [{ minutes: 60, price: 7000 }],
 }
 
@@ -80,8 +81,8 @@ export const LOCATIONS = [
     kind: 'closed_course',
     capacity: 2,
     name: t('სასწავლო მოედანი', 'Training ground', 'Учебная площадка'),
-    address: null,
-    mapUrl: null,
+    address: t('გურიის ქ. 195, ფოთი (სოკარის ბენზინგასამართი სადგურის უკან)', '195 Guria St, Poti (behind the SOCAR petrol station)', 'ул. Гурии, 195, Поти (за заправкой SOCAR)'),
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('გურიის ქუჩა 195, ფოთი'),
     description: t(
       'დაძვრა, მანევრები, უკუსვლა და პარკირება — საგზაო მოძრაობის გარეშე.',
       'Starting, manoeuvres, reversing and parking — away from traffic.',
@@ -234,26 +235,24 @@ export const INSTRUCTOR_BIO = t(
   'Демонстрационный профиль. Имя, фото, опыт и языки инструктора добавляются в панели администратора.',
 );
 
-export const BUSINESS_HOURS: [number, string, string][] = [
-  [1, '09:00', '20:00'],
-  [2, '09:00', '20:00'],
-  [3, '09:00', '20:00'],
-  [4, '09:00', '20:00'],
-  [5, '09:00', '20:00'],
-  [6, '09:00', '18:00'],
-];
+/** The school works every day 08:00–20:00 (weekday 1 = Monday … 7 = Sunday). */
+export const BUSINESS_HOURS: [number, string, string][] = [1, 2, 3, 4, 5, 6, 7].map((wd): [number, string, string] => [wd, '08:00', '20:00']);
 
 export const PACKAGES = [
   {
     slug: 'city-four-routes',
     service: 'stage2',
     lessons: 4,
-    minutes: 60,
+    minutes: 30,
     price: 20000,
     validity: 180,
     demo: false,
     name: t('ქალაქი — 4 მარშრუტი', 'City — 4 routes', 'Город — 4 маршрута'),
-    description: t('ქალაქის სრული კურსი ერთიანი გადახდით.', 'The full city course paid at once.', 'Полный курс в городе одной оплатой.'),
+    description: t(
+      'ქალაქის სრული კურსი ერთიანი გადახდით: 4 მარშრუტი, სულ დაახლოებით 2 საათი.',
+      'The full city course in one payment: 4 routes, about 2 hours in total.',
+      'Полный курс в городе одной оплатой: 4 маршрута, всего около 2 часов.',
+    ),
   },
 ] as const
 
@@ -315,9 +314,9 @@ export const FAQS: [T3, T3][] = [
   [
     t('რა განსხვავებაა მოედანსა და ქალაქს შორის?', 'What is the difference between the training ground and the city?', 'Чем отличаются площадка и город?'),
     t(
-      'მოედანზე ვარჯიში ტარდება დახურულ სასწავლო მოედანზე: საბაზისო უნარები, მანევრები და პარკირება, გადახდა საათობრივია. ქალაქში მართავთ რეალურ საგზაო მოძრაობაში მარშრუტების მიხედვით — სულ 4 მარშრუტი. ქალაქის გაკვეთილზე ვხვდებით მომსახურების სააგენტოსთან (ჭავჭავაძის ქ. 146).',
-      'The training ground is a closed course for core skills, manoeuvres and parking, paid by the hour. In the city you drive in real traffic by routes — 4 routes in total. City lessons start at the Service Agency (146 Chavchavadze St).',
-      'Площадка — это закрытая учебная площадка: базовые навыки, манёвры и парковка, оплата почасовая. В городе вы ездите в реальном движении по маршрутам — всего 4 маршрута. На занятия в городе встречаемся у Агентства услуг (ул. Чавчавадзе, 146).',
+      'მოედანზე ვარჯიში ტარდება დახურულ სასწავლო მოედანზე: საბაზისო უნარები, მანევრები და პარკირება, გადახდა საათობრივია. ქალაქში მართავთ რეალურ საგზაო მოძრაობაში მარშრუტების მიხედვით — სულ 4 მარშრუტი, დაახლოებით 2 საათი. ქალაქის გაკვეთილზე ვხვდებით მომსახურების სააგენტოსთან (ჭავჭავაძის ქ. 146).',
+      'The training ground is a closed course for core skills, manoeuvres and parking, paid by the hour. In the city you drive in real traffic by routes — 4 routes, about 2 hours in total. City lessons start at the Service Agency (146 Chavchavadze St).',
+      'Площадка — это закрытая учебная площадка: базовые навыки, манёвры и парковка, оплата почасовая. В городе вы ездите в реальном движении по маршрутам — всего 4 маршрута, около 2 часов. На занятия в городе встречаемся у Агентства услуг (ул. Чавчавадзе, 146).',
     ),
   ],
   [
