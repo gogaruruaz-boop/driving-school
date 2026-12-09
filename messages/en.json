@@ -240,7 +240,9 @@
     "text": "We use essential cookies to run the site. With your permission we also use analytics to improve the booking experience.",
     "policy": "Privacy policy",
     "accept": "Allow analytics",
-    "necessaryOnly": "Essential only"
+    "necessaryOnly": "Essential only",
+    "shortText": "Essential cookies run the site. Analytics is optional.",
+    "details": "Details"
   },
   "search": {
     "label": "Find a lesson time",

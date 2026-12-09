@@ -76,7 +76,7 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
       without the desktop table's horizontal scroll. Desktop table retained.
 - [x] Add a mobile price-visibility regression for 320/390/430 px and collect a 390 px pricing screenshot in CI
       artifacts, including successful runs.
-- [x] Local lint, TypeScript and translation checks pass (2,239 keys per catalogue, no missing keys).
+- [x] Local lint, TypeScript and translation checks pass (2,241 keys per catalogue, no missing keys).
 - [x] Full Linux CI for PR #2 passed: 55 unit + 33 integration tests, production build without a database,
       and 22 Playwright tests passed / 0 skipped. CI uses its own PostgreSQL service and temporary data.
 - [x] Local Windows production build passes after the filesystem permissions reset. Local integration/E2E
@@ -94,6 +94,8 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
       the prepared route price and preselected guest calendar without creating a live booking.
 - [x] Correct anchor spacing for the existing sticky-header scroll padding; make CI screenshot capture wait for
       the existing lazy-loaded car images.
+- [x] Compact the first-visit cookie panel with two equally sized 44 px choices, keeping optional analytics off
+      until explicit consent and respecting the mobile sticky booking bar.
 
 ## Custom domain — 2026-12-09
 - [x] Connect `driveschoolpoti.ge` to Production and configure `www.driveschoolpoti.ge` as a 308 redirect to apex.

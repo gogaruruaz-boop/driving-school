@@ -30,20 +30,19 @@ export function ConsentBanner({ gaId, pixelId }: { gaId: string; pixelId: string
         <Script id="meta-pixel" strategy="afterInteractive">{`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');`}</Script>
       )}
       {consent === null && (
-        <div role="dialog" aria-live="polite" aria-label={t('title')} className="fixed inset-x-3 bottom-[88px] z-40 mx-auto max-w-xl rounded-lg border border-border bg-background p-4 shadow-lg md:right-auto md:bottom-4 md:left-4 md:mx-0 md:max-w-sm">
-          <p className="text-sm font-medium">{t('title')}</p>
-          <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
-            {t('text')}{' '}
+        <div role="dialog" aria-live="polite" aria-label={t('title')} className="consent-banner fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-xl rounded-lg border border-border bg-background p-3 shadow-lg md:right-auto md:bottom-4 md:left-4 md:mx-0 md:max-w-sm">
+          <p className="text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
+            {t('shortText')}{' '}
             <Link href="/privacy" className="underline">
-              {t('policy')}
+              {t('details')}
             </Link>
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Button size="sm" onClick={() => setConsent('analytics')}>
-              {t('accept')}
-            </Button>
-            <Button size="sm" variant="outline" onClick={() => setConsent('necessary')}>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Button size="sm" variant="outline" className="h-auto min-h-11 px-2 py-2 text-xs leading-snug whitespace-normal" onClick={() => setConsent('necessary')}>
               {t('necessaryOnly')}
+            </Button>
+            <Button size="sm" variant="outline" className="h-auto min-h-11 px-2 py-2 text-xs leading-snug whitespace-normal" onClick={() => setConsent('analytics')}>
+              {t('accept')}
             </Button>
           </div>
         </div>
