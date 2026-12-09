@@ -18,6 +18,7 @@
 | Pull request (черновик) | https://github.com/gogaruruaz-boop/driving-school/pull/1 |
 | Упрощение сайта, SEO и мобильные цены | https://github.com/gogaruruaz-boop/driving-school/pull/2 |
 | Мобильный редизайн и новый шрифт | https://github.com/gogaruruaz-boop/driving-school/pull/3 |
+| Выбранная владельцем дорожная графика | https://github.com/gogaruruaz-boop/driving-school/pull/4 |
 | Хостинг | Vercel, проект `driving-school` (команда `dri15`), регион `fra1` (Франкфурт) |
 | База данных | Neon (PostgreSQL), проект `rapid-recipe-49022563` — https://console.neon.tech |
 
@@ -180,6 +181,9 @@ Noto Sans Georgian для грузинского и Manrope для латини�
 Выбор коробки/практики расположен ниже; календарь доступен сразу и без регистрации. Новых фото нет.
 `20261214000000_road_graphics_hero.sql` меняет только опубликованные title/subtitle главной; seed зеркалит текст.
 Важно: Vercel Preview и Production сейчас используют одну базу, поэтому миграции preview меняют общие CMS-данные.
+Проверка кода PR #4 (`db9a1313`): lint/types/i18n/build, 88 unit/integration и 22 Playwright прошли без пропусков
+(Actions run `48383409541`). Проверены ширины 320/390/430, CTA на первом экране, сохранение выбора в гостевом
+календаре, превью Vercel и снимки мобильной/широкой версии. Контраст основного/вторичного текста и CTA выше 4.5:1.
 
 Миграции запуска (уже применены в боевой базе): `20261210000000_poti_launch.sql`,
 `20261211000000_hours_and_routes.sql`, `20261212000000_cash_payment_one_jetta.sql`.

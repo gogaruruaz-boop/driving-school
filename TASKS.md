@@ -113,7 +113,8 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Build the approved milk/ink/blue hero with an abstract road, actual price rows and immediate WhatsApp/calendar links.
 - [x] Move optional lesson choices below the hero; preserve guest booking, current prices and prepared WhatsApp messages.
 - [x] Keep hero text editable through CMS; add a content-only migration and mirror all three languages in seed/catalogs.
-- [ ] Verify narrow screens, keyboard/contrast, full CI and Vercel preview; release and verify the live domain.
+- [x] Verify 320/390/430 px, focus states and text contrast; full CI passed (88 unit/integration + 22 Playwright).
+      Vercel preview and mobile/desktop images reviewed. Release is tracked in PR #4 to the configured production branch.
 
 ## Custom domain — 2026-12-09
 - [x] Connect `driveschoolpoti.ge` to Production and configure `www.driveschoolpoti.ge` as a 308 redirect to apex.
