@@ -18,6 +18,8 @@ test('home prices and lesson names fit small phones', async ({ page, context, ba
     await page.goto('/ka');
     await page.evaluate(async () => { await document.fonts.ready; });
     expect(await hasNoHorizontalScroll(page), `home at ${width}px`).toBe(true);
+    // The main action remains reachable on the first screen at common phone widths.
+    await expect(page.locator('#start').getByRole('link', { name: msg('ka', 'home.refresh.whatsapp'), exact: true })).toBeInViewport({ ratio: 1 });
 
     const priceSummary = page.locator('[data-home-prices]');
     await expect(priceSummary).toBeVisible();

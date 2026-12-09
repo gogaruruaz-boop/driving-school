@@ -478,14 +478,14 @@ When you cancel in time, the package lesson is returned to your balance.`,
 
 export const CONTENT: Record<string, T3> = {
   'home.hero.title': t(
-    'მართვის გაკვეთილები ფოთში — მექანიკა და ავტომატიკა',
-    'Driving lessons in Poti — manual and automatic',
-    'Уроки вождения в Поти — механика и автомат',
+    'ისწავლე მართვა ფოთში.',
+    'Learn to drive in Poti.',
+    'Учись водить в Поти.',
   ),
   'home.hero.subtitle': t(
-    'კოლოფი და პრაქტიკის ტიპი აქვე აირჩიეთ, მოგვწერეთ WhatsApp-ზე ან დაჯავშნეთ დრო კალენდარში. ანგარიშის შექმნა საჭირო არ არის.',
-    'Choose your gearbox and practice type here, then message us on WhatsApp or pick a time in the calendar. No account needed.',
-    'Выберите коробку и вид практики здесь, затем напишите в WhatsApp или выберите время в календаре. Аккаунт не нужен.',
+    'მექანიკა და ავტომატიკა. მოედანი და ქალაქი.',
+    'Manual and automatic. Training ground and city.',
+    'Механика и автомат. Площадка и город.',
   ),
   'about.body': t(
     'Drive School Poti — ავტოსკოლა ფოთში. ვატარებთ პრაქტიკულ მართვის გაკვეთილებს მექანიკურ და ავტომატურ მანქანებზე: სასწავლო მოედანზე — საათობრივად, ქალაქში — მარშრუტებით.\n\nმოგვწერეთ WhatsApp-ზე ან Instagram-ზე და შევარჩევთ თქვენთვის მოსახერხებელ დროს.',

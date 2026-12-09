@@ -1,5 +1,5 @@
 import { NextIntlClientProvider } from 'next-intl';
-import localFont from 'next/font/local';
+import { Manrope } from 'next/font/google';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { SiteHeader } from '@/components/site/header';
 import { SiteFooter } from '@/components/site/footer';
@@ -15,12 +15,9 @@ import { pick } from '@/lib/pick';
 import type { Locale } from '@/lib/locales';
 import { CLIENT_NAMESPACES } from '@/lib/site';
 
-const publicFont = localFont({
-  src: [
-    { path: '../../../fonts/firago/FiraGO-Regular.woff2', weight: '400', style: 'normal' },
-    { path: '../../../fonts/firago/FiraGO-Medium.woff2', weight: '500', style: 'normal' },
-  ],
-  variable: '--font-firago',
+const publicFont = Manrope({
+  subsets: ['latin', 'cyrillic'],
+  variable: '--font-manrope',
   display: 'swap',
   preload: true,
 });

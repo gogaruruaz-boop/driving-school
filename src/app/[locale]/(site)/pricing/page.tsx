@@ -108,10 +108,10 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         <p className="mt-2 text-sm text-muted-foreground">{t('transparent', { hours: settings.booking.cancellationNoticeHours })}</p>
       </Section>
       <Section>
-        <div className="flex flex-col items-start gap-4 rounded-lg bg-graphite p-8 text-white sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-start gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xl font-semibold">{t('ctaTitle')}</p>
-            <p className="mt-1 text-sm text-white/70">{t('ctaText')}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t('ctaText')}</p>
           </div>
           <Button asChild variant="brand" size="lg">
             <Link href="/booking">{tc('bookLesson')}</Link>

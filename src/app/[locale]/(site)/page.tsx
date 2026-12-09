@@ -14,6 +14,7 @@ import { pageMetadata } from '@/lib/seo';
 import { t18n } from '@/lib/i18n-text';
 import { formatMoney } from '@/lib/money';
 import { durationLabel } from '@/lib/units';
+import { whatsappLink } from '@/lib/contact-links';
 import type { Locale } from '@/lib/locales';
 
 export const dynamic = 'force-dynamic';
@@ -62,32 +63,33 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     .map((pkg) => ({ id: pkg.id, name: t18n(pkg.name, locale), serviceId: pkg.service_id!, transmission: pkg.transmission, lessons: pkg.lessons_count, priceTetri: pkg.price_tetri }));
   const cityBundle = cityService ? packages.find((pkg) => pkg.service_id === cityService.id && pkg.unit === 'route' && !pkg.transmission) : undefined;
   const title = t18n(content['home.hero.title'], locale) || t('hero.fallbackTitle');
-  const [headline, ...titleDetails] = title.split(' — ');
   const subtitle = t18n(content['home.hero.subtitle'], locale) || t('refresh.subtitle');
+  const whatsapp = whatsappLink(settings.contact.whatsapp, t('refresh.message'));
 
   return (
     <div className="site-home">
       <JsonLd data={localBusinessJsonLd(settings, locale, services, hours)} />
       <section id="start" className="home-intro">
-        <div className="container-page grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-20">
-          <div>
-            <h1 className="home-title">
-              {headline}
-              {titleDetails.length > 0 && <span className="mt-3 block text-base leading-normal text-muted-foreground"><span className="sr-only"> — </span>{titleDetails.join(' — ')}</span>}
-            </h1>
+        <div className="container-page home-hero-grid">
+          <div className="hero-poster">
+            <p className="hero-eyebrow">{t('road.location')}</p>
+            <h1 className="home-title">{title}</h1>
             <p className="home-description">{subtitle}</p>
+            <div className="road-curve" aria-hidden="true" />
+          </div>
+          <div className="hero-offer">
             {lessonServices.length > 0 && (
               <dl data-home-prices className="home-prices">
                 {lessonServices.map((service) => {
                   const duration = lowestDuration(service)!;
                   const varied = service.durations.some((item) => item.priceTetri !== duration.priceTetri);
                   return (
-                    <div key={service.id} className="min-w-0">
-                      <dt className="text-[13px] text-muted-foreground">{t18n(service.name, locale)}</dt>
-                      <dd>
+                    <div key={service.id}>
+                      <dt>{t18n(service.name, locale)}</dt>
+                      <dd className="text-right">
                         {varied && <span className="mr-1 text-xs text-muted-foreground">{tc('from')}</span>}
                         <span className="home-price whitespace-nowrap tabular">{formatMoney(duration.priceTetri, locale)}</span>
-                        <span className="mt-1 block text-xs text-muted-foreground">{t('refresh.perUnit', { unit: durationLabel(service.unit, duration.minutes, tc as never) })}</span>
+                        <span className="home-price-unit">{t('refresh.perUnit', { unit: durationLabel(service.unit, duration.minutes, tc as never) })}</span>
                       </dd>
                     </div>
                   );
@@ -95,8 +97,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               </dl>
             )}
             {cityBundle && <p className="mt-3 text-xs text-muted-foreground">{t('refresh.cityBundle', { count: cityBundle.lessons_count, price: formatMoney(cityBundle.price_tetri, locale) })}</p>}
+            <div className="hero-actions">
+              {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="hero-primary">{t('refresh.whatsapp')}<ArrowUpRight className="size-4 shrink-0" aria-hidden /></a>}
+              <p className="mt-3 text-center text-xs text-muted-foreground">{t('refresh.payment')}</p>
+              <Link href="/booking" className="home-text-link mt-1 justify-center">{t('refresh.calendar')}<ArrowUpRight className="size-3.5" aria-hidden /></Link>
+            </div>
           </div>
-          <div id="choose" className="scroll-mt-2 lg:pt-1">
+        </div>
+      </section>
+
+      <Section id="choose" className="home-section home-choose scroll-mt-2">
+        <div className="grid gap-7 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          <div>
+            <SectionHeader title={t('road.chooseTitle')} />
+            <p className="max-w-sm text-[15px] leading-relaxed text-muted-foreground">{t('road.chooseText')}</p>
+          </div>
+          <div>
             <QuickChooser
               transmissions={transmissions.length ? [...transmissions] : ['manual', 'automatic']}
               ground={toChooserService(groundService, locale)}
@@ -107,7 +123,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             />
           </div>
         </div>
-      </section>
+      </Section>
 
       {lessonServices.length > 0 && (
         <Section id="lessons" className="home-section scroll-mt-2">
