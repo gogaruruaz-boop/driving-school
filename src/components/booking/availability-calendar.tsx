@@ -181,7 +181,7 @@ export function AvailabilityCalendar({
                   days && !inRange && 'text-border-strong',
                   inRange && !available && 'text-muted-foreground hover:bg-surface',
                   inRange && available && 'font-medium text-foreground hover:bg-surface',
-                  isSelected && 'bg-graphite text-white hover:bg-graphite',
+                  isSelected && 'bg-brand text-brand-foreground hover:bg-brand-hover',
                 )}
               >
                 {Number(d.slice(8))}
@@ -208,7 +208,7 @@ export function AvailabilityCalendar({
               type="button"
               onClick={() => setPart(p)}
               aria-pressed={part === p}
-              className={cn('h-8 rounded-full border px-3 text-[13px] transition-colors', part === p ? 'border-foreground bg-foreground text-white' : 'border-border hover:border-border-strong')}
+                className={cn('h-8 rounded-full border px-3 text-[13px] transition-colors', part === p ? 'border-brand bg-brand text-brand-foreground' : 'border-border hover:border-border-strong')}
             >
               {t(`part.${p}`)}
             </button>
@@ -235,7 +235,7 @@ export function AvailabilityCalendar({
                   onClick={() => onSelect(s)}
                   className={cn(
                     'h-11 rounded-md border text-sm font-medium tabular transition-[border-color,background-color,box-shadow]',
-                    isSel ? 'border-foreground bg-foreground text-white' : 'border-border hover:border-foreground/50 hover:shadow-sm',
+                    isSel ? 'border-brand bg-brand text-brand-foreground' : 'border-border hover:border-brand/50 hover:shadow-sm',
                   )}
                 >
                   {formatTime(s.start, locale)}

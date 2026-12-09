@@ -364,7 +364,7 @@
   "home": {
     "hero": {
       "eyebrow": "Practical driving lessons",
-      "fallbackTitle": "Practical driving lessons, booked in minutes",
+      "fallbackTitle": "Learn to drive in Poti.",
       "points": {
         "realtime": "Real-time availability",
         "choose": "Choose your car and instructor",
@@ -434,7 +434,7 @@
     },
     "refresh": {
       "eyebrow": "Training ground and city practice",
-      "subtitle": "Training ground or city — choose your practice and a convenient time. No account needed.",
+      "subtitle": "Manual and automatic. Training ground and city.",
       "perUnit": "/ {unit}",
       "cityBundle": "City: {count} routes — {price}",
       "payment": "Pay after the lesson, in cash or by bank transfer.",
@@ -475,6 +475,11 @@
       "faqText": "Answers before your first lesson.",
       "contactTitle": "Let's find a convenient time",
       "contactText": "Message us on WhatsApp or call us. Training-ground and city lessons have different meeting points."
+    },
+    "road": {
+      "location": "Poti · Driving practice",
+      "chooseTitle": "Find your lesson",
+      "chooseText": "Choose your gearbox and practice. Send your choices on WhatsApp or pick a time in the calendar."
     }
   },
   "vehicles": {

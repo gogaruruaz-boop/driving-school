@@ -357,8 +357,8 @@ export function BookingWizard({
                 aria-current={i === step ? 'step' : undefined}
                 className="group w-full text-left disabled:cursor-default"
               >
-                <span className={cn('block h-1 rounded-full transition-colors', i <= step ? 'bg-foreground' : 'bg-border')} />
-                <span className={cn('mt-2 flex min-w-0 items-center gap-1.5 text-xs font-medium sm:text-[13px]', i === step ? 'text-foreground' : 'text-muted-foreground')}>
+                <span className={cn('block h-1 rounded-full transition-colors', i <= step ? 'bg-brand' : 'bg-border')} />
+                <span className={cn('mt-2 flex min-w-0 items-center gap-1.5 text-xs font-medium sm:text-[13px]', i <= step ? 'text-brand' : 'text-muted-foreground')}>
                   {i < step && <Check className="size-3.5 shrink-0" aria-hidden />}
                   {/* Phones show the current step's name only; the others keep their number (full names stay available to screen readers). */}
                   <span className={cn('min-w-0 truncate', i !== step && 'sr-only sm:not-sr-only')}>
@@ -390,6 +390,7 @@ export function BookingWizard({
               <Segmented
                 name="transmission"
                 size="lg"
+                className="[&>label:has(input:checked)]:border-brand [&>label:has(input:checked)]:shadow-[inset_0_0_0_1px_var(--brand)]"
                 value={transmission}
                 onChange={(v) => setTransmission(v)}
                 options={(['manual', 'automatic'] as const).map((v) => ({
@@ -407,7 +408,7 @@ export function BookingWizard({
                   const from = s.durations.length ? Math.min(...s.durations.map((d) => d.priceTetri)) : null;
                   const checked = serviceId === s.id;
                   return (
-                    <label key={s.id} className={cn('flex cursor-pointer flex-col rounded-md border p-4 transition-[border-color,box-shadow]', checked ? 'border-foreground shadow-[inset_0_0_0_1px_var(--foreground)]' : 'border-border hover:border-border-strong')}>
+                    <label key={s.id} className={cn('flex cursor-pointer flex-col rounded-md border p-4 transition-[border-color,box-shadow]', checked ? 'border-brand shadow-[inset_0_0_0_1px_var(--brand)]' : 'border-border hover:border-border-strong')}>
                       <input type="radio" name="service" className="sr-only" checked={checked} onChange={() => setServiceId(s.id)} />
                       <span className="font-medium">{s.name}</span>
                       <span className="mt-1 text-[13px] leading-snug text-muted-foreground">{s.short}</span>
@@ -459,6 +460,7 @@ export function BookingWizard({
                 <legend className="mb-3 text-[17px] font-semibold">{t('durationTitle')}</legend>
                 <Segmented
                   name="duration"
+                  className="[&>label:has(input:checked)]:border-brand [&>label:has(input:checked)]:shadow-[inset_0_0_0_1px_var(--brand)]"
                   value={duration ? String(duration) : null}
                   onChange={(v) => setDuration(Number(v))}
                   options={durationOptions.map((d) => ({ value: String(d.minutes), label: durationLabel(service.unit, d.minutes, tc as never), hint: formatMoney(d.priceTetri, locale) }))}
@@ -823,7 +825,7 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
 
 function ChoiceCard({ checked, onSelect, name, title, text, children }: { checked: boolean; onSelect: () => void; name: string; title: string; text?: string; children?: React.ReactNode }) {
   return (
-    <label className={cn('flex cursor-pointer flex-col rounded-md border p-3.5 transition-[border-color,box-shadow]', checked ? 'border-foreground shadow-[inset_0_0_0_1px_var(--foreground)]' : 'border-border hover:border-border-strong')}>
+    <label className={cn('flex cursor-pointer flex-col rounded-md border p-3.5 transition-[border-color,box-shadow]', checked ? 'border-brand shadow-[inset_0_0_0_1px_var(--brand)]' : 'border-border hover:border-border-strong')}>
       <input type="radio" name={name} className="sr-only" checked={checked} onChange={onSelect} />
       {children}
       <span className="text-sm font-medium">{title}</span>
@@ -835,8 +837,8 @@ function ChoiceCard({ checked, onSelect, name, title, text, children }: { checke
 function PaymentOption<T extends string>({ value, current, onChange, title, text, badge }: { value: T; current: T; onChange: (v: T) => void; title: string; text: string; badge?: React.ReactNode }) {
   const checked = value === current;
   return (
-    <label className={cn('flex cursor-pointer items-start gap-3 rounded-md border p-4 transition-[border-color,box-shadow]', checked ? 'border-foreground shadow-[inset_0_0_0_1px_var(--foreground)]' : 'border-border hover:border-border-strong')}>
-      <input type="radio" name="payment" checked={checked} onChange={() => onChange(value)} className="mt-1 size-4 accent-[var(--foreground)]" />
+    <label className={cn('flex cursor-pointer items-start gap-3 rounded-md border p-4 transition-[border-color,box-shadow]', checked ? 'border-brand shadow-[inset_0_0_0_1px_var(--brand)]' : 'border-border hover:border-border-strong')}>
+      <input type="radio" name="payment" checked={checked} onChange={() => onChange(value)} className="mt-1 size-4 accent-[var(--brand)]" />
       <span className="grid gap-0.5">
         <span className="flex items-center gap-2 text-sm font-medium">
           {title} {badge}

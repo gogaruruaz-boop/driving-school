@@ -14,6 +14,12 @@ test('home offers prices, WhatsApp and a guest calendar before any choices', asy
   await expect(calendar).toBeVisible();
   await expect(calendar).toHaveAttribute('href', /\/ka\/booking$/);
 
+  const hero = page.locator('#start');
+  const heroWhatsapp = hero.getByRole('link', { name: msg('ka', 'home.refresh.whatsapp'), exact: true });
+  await expect(heroWhatsapp).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
+  const heroCalendar = hero.getByRole('link', { name: msg('ka', 'home.refresh.calendar'), exact: true });
+  await expect(heroCalendar).toHaveAttribute('href', /\/ka\/booking$/);
+
   const prices = page.locator('[data-home-prices]').getByText(/\d[\d\s.,]*\s*₾/);
   expect(await prices.count()).toBeGreaterThanOrEqual(2);
   for (const price of await prices.all()) await expect(price).toBeVisible();
@@ -24,7 +30,7 @@ test('home offers prices, WhatsApp and a guest calendar before any choices', asy
     await page.screenshot({ path: testInfo.outputPath('home-desktop.png'), fullPage: true, animations: 'disabled' });
   }
 
-  await calendar.click();
+  await heroCalendar.click();
   await expect(page).toHaveURL(/\/ka\/booking$/);
   await expect(page.getByRole('heading', { name: msg('ka', 'booking.title'), exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: msg('ka', 'common.continue'), exact: true })).toBeVisible();

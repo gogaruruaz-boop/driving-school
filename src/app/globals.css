@@ -237,14 +237,25 @@
   }
 }
 
-/* Public website: one reading surface, local Georgian typography, and restrained controls.
-   Staff and existing student areas retain their original tokens and fonts. */
+/* Owner-approved road identity, scoped to public pages and the mobile-menu portal.
+   Manrope handles Latin/numerals; Noto Sans Georgian handles Georgian glyphs. */
 .site-shell {
-  --font-sans: var(--font-firago), ui-sans-serif, system-ui, sans-serif;
-  --brand: var(--graphite);
-  --brand-hover: color-mix(in oklab, var(--graphite) 85%, white);
-  --brand-soft: var(--surface);
-  --brand-ring: color-mix(in oklab, var(--graphite) 25%, transparent);
+  --font-sans: var(--font-manrope), var(--font-noto-georgian), ui-sans-serif, system-ui, sans-serif;
+  --brand: #124bca;
+  --brand-hover: color-mix(in oklab, var(--brand) 85%, black);
+  --brand-soft: color-mix(in oklab, var(--brand) 7%, var(--background));
+  --brand-ring: color-mix(in oklab, var(--brand) 30%, transparent);
+  --background: #f7f8f3;
+  --foreground: #13273d;
+  --graphite: var(--foreground);
+  --muted-foreground: #516070;
+  --subtle-foreground: var(--muted-foreground);
+  --surface: #edf0eb;
+  --surface-2: #e4e9e4;
+  --border: #cfd9df;
+  --border-strong: #b5c3cd;
+  --input: var(--border-strong);
+  --header-height: 60px;
   --radius-sm: 3px;
   --radius: 4px;
   --radius-lg: 6px;
@@ -252,16 +263,16 @@
   --radius-2xl: 8px;
   font-family: var(--font-sans);
   font-synthesis: none;
-  line-height: 1.5;
+  line-height: 1.55;
+  color: var(--foreground);
   background: var(--background);
 }
-.site-shell h1,
 .site-shell h2,
 .site-shell h3,
 .site-shell strong,
 .site-shell .font-semibold,
 .site-shell .font-bold {
-  font-weight: 500;
+  font-weight: 600;
 }
 .site-shell h1,
 .site-shell h2,
@@ -269,40 +280,89 @@
   text-wrap: wrap;
 }
 .site-header { background: var(--background); }
-.site-header-inner { height: 64px; }
-.site-wordmark { letter-spacing: -0.025em; }
-.home-intro { padding-block: 32px 36px; }
+.site-header-inner { height: var(--header-height); }
+.site-wordmark { letter-spacing: -0.035em; }
+.site-header-cta { color: var(--brand); }
+.home-intro { padding-block: 0 26px; }
+.home-hero-grid { display: grid; }
+.hero-poster { position: relative; isolation: isolate; overflow: hidden; padding-block: 27px 28px; }
+.hero-eyebrow { position: relative; z-index: 1; font-size: 12px; color: var(--muted-foreground); }
 .site-shell .home-title {
-  max-width: 24ch;
-  font-size: clamp(27px, 7.5vw, 34px);
-  line-height: 1.2;
-  font-weight: 400;
+  position: relative;
+  z-index: 1;
+  max-width: min(72%, 7em);
+  margin-top: 20px;
+  font-size: 36px;
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
 .home-description {
-  max-width: 42ch;
-  margin-top: 16px;
-  font-size: 15px;
+  position: relative;
+  z-index: 1;
+  max-width: 23ch;
+  margin-top: 18px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--muted-foreground);
 }
+.road-curve {
+  position: absolute;
+  z-index: 0;
+  width: 170px;
+  height: 265px;
+  right: -92px;
+  top: 65px;
+  border: 32px solid var(--brand);
+  border-radius: 100px;
+  transform: rotate(24deg);
+}
+.road-curve::after {
+  content: '';
+  position: absolute;
+  inset: -17px;
+  border: 2px dashed var(--background);
+  border-radius: inherit;
+}
 .home-prices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 24px;
-  border-block: 1px solid var(--border-strong);
-  padding-block: 14px;
+  border-top: 1px solid var(--border);
 }
-.home-prices > div + div {
-  border-left: 1px solid var(--border);
-  padding-left: 24px;
+.home-prices > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-block: 15px;
 }
+.home-prices dt { min-width: 0; font-size: 14px; }
+.home-prices dd { flex-shrink: 0; }
 .home-price {
   display: inline-block;
-  margin-top: 3px;
-  font-size: 30px;
+  font-size: 21px;
   line-height: 1.15;
-  font-weight: 400;
+  font-weight: 650;
+  letter-spacing: -0.035em;
 }
+.home-price-unit { margin-left: 5px; font-size: 11px; color: var(--muted-foreground); }
+.hero-actions { display: grid; margin-top: 22px; }
+.hero-primary {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  background: var(--brand);
+  color: var(--brand-foreground);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.hero-primary:hover { background: var(--brand-hover); }
+.home-choose { background: var(--brand-soft); }
+.home-choose .container-page > div:has(> div > h2) { margin-bottom: 0; }
 .choice-segments {
   overflow: hidden;
   border: 1px solid var(--border-strong);
@@ -318,7 +378,7 @@
   padding-block: 36px;
 }
 .home-section .container-page > div:has(> div > h2) { margin-bottom: 24px; }
-.home-section h2 { font-size: 23px; line-height: 1.3; }
+.home-section h2 { font-size: 23px; line-height: 1.35; letter-spacing: -0.025em; }
 .lesson-row {
   display: grid;
   gap: 12px;
@@ -327,13 +387,15 @@
 }
 .lesson-row:first-child { padding-top: 0; }
 .lesson-row:last-child { border-bottom: 0; padding-bottom: 0; }
-.lesson-row h3 { font-size: 21px; line-height: 1.35; }
+.lesson-row h3 { font-size: 21px; line-height: 1.35; letter-spacing: -0.02em; }
+.lesson-row > div:first-child > span { color: var(--brand); }
 .home-text-link {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
   gap: 4px;
   font-size: 13px;
+  color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: var(--border-strong);
@@ -347,12 +409,29 @@
   .site-shell main h1:not(.home-title) { font-size: 28px; line-height: 1.25; }
   .site-shell main h2:not(.sr-only) { font-size: 23px; line-height: 1.3; }
 }
+@media (width < 23rem) {
+  .site-shell .home-title { font-size: 32px; }
+  .home-prices > div { gap: 8px; }
+  .home-prices dt { font-size: 13px; }
+  .home-price-unit { display: block; margin: 3px 0 0; }
+}
 @media (width >= 48rem) {
-  .home-intro { padding-block: 56px; }
-  .site-shell .home-title { font-size: 44px; line-height: 1.16; }
-  .home-description { font-size: 16px; }
+  .home-intro { padding-block: 0 48px; }
+  .hero-poster { padding-block: 42px; }
+  .site-shell .home-title { font-size: 52px; line-height: 1.18; }
+  .home-description { font-size: 15px; }
+  .road-curve { width: 240px; height: 360px; border-width: 44px; right: 2%; top: 74px; }
+  .road-curve::after { inset: -23px; }
   .home-section { padding-block: 52px; }
   .home-section h2 { font-size: 28px; }
   .lesson-row { grid-template-columns: 1fr 2fr; gap: 48px; padding-block: 28px; }
   .fleet-image { width: 160px; }
+}
+@media (width >= 64rem) {
+  .home-intro { padding-block: 32px 60px; }
+  .home-hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .hero-poster { padding-block: 32px; }
+  .site-shell .home-title { font-size: 60px; }
+  .road-curve { right: -100px; top: 36px; }
+  .hero-offer { padding-block: 32px; }
 }
