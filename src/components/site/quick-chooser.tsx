@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Banknote, CalendarDays, Check, Phone } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { formatMoney } from '@/lib/money';
 import { whatsappLink } from '@/lib/contact-links';
@@ -96,14 +96,13 @@ export function QuickChooser({ transmissions, ground, city, packages, contacts, 
   const bookingHref = `/booking${bookingParams.size ? `?${bookingParams.toString()}` : ''}`;
 
   return (
-    <section aria-labelledby="chooser-title" className="rounded-2xl border border-border bg-background p-4 shadow-sm sm:p-6">
-      <h2 id="chooser-title" className="text-lg font-semibold sm:text-xl">{t('title')}</h2>
-      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t('intro')}</p>
+    <section aria-labelledby="chooser-title" className="lesson-chooser">
+      <h2 id="chooser-title" className="sr-only">{t('title')}</h2>
 
-      <div className="mt-5 grid gap-5">
+      <div className="grid gap-5">
         <fieldset>
-          <legend className="mb-2 text-sm font-medium">{t('transmissionLabel')}</legend>
-          <div className="grid grid-cols-2 gap-2">
+          <legend className="mb-2 text-[13px] text-muted-foreground">{t('transmissionLabel')}</legend>
+          <div className="choice-segments grid grid-cols-2">
             {transmissions.map((value) => (
               <Choice key={value} title={t(value)} selected={transmission === value} onClick={() => pickTransmission(value)} />
             ))}
@@ -111,8 +110,8 @@ export function QuickChooser({ transmissions, ground, city, packages, contacts, 
         </fieldset>
 
         <fieldset>
-          <legend className="mb-2 text-sm font-medium">{t('practiceLabel')}</legend>
-          <div className="grid grid-cols-2 gap-2">
+          <legend className="mb-2 text-[13px] text-muted-foreground">{t('practiceLabel')}</legend>
+          <div className="choice-segments grid grid-cols-2">
             {([['ground', ground], ['city', city]] as const).map(([value, item]) => item && (
               <Choice
                 key={value}
@@ -128,8 +127,8 @@ export function QuickChooser({ transmissions, ground, city, packages, contacts, 
 
         {matchingPackages.length > 0 && (
           <fieldset>
-            <legend className="mb-2 text-sm font-medium">{t('routeCountLabel')}</legend>
-            <div className="flex flex-wrap gap-2">
+            <legend className="mb-2 text-[13px] text-muted-foreground">{t('routeCountLabel')}</legend>
+            <div className="choice-segments flex flex-wrap">
               <Choice title={t('oneRoute')} selected={!selectedPackage} onClick={() => setPackageId(null)} compact />
               {matchingPackages.map((item) => (
                 <Choice
@@ -150,23 +149,21 @@ export function QuickChooser({ transmissions, ground, city, packages, contacts, 
       </div>
 
       <div aria-live="polite" aria-atomic="true">
-        {(transmission || service) && (
-          <dl className="mt-4 grid gap-1.5 rounded-lg bg-surface p-3 text-sm">
-            {transmission && <SummaryRow label={t('sumTransmission')} value={t(transmission)} />}
-            {service && <SummaryRow label={t('sumPractice')} value={service.name} />}
+        {selectedPrice && (
+          <dl className="mt-4 border-b border-border pb-3 text-sm">
             {selectedPrice && <SummaryRow label={t('sumPrice')} value={selectedPrice} />}
           </dl>
         )}
       </div>
 
-      <div className="mt-5 grid gap-2">
+      <div className="mt-6 grid gap-1">
         {wa && (
           <a
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track('chooser_contact', { channel: 'whatsapp', transmission, practice, package: selectedPackage?.id })}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand px-4 py-3 text-center text-sm font-medium text-brand-foreground transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:text-base"
+            className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[4px] bg-brand px-4 py-3 text-center text-[15px] font-medium text-brand-foreground transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <WhatsAppIcon />
             {t('whatsapp')}
@@ -175,27 +172,23 @@ export function QuickChooser({ transmissions, ground, city, packages, contacts, 
         <Link
           href={bookingHref}
           onClick={() => track('chooser_calendar', { transmission, practice })}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border-strong px-3 py-2.5 text-center text-sm font-medium transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-sm px-2 text-center text-[13px] underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
-          <CalendarDays className="size-4 shrink-0" aria-hidden />
           {t('onlineLink')}
+          <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
         </Link>
         {selectedPackage && <p className="text-xs leading-relaxed text-muted-foreground">{t('calendarSingleLesson')}</p>}
         {!wa && !contacts.phone && <p className="text-sm text-muted-foreground">{demo ? t('noContactsDemo') : t('noContacts')}</p>}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border pt-3 text-sm">
-        <p className="inline-flex items-center gap-2 text-muted-foreground">
-          <Banknote className="size-4 shrink-0" aria-hidden />
-          {t('paymentNote')}
-        </p>
+      <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground">
+        <p>{t('paymentNote')}</p>
         {contacts.phone && (
           <a
             href={`tel:${contacts.phone.replace(/\s/g, '')}`}
             onClick={() => track('chooser_contact', { channel: 'phone', transmission, practice })}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-md font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="inline-flex min-h-11 items-center rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
-            <Phone className="size-4" aria-hidden />
             {t('call')}
           </a>
         )}
@@ -219,14 +212,14 @@ function Choice({ title, hint, selected, disabled, onClick, compact = false }: {
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'relative min-h-12 rounded-lg border px-3 py-3 pr-8 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50',
+        'relative min-h-[50px] min-w-0 px-3 py-3 pr-7 text-left transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50',
         compact ? 'flex min-w-0 flex-1 flex-col justify-center gap-0.5 text-sm' : 'grid content-center gap-1',
-        selected ? 'border-brand bg-surface' : 'border-border-strong hover:border-brand/50 hover:bg-surface',
+        selected ? 'bg-brand text-brand-foreground' : 'hover:bg-surface',
       )}
     >
-      <span className="text-sm leading-snug font-medium sm:text-base">{title}</span>
-      {hint && <span className="text-xs leading-snug text-muted-foreground sm:text-sm">{hint}</span>}
-      {selected && <Check className="absolute top-3 right-2 size-4 text-brand" aria-hidden />}
+      <span className="text-[15px] leading-snug">{title}</span>
+      {hint && <span className={compact ? 'text-xs leading-snug opacity-75' : 'sr-only'}>{hint}</span>}
+      {selected && <Check className="absolute top-4 right-2 size-3.5" aria-hidden />}
     </button>
   );
 }

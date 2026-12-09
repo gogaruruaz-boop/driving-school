@@ -236,3 +236,123 @@
     bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }
+
+/* Public website: one reading surface, local Georgian typography, and restrained controls.
+   Staff and existing student areas retain their original tokens and fonts. */
+.site-shell {
+  --font-sans: var(--font-firago), ui-sans-serif, system-ui, sans-serif;
+  --brand: var(--graphite);
+  --brand-hover: color-mix(in oklab, var(--graphite) 85%, white);
+  --brand-soft: var(--surface);
+  --brand-ring: color-mix(in oklab, var(--graphite) 25%, transparent);
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  line-height: 1.5;
+  background: var(--background);
+}
+.site-shell h1,
+.site-shell h2,
+.site-shell h3,
+.site-shell strong,
+.site-shell .font-semibold,
+.site-shell .font-bold {
+  font-weight: 500;
+}
+.site-shell h1,
+.site-shell h2,
+.site-shell h3 {
+  text-wrap: wrap;
+}
+.site-header { background: var(--background); }
+.site-header-inner { height: 64px; }
+.site-wordmark { letter-spacing: -0.025em; }
+.home-intro { padding-block: 32px 36px; }
+.site-shell .home-title {
+  max-width: 24ch;
+  font-size: clamp(27px, 7.5vw, 34px);
+  line-height: 1.2;
+  font-weight: 400;
+}
+.home-description {
+  max-width: 42ch;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+.home-prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 24px;
+  border-block: 1px solid var(--border-strong);
+  padding-block: 14px;
+}
+.home-prices > div + div {
+  border-left: 1px solid var(--border);
+  padding-left: 24px;
+}
+.home-price {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 400;
+}
+.choice-segments {
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+}
+.choice-segments > button + button { border-left: 1px solid var(--border-strong); }
+.choice-segments > button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+.home-section {
+  border-top: 1px solid var(--border);
+  padding-block: 36px;
+}
+.home-section .container-page > div:has(> div > h2) { margin-bottom: 24px; }
+.home-section h2 { font-size: 23px; line-height: 1.3; }
+.lesson-row {
+  display: grid;
+  gap: 12px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--border);
+}
+.lesson-row:first-child { padding-top: 0; }
+.lesson-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.lesson-row h3 { font-size: 21px; line-height: 1.35; }
+.home-text-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border-strong);
+}
+.home-text-link:hover { text-decoration-color: currentColor; }
+.fleet-row { display: flex; min-width: 0; align-items: center; gap: 14px; padding-block: 12px; }
+.fleet-image { width: 104px; flex: none; aspect-ratio: 4 / 3; background-image: none; background-color: transparent; }
+.site-shell:has(.site-home) .contact-fab { display: none; }
+@media (width < 40rem) {
+  .site-shell .container-page { padding-inline: 20px; }
+  .site-shell main h1:not(.home-title) { font-size: 28px; line-height: 1.25; }
+  .site-shell main h2:not(.sr-only) { font-size: 23px; line-height: 1.3; }
+}
+@media (width >= 48rem) {
+  .home-intro { padding-block: 56px; }
+  .site-shell .home-title { font-size: 44px; line-height: 1.16; }
+  .home-description { font-size: 16px; }
+  .home-section { padding-block: 52px; }
+  .home-section h2 { font-size: 28px; }
+  .lesson-row { grid-template-columns: 1fr 2fr; gap: 48px; padding-block: 28px; }
+  .fleet-image { width: 160px; }
+}
