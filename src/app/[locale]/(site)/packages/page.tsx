@@ -10,6 +10,7 @@ import { PageHero, Section } from '@/components/site/section';
 import { getPackages, getPublicServices } from '@/server/catalog';
 import { formatMoney } from '@/lib/money';
 import { t18n } from '@/lib/i18n-text';
+import { durationLabel } from '@/lib/units';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,7 +46,7 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
                     <h2 className="mt-1 text-xl font-semibold">{t18n(p.name, locale)}</h2>
                     <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{t18n(p.description, locale)}</p>
                     <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
-                      <div><dt className="text-muted-foreground">{t('lessonsLabel')}</dt><dd className="font-medium tabular">{p.lessons_count} × {p.duration_minutes} {tc('min')}</dd></div>
+                      <div><dt className="text-muted-foreground">{t('lessonsLabel')}</dt><dd className="font-medium tabular">{p.unit === 'route' ? tc('unit.routes', { count: p.lessons_count }) : `${p.lessons_count} × ${durationLabel(p.unit, p.duration_minutes, tc as never)}`}</dd></div>
                       <div><dt className="text-muted-foreground">{t('perLessonLabel')}</dt><dd className="font-medium tabular">{formatMoney(Math.round(p.price_tetri / p.lessons_count), locale)}</dd></div>
                       <div><dt className="text-muted-foreground">{t('validityLabel')}</dt><dd className="font-medium">{t('days', { count: p.validity_days })}</dd></div>
                       {saving > 0 && <div><dt className="text-muted-foreground">{t('savingLabel')}</dt><dd className="font-medium text-success tabular">{formatMoney(saving, locale)}</dd></div>}

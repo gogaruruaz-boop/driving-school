@@ -11,6 +11,7 @@ import { formatPhone } from '@/lib/phone';
 import type { Locale } from '@/lib/locales';
 import type { PublicInstructor, PublicService } from '@/server/catalog';
 import type { BusinessSettings } from '@/lib/settings-schema';
+import { durationLabel } from '@/lib/units';
 
 const SERVICE_PATHS: Record<string, string> = { stage1: '/stage-1', stage2: '/stage-2', mock_exam: '/mock-exam' };
 export const servicePath = (key: string) => SERVICE_PATHS[key] ?? '/pricing';
@@ -35,11 +36,7 @@ export function ServiceCard({ service, index, locale }: { service: PublicService
         <div>
           <p className="text-xs text-muted-foreground">{tc('from')}</p>
           <p className="text-lg font-semibold tabular">{service.fromPriceTetri !== null ? formatMoney(service.fromPriceTetri, locale) : '—'}</p>
-          {minutes.length > 0 && (
-            <p className="text-xs text-muted-foreground tabular">
-              {[...new Set(minutes)].join(' / ')} {tc('min')}
-            </p>
-          )}
+          {minutes.length > 0 && <p className="text-xs text-muted-foreground tabular">{[...new Set(minutes)].map((m) => durationLabel(service.unit, m, tc as never)).join(' / ')}</p>}
         </div>
         <span className="grid size-9 place-items-center rounded-full border border-border transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-white">
           <ArrowUpRight className="size-4" />

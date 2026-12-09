@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { acceptNecessaryOnly, hasNoHorizontalScroll, login, msg } from './helpers';
 
-test('public pages fit the phone screen and show the booking button', async ({ page, context, baseURL }) => {
+test('public pages fit the phone screen and the home page starts with the chooser', async ({ page, context, baseURL }) => {
   await acceptNecessaryOnly(context, baseURL!);
   for (const url of ['/ka', '/ka/vehicles', '/ka/pricing', '/ka/booking', '/ru', '/en/vehicles']) {
     await page.goto(url);
     expect(await hasNoHorizontalScroll(page), url).toBe(true);
   }
   await page.goto('/ka');
-  await expect(page.getByRole('link', { name: msg('ka', 'common.bookLesson') }).last()).toBeVisible();
+  await expect(page.getByRole('heading', { name: msg('ka', 'chooser.kindTitle') })).toBeVisible();
 });
 
 test('student portal uses a bottom navigation on phones', async ({ page }) => {

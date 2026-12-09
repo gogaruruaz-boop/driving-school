@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { LOCALES, acceptNecessaryOnly, msg, uniquePhone } from './helpers';
 
-const STAGE2 = { ka: 'II ეტაპი — ქალაქში მართვა', en: 'Stage 2 — city driving', ru: 'II этап — вождение в городе' };
+const CITY = { ka: 'ქალაქი', en: 'City', ru: 'Город' };
 
 for (const locale of LOCALES) {
   test(`guest books a lesson (${locale})`, async ({ page, context, baseURL }) => {
     await acceptNecessaryOnly(context, baseURL!);
     await page.goto(`/${locale}/booking`);
     await page.getByText(msg(locale, 'transmission.automatic'), { exact: true }).first().click();
-    await page.getByText(STAGE2[locale]).click();
+    await page.getByText(CITY[locale], { exact: true }).first().click();
     await page.getByRole('button', { name: msg(locale, 'common.continue') }).click();
 
     // Real availability from the API: pick the first free time.

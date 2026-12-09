@@ -36,6 +36,13 @@ const SECTIONS: { id: string; fields: FieldSpec[] }[] = [
   },
   { id: 'social', fields: ['facebook', 'instagram', 'tiktok', 'youtube'].map((k) => ({ path: `social.${k}`, type: 'text' as const })) },
   {
+    id: 'theory',
+    fields: [
+      { path: 'theory.enabled', type: 'bool' },
+      { path: 'theory.priceGel', type: 'number' },
+    ],
+  },
+  {
     id: 'booking',
     fields: [
       { path: 'booking.slotIntervalMinutes', type: 'select', options: ['15', '30', '60'] },

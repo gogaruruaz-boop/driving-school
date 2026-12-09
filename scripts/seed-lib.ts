@@ -59,8 +59,8 @@ export async function seed(databaseUrl: string, opts: SeedOptions = {}) {
       const serviceIds: Record<string, string> = {};
       for (const [i, s] of SERVICES.entries()) {
         const r = await tx<{ id: string }[]>`
-          insert into services (key, slug, name, short_description, description, location_kind, is_mock_exam, sort_order)
-          values (${s.key}, ${s.slug}, ${tx.json(s.name)}, ${tx.json(s.short)}, ${tx.json(s.description)}, ${s.location_kind}, ${s.is_mock_exam}, ${i})
+          insert into services (key, slug, name, short_description, description, location_kind, is_mock_exam, billing_unit, sort_order)
+          values (${s.key}, ${s.slug}, ${tx.json(s.name)}, ${tx.json(s.short)}, ${tx.json(s.description)}, ${s.location_kind}, ${s.is_mock_exam}, ${s.unit}, ${i})
           on conflict (key) do update set slug = excluded.slug
           returning id
         `;
@@ -141,7 +141,7 @@ export async function seed(databaseUrl: string, opts: SeedOptions = {}) {
       for (const [i, p] of PACKAGES.entries()) {
         await tx`
           insert into lesson_packages (slug, name, description, service_id, lessons_count, duration_minutes, price_tetri, validity_days, is_demo, sort_order)
-          values (${p.slug}, ${tx.json(p.name)}, ${tx.json(p.description)}, ${serviceIds[p.service]}, ${p.lessons}, ${p.minutes}, ${p.price}, ${p.validity}, true, ${i})
+          values (${p.slug}, ${tx.json(p.name)}, ${tx.json(p.description)}, ${serviceIds[p.service]}, ${p.lessons}, ${p.minutes}, ${p.price}, ${p.validity}, ${p.demo}, ${i})
           on conflict (slug) do nothing
         `;
       }

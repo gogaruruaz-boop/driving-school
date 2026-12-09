@@ -14,6 +14,7 @@ import { getSettings } from '@/server/settings';
 import { formatMoney } from '@/lib/money';
 import { t18n } from '@/lib/i18n-text';
 import type { Locale } from '@/lib/locales';
+import { durationLabel } from '@/lib/units';
 
 export async function ServicePage({ serviceKey, locale }: { serviceKey: string; locale: Locale }) {
   const t = await getTranslations('servicePage');
@@ -64,9 +65,7 @@ export async function ServicePage({ serviceKey, locale }: { serviceKey: string; 
             <ul className="divide-y divide-border">
               {service.durations.map((d) => (
                 <li key={d.id} className="flex items-center justify-between px-5 py-3.5 text-sm">
-                  <span>
-                    {d.minutes} {tc('min')}
-                  </span>
+                  <span>{durationLabel(service.unit, d.minutes, tc as never)}</span>
                   <span className="font-semibold tabular">{formatMoney(d.priceTetri, locale)}</span>
                 </li>
               ))}

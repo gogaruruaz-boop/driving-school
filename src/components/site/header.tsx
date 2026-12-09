@@ -8,16 +8,17 @@ import { Logo } from './logo';
 import type { Locale } from '@/lib/locales';
 
 export const NAV = [
+  { href: '/pricing', key: 'pricing' },
   { href: '/vehicles', key: 'vehicles' },
+  { href: '/faq', key: 'faq' },
+  { href: '/contacts', key: 'contacts' },
+] as const;
+
+/** Secondary pages, reachable from the mobile menu and the footer. */
+const MORE = [
   { href: '/stage-1', key: 'stage1' },
   { href: '/stage-2', key: 'stage2' },
   { href: '/mock-exam', key: 'mockExam' },
-  { href: '/pricing', key: 'pricing' },
-] as const;
-
-const MORE = [
-  { href: '/instructors', key: 'instructors' },
-  { href: '/contacts', key: 'contacts' },
 ] as const;
 
 export async function SiteHeader({ locale, brandName, logoUrl, accountHref }: { locale: Locale; brandName: string; logoUrl: string | null; accountHref: string | null }) {
@@ -43,7 +44,7 @@ export async function SiteHeader({ locale, brandName, logoUrl, accountHref }: { 
             </Link>
           </Button>
           <Button asChild variant="brand" size="sm" className="h-9 px-4 whitespace-nowrap">
-            <Link href="/booking">
+            <Link href="/#start">
               <span className="sm:hidden">{tc('book')}</span>
               <span className="hidden sm:inline">{tc('bookLesson')}</span>
             </Link>
@@ -51,8 +52,6 @@ export async function SiteHeader({ locale, brandName, logoUrl, accountHref }: { 
           <MobileMenu
             items={[...NAV, ...MORE].map((n) => ({ href: n.href, label: t(n.key) }))}
             extra={[
-              { href: '/packages', label: t('packages') },
-              { href: '/faq', label: t('faq') },
               { href: '/about', label: t('about') },
               { href: '/manage', label: t('manageBooking') },
             ]}

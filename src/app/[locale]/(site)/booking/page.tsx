@@ -59,6 +59,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
           name: t18n(s.name, locale),
           short: t18n(s.shortDescription, locale),
           isMock: s.isMockExam,
+          unit: s.unit,
           durations: s.durations.map((d) => ({ minutes: d.minutes, priceTetri: d.priceTetri, transmission: d.transmission })),
         }))}
         vehicles={bookableVehicles.map((v) => ({

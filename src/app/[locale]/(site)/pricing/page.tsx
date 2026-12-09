@@ -10,6 +10,7 @@ import { getPackages, getPublicServices } from '@/server/catalog';
 import { getSettings } from '@/server/settings';
 import { formatMoney } from '@/lib/money';
 import { t18n } from '@/lib/i18n-text';
+import { durationLabel } from '@/lib/units';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,7 +46,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                 s.durations.map((d, i) => (
                   <tr key={d.id} className="border-b border-border last:border-0">
                     <td className="px-5 py-3.5">{i === 0 ? <Link href={servicePath(s.key)} className="font-medium hover:underline">{t18n(s.name, locale)}</Link> : null}</td>
-                    <td className="px-5 py-3.5 tabular">{d.minutes} {tc('min')}</td>
+                    <td className="px-5 py-3.5 tabular">{durationLabel(s.unit, d.minutes, tc as never)}</td>
                     <td className="px-5 py-3.5 text-muted-foreground">{d.transmission ? tt(d.transmission) : t('both')}</td>
                     <td className="px-5 py-3.5 text-right font-semibold tabular">{formatMoney(d.priceTetri, locale)}</td>
                   </tr>

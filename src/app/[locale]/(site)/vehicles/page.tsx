@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { SlidersHorizontal } from 'lucide-react';
 import { PageHero } from '@/components/site/section';
 import { VehicleCard, vehicleFromPrice } from '@/components/site/vehicle-card';
 import { Button } from '@/components/ui/button';
@@ -12,7 +11,6 @@ import { sql } from '@/server/db';
 import { loadAvailabilityContext } from '@/server/booking/context';
 import { getDaySlots } from '@/server/booking/engine';
 import { pageMetadata } from '@/lib/seo';
-import { t18n } from '@/lib/i18n-text';
 import { addDays, isValidLocalDate, toLocalDate, toLocalTime } from '@/lib/time';
 import { inDayPart, type DayPart } from '@/lib/day-parts';
 import type { Locale } from '@/lib/locales';
@@ -33,7 +31,6 @@ export default async function VehiclesPage({ params, searchParams }: { params: P
   const t = await getTranslations('vehicles');
   const tc = await getTranslations('common');
   const tt = await getTranslations('transmission');
-  const ts = await getTranslations('search');
   const [settings, services, vehicles, next] = await Promise.all([getSettings(), getPublicServices(), getPublicVehicles(), nextAvailableForVehicles()]);
   const today = toLocalDate(Date.now());
 
@@ -76,67 +73,23 @@ export default async function VehiclesPage({ params, searchParams }: { params: P
     return na - nb || a.code.localeCompare(b.code);
   });
 
-  const field = 'h-10 w-full rounded-md border border-input bg-background px-3 text-sm';
   return (
     <>
       <PageHero eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
       <div className="container-page py-10">
-        <form method="get" className="mb-8 grid gap-3 rounded-lg border border-border bg-background p-4 *:min-w-0 sm:grid-cols-2 lg:grid-cols-[repeat(6,minmax(0,1fr))_auto]" aria-label={t('filters')}>
-          <label className="grid gap-1 text-xs font-medium text-muted-foreground">
-            {ts('transmission')}
-            <select name="transmission" defaultValue={transmission ?? ''} className={field}>
-              <option value="">{tc('all')}</option>
-              <option value="manual">{tt('manual')}</option>
-              <option value="automatic">{tt('automatic')}</option>
-            </select>
-          </label>
-          <label className="grid gap-1 text-xs font-medium text-muted-foreground">
-            {ts('lesson')}
-            <select name="service" defaultValue={serviceId ?? ''} className={field}>
-              <option value="">{tc('all')}</option>
-              {services.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {t18n(s.name, locale)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="grid gap-1 text-xs font-medium text-muted-foreground">
-            {ts('date')}
-            <input type="date" name="date" defaultValue={date ?? ''} min={today} max={addDays(today, settings.booking.maxAdvanceDays)} className={field} />
-          </label>
-          <label className="grid gap-1 text-xs font-medium text-muted-foreground">
-            {ts('time')}
-            <select name="part" defaultValue={part} className={field}>
-              <option value="any">{ts('anyTime')}</option>
-              <option value="morning">{ts('morning')}</option>
-              <option value="afternoon">{ts('afternoon')}</option>
-              <option value="evening">{ts('evening')}</option>
-            </select>
-          </label>
-          <label className="grid gap-1 text-xs font-medium text-muted-foreground">
-            {t('maxPrice')}
-            <input type="number" name="maxPrice" min={0} step={5} inputMode="numeric" defaultValue={maxPrice ? maxPrice / 100 : ''} placeholder="₾" className={field} />
-          </label>
-          <label className="grid gap-1 text-xs font-medium text-muted-foreground">
-            {t('sort')}
-            <select name="sort" defaultValue={sort} className={field}>
-              <option value="availability">{t('sortAvailability')}</option>
-              <option value="price_asc">{t('sortPriceAsc')}</option>
-              <option value="price_desc">{t('sortPriceDesc')}</option>
-            </select>
-          </label>
-          <div className="flex flex-wrap items-end gap-3 sm:col-span-2 lg:col-span-1 lg:flex-nowrap">
-            <label className="flex min-h-10 items-center gap-2 text-sm">
-              <input type="checkbox" name="available" value="1" defaultChecked={onlyAvailable} className="size-4 accent-[var(--brand)]" />
-              {t('availableSoon')}
-            </label>
-            <Button type="submit" className="ml-auto lg:ml-0">
-              <SlidersHorizontal />
-              {t('apply')}
-            </Button>
-          </div>
-        </form>
+        {/* Only a gearbox switch: with a small fleet more filters are noise (URL filters still work). */}
+        <nav aria-label={t('filters')} className="mb-6 flex flex-wrap gap-2">
+          {([null, 'manual', 'automatic'] as const).map((tr) => (
+            <Link
+              key={tr ?? 'all'}
+              href={tr ? `/vehicles?transmission=${tr}` : '/vehicles'}
+              aria-current={transmission === tr ? 'page' : undefined}
+              className={`rounded-full border px-4 py-1.5 text-sm ${transmission === tr ? 'border-foreground bg-foreground text-background' : 'border-border hover:border-foreground/40'}`}
+            >
+              {tr ? tt(tr) : tc('all')}
+            </Link>
+          ))}
+        </nav>
         <p className="mb-5 text-sm text-muted-foreground" aria-live="polite">
           {t('results', { count: list.length })}
         </p>

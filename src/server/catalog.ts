@@ -16,6 +16,8 @@ export interface PublicService {
   description: I18nText;
   locationKind: 'closed_course' | 'city';
   isMockExam: boolean;
+  /** How the price is counted: per hour (training ground), per route (city) or per lesson. */
+  unit: 'lesson' | 'hour' | 'route';
   durations: { id: string; minutes: number; priceTetri: number; transmission: Transmission | null }[];
   fromPriceTetri: number | null;
   locations: { id: string; name: I18nText }[];
@@ -31,10 +33,11 @@ export const getPublicServices = cache(async (): Promise<PublicService[]> => {
     description: I18nText;
     location_kind: 'closed_course' | 'city';
     is_mock_exam: boolean;
+    billing_unit: 'lesson' | 'hour' | 'route';
     durations: { id: string; minutes: number; priceTetri: number; transmission: Transmission | null }[];
     locations: { id: string; name: I18nText }[];
   }[]>`
-    select s.id, s.key, s.slug, s.name, s.short_description, s.description, s.location_kind, s.is_mock_exam,
+    select s.id, s.key, s.slug, s.name, s.short_description, s.description, s.location_kind, s.is_mock_exam, s.billing_unit,
       coalesce((select json_agg(json_build_object('id', d.id, 'minutes', d.duration_minutes, 'priceTetri', d.price_tetri, 'transmission', d.transmission)
         order by d.sort_order, d.duration_minutes) from service_durations d where d.service_id = s.id and d.is_active), '[]') as durations,
       coalesce((select json_agg(json_build_object('id', l.id, 'name', l.name) order by sl.is_default desc, l.sort_order)
@@ -50,6 +53,7 @@ export const getPublicServices = cache(async (): Promise<PublicService[]> => {
     description: r.description,
     locationKind: r.location_kind,
     isMockExam: r.is_mock_exam,
+    unit: r.billing_unit,
     durations: r.durations,
     fromPriceTetri: r.durations.length ? Math.min(...r.durations.map((d) => d.priceTetri)) : null,
     locations: r.locations,
@@ -201,9 +205,10 @@ export const getPackages = cache(async () => {
     validity_days: number;
     is_demo: boolean;
     single_price_tetri: number | null;
+    unit: 'lesson' | 'hour' | 'route';
   }[]>`
     select p.id, p.slug, p.name, p.description, p.service_id, p.transmission, p.lessons_count, p.duration_minutes, p.price_tetri,
-      p.validity_days, p.is_demo,
+      p.validity_days, p.is_demo, coalesce((select s.billing_unit from services s where s.id = p.service_id), 'lesson') as unit,
       (select min(d.price_tetri) from service_durations d where d.service_id = p.service_id and d.duration_minutes = p.duration_minutes and d.is_active) as single_price_tetri
     from lesson_packages p where p.is_active and p.is_public order by p.sort_order
   `;

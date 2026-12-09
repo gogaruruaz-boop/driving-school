@@ -16,6 +16,7 @@ import { pageMetadata } from '@/lib/seo';
 import { formatMoney } from '@/lib/money';
 import { t18n } from '@/lib/i18n-text';
 import type { Locale } from '@/lib/locales';
+import { durationLabel } from '@/lib/units';
 
 export const dynamic = 'force-dynamic';
 
@@ -111,7 +112,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ locale
                   .map((d) => (
                     <li key={d.id} className="flex justify-between gap-4 px-4 py-3 text-sm">
                       <span>
-                        {t18n(s.name, locale)} · {d.minutes} {tc('min')}
+                        {t18n(s.name, locale)} · {durationLabel(s.unit, d.minutes, tc as never)}
                       </span>
                       <span className="font-semibold tabular">{formatMoney(d.priceTetri, locale)}</span>
                     </li>

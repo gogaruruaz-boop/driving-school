@@ -17,7 +17,7 @@ export async function StickyBookingCta({ locale, fromPriceTetri }: { locale: Loc
           </div>
         )}
         <Button asChild variant="brand" size="lg" className="min-w-0 flex-1">
-          <Link href="/booking">
+          <Link href="/#start">
             <span className="min-[360px]:hidden">{t('book')}</span>
             <span className="hidden min-[360px]:inline">{t('bookLesson')}</span>
           </Link>

@@ -21,6 +21,7 @@ import { readUtm, track } from '@/lib/analytics-client';
 import { cn } from '@/lib/utils';
 import type { DayPart } from '@/lib/day-parts';
 import type { Locale } from '@/lib/locales';
+import { durationLabel, type BillingUnit } from '@/lib/units';
 
 type Transmission = 'manual' | 'automatic';
 
@@ -30,6 +31,7 @@ export interface WizardService {
   name: string;
   short: string;
   isMock: boolean;
+  unit: BillingUnit;
   durations: { minutes: number; priceTetri: number; transmission: Transmission | null }[];
 }
 export interface WizardVehicle {
@@ -445,7 +447,7 @@ export function BookingWizard({
                   name="duration"
                   value={duration ? String(duration) : null}
                   onChange={(v) => setDuration(Number(v))}
-                  options={durationOptions.map((d) => ({ value: String(d.minutes), label: `${d.minutes} ${tc('min')}`, hint: formatMoney(d.priceTetri, locale) }))}
+                  options={durationOptions.map((d) => ({ value: String(d.minutes), label: durationLabel(service.unit, d.minutes, tc as never), hint: formatMoney(d.priceTetri, locale) }))}
                   size="lg"
                 />
               </fieldset>
@@ -754,7 +756,7 @@ export function BookingWizard({
             <SummaryRow label={t('summaryRows.lesson')} value={service?.name ?? '—'} />
             <SummaryRow label={t('summaryRows.vehicle')} value={held.length && new Set(held.map((h) => h.vehicle)).size === 1 ? held[0].vehicle : (vehicleLabel(vehicleId) ?? '—')} />
             <SummaryRow label={t('summaryRows.instructor')} value={held.length && new Set(held.map((h) => h.instructor)).size === 1 ? held[0].instructor : (instructorLabel(instructorId) ?? '—')} />
-            <SummaryRow label={t('summaryRows.duration')} value={duration ? `${duration} ${tc('min')}` : '—'} />
+            <SummaryRow label={t('summaryRows.duration')} value={duration && service ? durationLabel(service.unit, duration, tc as never) : '—'} />
             <SummaryRow label={t('summaryRows.lessons')} value={lessonsCount ? String(lessonsCount) : '—'} />
           </dl>
           {quote && quote.discount > 0 && (

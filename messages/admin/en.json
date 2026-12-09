@@ -812,7 +812,8 @@
         "payments": "Payments",
         "loyalty": "Loyalty and referrals",
         "notifications": "Notifications",
-        "analytics": "Analytics and website"
+        "analytics": "Analytics and website",
+        "theory": "Theory"
       },
       "sectionHints": {
         "contact": "Shown on the website, in messages and on receipts. Leave empty until confirmed.",
@@ -911,6 +912,10 @@
         "site": {
           "demoMode": "Show demonstration notice",
           "showReviews": "Show reviews on the website"
+        },
+        "theory": {
+          "enabled": "Offer theory lessons",
+          "priceGel": "Theory price, ₾ (0 = on request)"
         }
       },
       "h": {
@@ -918,7 +923,8 @@
           "accentColor": "Used for buttons and highlights. Keep it dark enough for white text."
         },
         "contact": {
-          "mapUrl": "Google Maps or other map link to the office."
+          "mapUrl": "Google Maps or other map link to the office.",
+          "whatsapp": "WhatsApp number with country code, e.g. +995 5XX XX XX XX. The home page chooser opens a chat with a prepared message."
         },
         "booking": {
           "bufferMinutes": "Added after each lesson for changeover; not shown to customers.",
@@ -935,6 +941,13 @@
         },
         "site": {
           "demoMode": "Turn off once all demonstration content has been replaced."
+        },
+        "theory": {
+          "priceGel": "Shown on the home page chooser. Theory is arranged by message, not booked online."
+        },
+        "social": {
+          "instagram": "Link to the Instagram profile, e.g. https://instagram.com/yourschool",
+          "facebook": "Link to the Facebook page, e.g. https://facebook.com/yourschool"
         }
       }
     },
@@ -992,7 +1005,7 @@
       "deleteText": "This cannot be undone. Items used by bookings or payments cannot be deleted — deactivate them instead.",
       "services": {
         "title": "Lesson types",
-        "description": "Stage 1, Stage 2, mock exam and others.",
+        "description": "Training ground, city, mock exam and others.",
         "new": "New lesson type",
         "edit": "Edit lesson type"
       },

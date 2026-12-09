@@ -12,16 +12,17 @@ export const SERVICES = [
     slug: 'stage-1',
     location_kind: 'closed_course',
     is_mock_exam: false,
-    name: t('I ეტაპი — სასწავლო მოედანი', 'Stage 1 — training course', 'I этап — учебная площадка'),
+    unit: 'hour',
+    name: t('მოედანი', 'Training ground', 'Площадка'),
     short: t(
-      'საბაზისო უნარები დახურულ მოედანზე: დაძვრა, მანევრები, პარკირება.',
-      'Core skills on a closed course: starting, manoeuvres, parking.',
-      'Базовые навыки на закрытой площадке: трогание, манёвры, парковка.',
+      'ვარჯიში დახურულ სასწავლო მოედანზე: დაძვრა, მანევრები, პარკირება.',
+      'Practice on a closed training ground: starting, manoeuvres, parking.',
+      'Практика на закрытой учебной площадке: трогание, манёвры, парковка.',
     ),
     description: t(
-      'პირველი ეტაპი ტარდება დახურულ სასწავლო მოედანზე, სადაც საგზაო მოძრაობა არ არის. ინსტრუქტორთან ერთად ივარჯიშებთ დაძვრასა და გაჩერებაზე, საჭის მართვაზე, უკუსვლაზე, აღმართზე დაძვრასა და პარკირებაზე — იმ ტემპით, რომელიც თქვენთვის კომფორტულია.',
-      'Stage 1 takes place on a closed training course with no traffic. Together with your instructor you practise starting and stopping, steering, reversing, hill starts and parking — at a pace that is comfortable for you.',
-      'Первый этап проходит на закрытой учебной площадке без движения транспорта. Вместе с инструктором вы отрабатываете трогание и остановку, работу рулём, движение задним ходом, трогание на подъёме и парковку — в комфортном для вас темпе.',
+      'ვარჯიში ტარდება დახურულ სასწავლო მოედანზე, სადაც საგზაო მოძრაობა არ არის. ინსტრუქტორთან ერთად ივარჯიშებთ დაძვრასა და გაჩერებაზე, საჭის მართვაზე, უკუსვლაზე, აღმართზე დაძვრასა და პარკირებაზე — თქვენთვის კომფორტული ტემპით. გადახდა საათობრივია.',
+      'Lessons take place on a closed training ground with no traffic. Together with your instructor you practise starting and stopping, steering, reversing, hill starts and parking — at a pace that is comfortable for you. Priced by the hour.',
+      'Занятия проходят на закрытой учебной площадке без движения транспорта. Вместе с инструктором вы отрабатываете трогание и остановку, работу рулём, движение задним ходом, трогание на подъёме и парковку — в комфортном для вас темпе. Оплата почасовая.',
     ),
   },
   {
@@ -29,16 +30,17 @@ export const SERVICES = [
     slug: 'stage-2',
     location_kind: 'city',
     is_mock_exam: false,
-    name: t('II ეტაპი — ქალაქში მართვა', 'Stage 2 — city driving', 'II этап — вождение в городе'),
+    unit: 'route',
+    name: t('ქალაქი', 'City', 'Город'),
     short: t(
-      'პრაქტიკა რეალურ საგზაო მოძრაობაში გამოცდილ ინსტრუქტორთან ერთად.',
-      'Practice in real traffic with an experienced instructor.',
-      'Практика в реальном движении с опытным инструктором.',
+      'მართვა ქალაქში მარშრუტების მიხედვით — სულ 4 მარშრუტი.',
+      'City driving by routes — 4 routes in total.',
+      'Вождение в городе по маршрутам — всего 4 маршрута.',
     ),
     description: t(
-      'მეორე ეტაპზე მართავთ ქალაქის ქუჩებში: გზაჯვარედინები, წრიული მოძრაობა, ზოლის შეცვლა, პარკირება ქალაქში და საგზაო სიტუაციის აღქმა. ინსტრუქტორი ყოველი გაკვეთილის შემდეგ გიზიარებთ შეფასებასა და რეკომენდაციებს.',
-      'In Stage 2 you drive on city streets: intersections, roundabouts, lane changes, parking in town and reading the traffic. After every lesson your instructor shares an assessment and recommendations.',
-      'На втором этапе вы ездите по городу: перекрёстки, круговое движение, перестроения, парковка в городе и восприятие дорожной обстановки. После каждого занятия инструктор делится оценкой и рекомендациями.',
+      'ქალაქში მართავთ ინსტრუქტორთან ერთად რეალურ საგზაო მოძრაობაში. გაკვეთილები ითვლება არა საათებით, არამედ მარშრუტებით: ერთი მარშრუტი — ერთი გაკვეთილი, სულ საჭიროა 4 მარშრუტის გავლა.',
+      'You drive in real traffic with your instructor. Lessons are counted in routes, not hours: one route is one lesson, and you complete 4 routes in total.',
+      'Вы ездите с инструктором в реальном городском движении. Занятия считаются не часами, а маршрутами: один маршрут — одно занятие, всего нужно пройти 4 маршрута.',
     ),
   },
   {
@@ -46,6 +48,7 @@ export const SERVICES = [
     slug: 'mock-exam',
     location_kind: 'city',
     is_mock_exam: true,
+    unit: 'lesson',
     name: t('საცდელი პრაქტიკული გამოცდა', 'Mock practical exam', 'Пробный практический экзамен'),
     short: t(
       'გამოცდის ფორმატის ვარჯიში ინსტრუქტორის დეტალური შეფასებით.',
@@ -60,19 +63,13 @@ export const SERVICES = [
   },
 ] as const;
 
-/** Demonstration prices in tetri (1 ₾ = 100 tetri). Replace in Admin → Services & prices. */
+/** Prices in tetri (1 ₾ = 100 tetri); training ground and city prices are the school's own, the mock exam price is a placeholder. */
 export const DURATIONS: Record<string, { minutes: number; price: number }[]> = {
-  stage1: [
-    { minutes: 60, price: 5000 },
-    { minutes: 90, price: 7000 },
-  ],
-  stage2: [
-    { minutes: 60, price: 6000 },
-    { minutes: 90, price: 8500 },
-    { minutes: 120, price: 11000 },
-  ],
+  // Prices provided by the school: training ground 70 ₾ per hour, city 50 ₾ per route.
+  stage1: [{ minutes: 60, price: 7000 }],
+  stage2: [{ minutes: 60, price: 5000 }],
   mock_exam: [{ minutes: 60, price: 7000 }],
-};
+}
 
 export const LOCATIONS = [
   {
@@ -81,9 +78,9 @@ export const LOCATIONS = [
     capacity: 2,
     name: t('სასწავლო მოედანი', 'Training ground', 'Учебная площадка'),
     description: t(
-      'დახურული მოედანი I ეტაპის ვარჯიშისთვის. ზუსტ მისამართს მიუთითებს ავტოსკოლა.',
-      'Closed course for Stage 1 practice. The school will publish the exact address.',
-      'Закрытая площадка для практики I этапа. Точный адрес укажет автошкола.',
+      'დახურული სასწავლო მოედანი. ზუსტ მისამართს მიუთითებს ავტოსკოლა.',
+      'Closed training ground. The school will publish the exact address.',
+      'Закрытая учебная площадка. Точный адрес укажет автошкола.',
     ),
   },
   {
@@ -92,9 +89,9 @@ export const LOCATIONS = [
     capacity: 3,
     name: t('ქალაქის შეხვედრის წერტილი', 'City meeting point', 'Место встречи в городе'),
     description: t(
-      'II ეტაპისა და საცდელი გამოცდის დაწყების ადგილი. ზუსტ მისამართს მიუთითებს ავტოსკოლა.',
-      'Starting point for Stage 2 lessons and mock exams. The school will publish the exact address.',
-      'Место начала занятий II этапа и пробного экзамена. Точный адрес укажет автошкола.',
+      'ქალაქში გაკვეთილებისა და საცდელი გამოცდის დაწყების ადგილი. ზუსტ მისამართს მიუთითებს ავტოსკოლა.',
+      'Starting point for city lessons and mock exams. The school will publish the exact address.',
+      'Место начала занятий в городе и пробного экзамена. Точный адрес укажет автошкола.',
     ),
   },
 ] as const;
@@ -129,7 +126,7 @@ export const VEHICLES = [
     slug: 'volkswagen-jetta-002',
     brand: 'Volkswagen',
     model: 'Jetta',
-    year: null,
+    year: 2015,
     transmission: 'automatic',
     render_shape: 'sedan',
     color_hex: '#2b2e33',
@@ -147,7 +144,7 @@ export const VEHICLES = [
     slug: 'volkswagen-jetta-003',
     brand: 'Volkswagen',
     model: 'Jetta',
-    year: null,
+    year: 2015,
     transmission: 'automatic',
     render_shape: 'sedan',
     color_hex: '#f1f1ef',
@@ -240,48 +237,17 @@ export const BUSINESS_HOURS: [number, string, string][] = [
 
 export const PACKAGES = [
   {
-    slug: 'stage-1-five',
-    service: 'stage1',
-    lessons: 5,
-    minutes: 60,
-    price: 22500,
-    validity: 120,
-    name: t('I ეტაპი — 5 გაკვეთილი', 'Stage 1 — 5 lessons', 'I этап — 5 занятий'),
-    description: t(
-      'ხუთი 60-წუთიანი გაკვეთილი სასწავლო მოედანზე. იდეალური დასაწყისია.',
-      'Five 60-minute lessons on the training course. A solid start.',
-      'Пять 60-минутных занятий на учебной площадке. Хорошее начало.',
-    ),
-  },
-  {
-    slug: 'stage-2-ten',
-    service: 'stage2',
-    lessons: 10,
-    minutes: 60,
-    price: 54000,
-    validity: 180,
-    name: t('II ეტაპი — 10 გაკვეთილი', 'Stage 2 — 10 lessons', 'II этап — 10 занятий'),
-    description: t(
-      'ათი 60-წუთიანი გაკვეთილი ქალაქში — სისტემური პრაქტიკა გამოცდამდე.',
-      'Ten 60-minute city lessons — structured practice before the exam.',
-      'Десять 60-минутных занятий в городе — системная практика перед экзаменом.',
-    ),
-  },
-  {
-    slug: 'exam-preparation',
+    slug: 'city-four-routes',
     service: 'stage2',
     lessons: 4,
-    minutes: 90,
-    price: 32000,
-    validity: 90,
-    name: t('გამოცდისთვის მზადება — 4 × 90 წთ', 'Exam preparation — 4 × 90 min', 'Подготовка к экзамену — 4 × 90 мин'),
-    description: t(
-      'ოთხი გახანგრძლივებული გაკვეთილი ქალაქში გამოცდის მარშრუტებზე ფოკუსით.',
-      'Four extended city lessons focused on exam-style routes.',
-      'Четыре расширенных занятия в городе с упором на экзаменационные маршруты.',
-    ),
+    minutes: 60,
+    price: 20000,
+    validity: 180,
+    demo: false,
+    name: t('ქალაქი — 4 მარშრუტი', 'City — 4 routes', 'Город — 4 маршрута'),
+    description: t('ქალაქის სრული კურსი ერთიანი გადახდით.', 'The full city course paid at once.', 'Полный курс в городе одной оплатой.'),
   },
-] as const;
+] as const
 
 export const SKILLS: [string, T3][] = [
   ['vehicle_control', t('ავტომობილის მართვა', 'Vehicle control', 'Управление автомобилем')],
@@ -339,11 +305,11 @@ export const FAQS: [T3, T3][] = [
     ),
   ],
   [
-    t('რა განსხვავებაა I და II ეტაპს შორის?', 'What is the difference between Stage 1 and Stage 2?', 'Чем отличаются I и II этапы?'),
+    t('რა განსხვავებაა მოედანსა და ქალაქს შორის?', 'What is the difference between the training ground and the city?', 'Чем отличаются площадка и город?'),
     t(
-      'I ეტაპი ტარდება დახურულ სასწავლო მოედანზე და მოიცავს საბაზისო უნარებს, მანევრებსა და პარკირებას. II ეტაპი ტარდება ქალაქში, რეალურ საგზაო მოძრაობაში.',
-      'Stage 1 takes place on a closed training course and covers core skills, manoeuvres and parking. Stage 2 is practice in real city traffic.',
-      'I этап проходит на закрытой учебной площадке: базовые навыки, манёвры и парковка. II этап — практика в реальном городском движении.',
+      'მოედანზე ვარჯიში ტარდება დახურულ სასწავლო მოედანზე: საბაზისო უნარები, მანევრები და პარკირება, გადახდა საათობრივია. ქალაქში მართავთ რეალურ საგზაო მოძრაობაში მარშრუტების მიხედვით — სულ 4 მარშრუტი.',
+      'The training ground is a closed course for core skills, manoeuvres and parking, paid by the hour. In the city you drive in real traffic by routes — 4 routes in total.',
+      'Площадка — это закрытая учебная площадка: базовые навыки, манёвры и парковка, оплата почасовая. В городе вы ездите в реальном движении по маршрутам — всего 4 маршрута.',
     ),
   ],
   [
@@ -409,7 +375,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'cancellation', { title: T3; bo
       `${templateNote.ka}
 
 ## 1. მომსახურება
-ავტოსკოლა გთავაზობთ მხოლოდ პრაქტიკულ სასწავლო გაკვეთილებს: I ეტაპი (სასწავლო მოედანი), II ეტაპი (ქალაქში მართვა) და საცდელ პრაქტიკულ გამოცდას.
+ავტოსკოლა გთავაზობთ პრაქტიკულ გაკვეთილებს (მოედანი და ქალაქი), საცდელ პრაქტიკულ გამოცდას და თეორიის გაკვეთილებს.
 
 ## 2. ჯავშანი
 ჯავშანი ძალაშია დადასტურების შემდეგ. დადასტურებისას მიიღებთ ჯავშნის კოდს და მართვის უსაფრთხო ბმულს.
@@ -425,7 +391,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'cancellation', { title: T3; bo
       `${templateNote.en}
 
 ## 1. Services
-The school provides practical driving lessons only: Stage 1 (training course), Stage 2 (city driving) and mock practical exams.
+The school provides practical driving lessons (training ground and city), mock practical exams and theory lessons.
 
 ## 2. Bookings
 A booking is valid once confirmed. On confirmation you receive a booking reference and a secure management link.
@@ -441,7 +407,7 @@ A mock exam result is an instructor assessment and is not an official government
       `${templateNote.ru}
 
 ## 1. Услуги
-Автошкола проводит только практические занятия: I этап (учебная площадка), II этап (вождение в городе) и пробный практический экзамен.
+Автошкола проводит практические занятия (площадка и город), пробный практический экзамен и занятия по теории.
 
 ## 2. Бронирование
 Запись действительна после подтверждения. При подтверждении вы получаете код бронирования и защищённую ссылку для управления.
@@ -548,18 +514,18 @@ When you cancel in time, the package lesson is returned to your balance.`,
 
 export const CONTENT: Record<string, T3> = {
   'home.hero.title': t(
-    'მართვის პრაქტიკული გაკვეთილები მარტივი ონლაინ ჯავშნით',
-    'Practical driving lessons, booked in minutes',
-    'Практические уроки вождения — запись за пару минут',
+    'მართვის გაკვეთილები მექანიკაზე და ავტომატიკაზე',
+    'Driving lessons, manual or automatic',
+    'Уроки вождения на механике и автомате',
   ),
   'home.hero.subtitle': t(
-    'აირჩიეთ მანქანა, ინსტრუქტორი და თქვენთვის მოსახერხებელი დრო. I ეტაპი, II ეტაპი და საცდელი გამოცდა ერთ სივრცეში.',
-    'Choose the car, the instructor and a time that suits you. Stage 1, Stage 2 and mock exams in one place.',
-    'Выберите автомобиль, инструктора и удобное время. I этап, II этап и пробный экзамен — в одном месте.',
+    'აირჩიეთ სასურველი სამ ნაბიჯში და მოგვწერეთ WhatsApp-ზე, Instagram-ზე ან Facebook-ზე.',
+    'Choose what you need in three steps and message us on WhatsApp, Instagram or Facebook.',
+    'Выберите нужное в три шага и напишите нам в WhatsApp, Instagram или Facebook.',
   ),
   'about.body': t(
-    'ეს გვერდი სადემონსტრაციო ტექსტს შეიცავს. ავტოსკოლის ისტორია, გუნდი და ღირებულებები დაემატება ადმინისტრირების პანელიდან.\n\nჩვენ ვატარებთ მხოლოდ პრაქტიკულ გაკვეთილებს: სასწავლო მოედანზე, ქალაქში და საცდელი გამოცდის ფორმატში. ყოველი მანქანა და ინსტრუქტორი იჯავშნება ცალკე, ამიტომ ხედავთ რეალურ, განახლებულ ხელმისაწვდომობას.',
-    'This page contains demonstration text. The school’s story, team and values are added from the admin panel.\n\nWe provide practical lessons only: on the training course, in the city and in mock-exam format. Every car and instructor is booked individually, so you always see real, up-to-date availability.',
-    'Эта страница содержит демонстрационный текст. История автошколы, команда и ценности добавляются в панели администратора.\n\nМы проводим только практические занятия: на учебной площадке, в городе и в формате пробного экзамена. Каждый автомобиль и инструктор бронируются отдельно, поэтому вы видите реальную актуальную доступность.',
+    'ეს გვერდი სადემონსტრაციო ტექსტს შეიცავს. ავტოსკოლის ისტორია, გუნდი და ღირებულებები დაემატება ადმინისტრირების პანელიდან.\n\nვატარებთ გაკვეთილებს მოედანზე და ქალაქში, საცდელ გამოცდებს და თეორიის გაკვეთილებს. ყოველი მანქანა და ინსტრუქტორი იჯავშნება ცალკე, ამიტომ ხედავთ რეალურ, განახლებულ ხელმისაწვდომობას.',
+    'This page contains demonstration text. The school’s story, team and values are added from the admin panel.\n\nWe teach on the training ground and in the city, run mock exams and offer theory lessons. Every car and instructor is booked individually, so you always see real, up-to-date availability.',
+    'Эта страница содержит демонстрационный текст. История автошколы, команда и ценности добавляются в панели администратора.\n\nМы проводим занятия на площадке и в городе, пробные экзамены и занятия по теории. Каждый автомобиль и инструктор бронируются отдельно, поэтому вы видите реальную актуальную доступность.',
   ),
 };

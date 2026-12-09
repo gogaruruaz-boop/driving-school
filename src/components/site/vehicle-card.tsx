@@ -29,7 +29,6 @@ export function VehicleCard({ vehicle, services, next, locale, priority }: { veh
   const tt = useTranslations('transmission');
   const tn = useTranslations('nav');
   const own = services.filter((s) => vehicle.serviceIds.includes(s.id));
-  const minutes = own.flatMap((s) => s.durations.map((d) => d.minutes));
   const from = vehicleFromPrice(vehicle, services);
   const title = `${vehicle.brand} ${vehicle.model}`;
   return (
@@ -55,15 +54,9 @@ export function VehicleCard({ vehicle, services, next, locale, priority }: { veh
             {t18n(vehicle.color, locale) ? ` · ${t18n(vehicle.color, locale)}` : ''}
           </p>
         </div>
-        <dl className="grid grid-cols-2 gap-3 border-y border-border py-3 text-sm">
-          <div>
-            <dt className="text-xs text-muted-foreground">{t('stages')}</dt>
-            <dd className="mt-0.5 leading-snug">{own.map((s) => shortServiceName(s.key, t18n(s.name, locale), tn)).join(', ') || '—'}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-muted-foreground">{t('duration')}</dt>
-            <dd className="mt-0.5 tabular">{minutes.length ? `${Math.min(...minutes)}–${Math.max(...minutes)} ${tc('min')}` : '—'}</dd>
-          </div>
+        <dl className="border-y border-border py-3 text-sm">
+          <dt className="text-xs text-muted-foreground">{t('stages')}</dt>
+          <dd className="mt-0.5 leading-snug">{own.map((s) => shortServiceName(s.key, t18n(s.name, locale), tn)).join(', ') || '—'}</dd>
         </dl>
         <div className="flex items-baseline justify-between gap-3">
           <p className="text-xs text-muted-foreground">{tc('from')}</p>

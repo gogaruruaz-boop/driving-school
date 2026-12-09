@@ -1,11 +1,11 @@
 {
   "meta": {
     "defaultTitle": "Practical driving lessons",
-    "defaultDescription": "Book practical driving lessons online: Stage 1 on the training course, Stage 2 in the city and mock exams. Manual and automatic cars, real-time availability.",
+    "defaultDescription": "Practical driving lessons with manual and automatic cars: training ground and city, plus theory. Choose what you need and message us on WhatsApp, Instagram or Facebook.",
     "pages": {
       "home": {
         "title": "Practical driving lessons — book online",
-        "description": "Stage 1, Stage 2 and mock practical exams with manual and automatic cars. Choose the car, instructor and time with real-time availability."
+        "description": "Training ground and city lessons with manual or automatic cars, plus theory. Choose what you need in seconds."
       },
       "vehicles": {
         "title": "Vehicles",
@@ -16,11 +16,11 @@
         "description": "Book practical driving lessons in the {name} ({transmission}). See prices, assigned instructors and available times."
       },
       "stage1": {
-        "title": "Stage 1 — training course practice",
+        "title": "Training ground — practice on a closed course",
         "description": "Practise core driving skills on a closed training course: starting, manoeuvres, reversing and parking."
       },
       "stage2": {
-        "title": "Stage 2 — city driving practice",
+        "title": "City — driving lessons by route",
         "description": "Practical city driving lessons in real traffic with an instructor's assessment after every lesson."
       },
       "mockExam": {
@@ -45,7 +45,7 @@
       },
       "faq": {
         "title": "Frequently asked questions",
-        "description": "Answers about booking, payment, cancellation, Stage 1, Stage 2 and mock exams."
+        "description": "Answers about booking, payment, the training ground, city lessons and the exam."
       },
       "contacts": {
         "title": "Contacts",
@@ -191,13 +191,18 @@
     "reset": "Reset",
     "showAll": "Show all",
     "previewMode": "Preview mode — unpublished drafts are shown.",
-    "previewManage": "Manage content"
+    "previewManage": "Manage content",
+    "unit": {
+      "route": "1 route",
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "routes": "{count, plural, one {# route} other {# routes}}"
+    }
   },
   "nav": {
     "main": "Main navigation",
     "vehicles": "Vehicles",
-    "stage1": "Stage 1",
-    "stage2": "Stage 2",
+    "stage1": "Training ground",
+    "stage2": "City",
     "mockExam": "Mock exam",
     "pricing": "Prices",
     "instructors": "Instructors",
@@ -328,7 +333,7 @@
   "how": {
     "step1": {
       "title": "Choose the lesson",
-      "text": "Manual or automatic, Stage 1, Stage 2 or a mock exam."
+      "text": "Manual or automatic, training ground, city or theory."
     },
     "step2": {
       "title": "Pick a car and time",
@@ -401,6 +406,18 @@
       "eyebrow": "Contacts",
       "title": "Ready to start?",
       "fromPrice": "Lessons from {price}"
+    },
+    "simple": {
+      "points": {
+        "gearbox": "Manual and automatic",
+        "places": "Training ground and city",
+        "chat": "Sign up via WhatsApp"
+      },
+      "cars": {
+        "eyebrow": "Fleet",
+        "title": "Our cars",
+        "all": "All cars"
+      }
     }
   },
   "vehicles": {
@@ -448,7 +465,8 @@
     "availabilityText": "Free times for this car. Pick a time to continue booking.",
     "notBookable": "This car is not available for online booking at the moment.",
     "instructorsTitle": "Instructors for this car",
-    "lessonType": "Lesson type"
+    "lessonType": "Lesson type",
+    "modelPhoto": "Model photo"
   },
   "servicePage": {
     "closedCourse": "Training course",
@@ -872,5 +890,57 @@
     "firstBooking": "first booking only",
     "until": "until {date}",
     "termsNote": "The code is filled in automatically when you book. The final discount is shown before payment."
+  },
+  "chooser": {
+    "stepOf": "Step {step} of {total}",
+    "back": "Back",
+    "restart": "Start over",
+    "kindTitle": "What are you looking for?",
+    "manual": "Manual",
+    "manualHint": "Manual gearbox",
+    "automatic": "Automatic",
+    "automaticHint": "Automatic gearbox",
+    "theory": "Theory",
+    "priceOnRequest": "Price on request",
+    "whereTitle": "Where do you want to practise?",
+    "ground": "Training ground",
+    "city": "City",
+    "both": "Both",
+    "perHour": "{price} / hour",
+    "perRoute": "{price} / route",
+    "perLesson": "{price} / lesson",
+    "routesTotal": "{count, plural, one {# route} other {# routes}} in total",
+    "payTitle": "How would you like to pay?",
+    "package": "Package",
+    "packageHint": "One payment for the whole course",
+    "single": "Per lesson",
+    "singleHint": "Pay for each lesson",
+    "payPackageValue": "package",
+    "paySingleValue": "per lesson",
+    "contactTitle": "Almost done — message us",
+    "contactText": "Your message is ready; just press send.",
+    "sumChoice": "Your choice",
+    "sumTransmission": "Gearbox",
+    "sumPractice": "Practice",
+    "sumPayment": "Payment",
+    "addTheory": "I'm also interested in theory",
+    "whatsapp": "Message us on WhatsApp",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "call": "Call",
+    "copied": "Text copied — paste it into the chat and send",
+    "copyHint": "For Instagram and Facebook the text is copied automatically — just paste it into the chat.",
+    "onlineLink": "or pick an exact time online",
+    "noContacts": "Contact us via the contacts page.",
+    "noContactsDemo": "Demo version: the WhatsApp number and Instagram/Facebook links are added in the admin panel (Settings).",
+    "msg": {
+      "greeting": "Hello! I'd like to sign up.",
+      "transmission": "Gearbox: {value}",
+      "practice": "Practice: {value}",
+      "payment": "Payment: {value}",
+      "theoryToo": "I'm also interested in theory.",
+      "theoryOnly": "I'm interested in theory lessons.",
+      "footer": "(from the website)"
+    }
   }
 }
