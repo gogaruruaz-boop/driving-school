@@ -147,7 +147,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             </p>
           </div>
 
-          <div id="choose" className="scroll-mt-24">
+          <div id="choose" className="scroll-mt-2">
             <QuickChooser
               transmissions={transmissions.length ? [...transmissions] : ['manual', 'automatic']}
               ground={ground}
@@ -161,7 +161,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       </section>
 
       {lessonServices.length > 0 && (
-        <Section id="lessons" className="scroll-mt-24">
+        <Section id="lessons" className="scroll-mt-2">
           <SectionHeader eyebrow={t('refresh.lessonsEyebrow')} title={t('refresh.lessonsTitle')} description={t('refresh.lessonsText')} />
           <div className="grid gap-5 md:grid-cols-2">
             {lessonServices.map((service) => {
@@ -214,7 +214,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       </Section>
 
       {vehicles.length > 0 && (
-        <Section id="fleet" className="scroll-mt-24">
+        <Section id="fleet" className="scroll-mt-2">
           <SectionHeader eyebrow={t('simple.cars.eyebrow')} title={t('simple.cars.title')} description={t('refresh.carsText')} />
           <ul className={vehicleGridClass(vehicles.length)}>
             {vehicles.map((vehicle) => (
@@ -251,7 +251,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </Section>
       )}
 
-      <Section id="contact" className="scroll-mt-24">
+      <Section id="contact" className="scroll-mt-2">
         <div className="grid gap-8 lg:grid-cols-[1fr_2fr]">
           <SectionHeader eyebrow={t('contact.eyebrow')} title={t('refresh.contactTitle')} description={t('refresh.contactText')} className="mb-0" />
           <ContactBlock settings={settings} locale={locale} />

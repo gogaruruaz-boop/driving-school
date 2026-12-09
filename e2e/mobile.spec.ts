@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { acceptNecessaryOnly, hasNoHorizontalScroll, login, msg } from './helpers';
+import { acceptNecessaryOnly, hasNoHorizontalScroll, login, msg, prepareHomeScreenshot } from './helpers';
 
 test('public pages fit the phone screen and the home offers a simple lesson choice', async ({ page, context, baseURL }) => {
   await acceptNecessaryOnly(context, baseURL!);
@@ -37,6 +37,7 @@ test('home prices and lesson names fit small phones', async ({ page, context, ba
     }
 
     if (width === 390 && process.env.CI && !process.env.E2E_BASE_URL) {
+      await prepareHomeScreenshot(page);
       await page.screenshot({ path: testInfo.outputPath('home-mobile-390.png'), fullPage: true, animations: 'disabled' });
     }
   }

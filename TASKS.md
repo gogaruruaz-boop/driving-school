@@ -76,9 +76,9 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
       without the desktop table's horizontal scroll. Desktop table retained.
 - [x] Add a mobile price-visibility regression for 320/390/430 px and collect a 390 px pricing screenshot in CI
       artifacts, including successful runs.
-- [x] Local lint, TypeScript and translation checks pass (2,185 keys per catalogue, no missing keys).
+- [x] Local lint, TypeScript and translation checks pass (2,239 keys per catalogue, no missing keys).
 - [x] Full Linux CI for PR #2 passed: 55 unit + 33 integration tests, production build without a database,
-      and 15 Playwright tests passed / 1 skipped. CI uses its own PostgreSQL service and temporary data.
+      and 22 Playwright tests passed / 0 skipped. CI uses its own PostgreSQL service and temporary data.
 - [x] Local Windows production build passes after the filesystem permissions reset. Local integration/E2E
       tests still need a separate PostgreSQL test database; full verification uses the isolated PostgreSQL in CI.
 
@@ -89,18 +89,21 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
       preserve existing accounts, server authorization and staff access via the footer.
 - [x] Four public navigation links, one WhatsApp shortcut, guest calendar with chosen service/gearbox prefilled;
       route bundles prepare a WhatsApp request and explain that the calendar books one lesson.
-- [~] Review translated copy and production data migration, run the full database/browser CI, inspect desktop and
-      mobile screenshots, then publish PR #2 to the configured production branch.
+- [x] Review translated copy and the content-only migration; full CI passes (88 unit/integration tests and 22
+      Playwright scenarios). Review desktop and mobile layout, including 320/390/430 px bounds; manually verify
+      the prepared route price and preselected guest calendar without creating a live booking.
+- [x] Correct anchor spacing for the existing sticky-header scroll padding; make CI screenshot capture wait for
+      the existing lazy-loaded car images.
 
 ## Custom domain — 2026-12-09
 - [x] Connect `driveschoolpoti.ge` to Production and configure `www.driveschoolpoti.ge` as a 308 redirect to apex.
 - [x] Enable Vercel DNS; both domains have valid configuration and HTTPS certificates. Registrar remains Domenebi.ge.
 - [x] Set `NEXT_PUBLIC_SITE_URL=https://driveschoolpoti.ge` for Production and redeploy the existing production
-      commit `a3d51694` successfully (`dpl_7qYC84hmG53Hn3NnXdLBCorJAnbn`). PR #2 remains a draft.
+      commit `a3d51694` successfully (`dpl_7qYC84hmG53Hn3NnXdLBCorJAnbn`).
 - [x] Verify HTTPS, home/pricing HTTP 200, canonical/JSON-LD, robots/sitemap, www path/query preservation,
       and the admin-to-login redirect using the authoritative Vercel DNS address with normal TLS validation.
-- [~] Public resolver 1.1.1.1 has the new records; the local resolver still cached the former Domenebi parking
-      address at verification time. Full DNS cache propagation is external to the application.
+- [x] Public resolver 1.1.1.1 has the new records; after the initial parking cache expired, Chrome loads the custom
+      domain with the application and a valid HTTPS connection.
 
 ## Milestone 4 — Administration (Phase 1 core)
 - [x] Admin shell + navigation filtered by permission, mobile bottom bar

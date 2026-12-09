@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { acceptNecessaryOnly, msg } from './helpers';
+import { acceptNecessaryOnly, msg, prepareHomeScreenshot } from './helpers';
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -20,6 +20,7 @@ test('home offers prices, WhatsApp and a guest calendar before any choices', asy
 
   if (process.env.CI && !process.env.E2E_BASE_URL) {
     await page.evaluate(async () => { await document.fonts.ready; });
+    await prepareHomeScreenshot(page);
     await page.screenshot({ path: testInfo.outputPath('home-desktop.png'), fullPage: true, animations: 'disabled' });
   }
 
