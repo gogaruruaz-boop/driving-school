@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { BrowserContext, Page } from '@playwright/test';
+import { expect, type BrowserContext, type Page } from '@playwright/test';
 
 export const LOCALES = ['ka', 'en', 'ru'] as const;
 export type Loc = (typeof LOCALES)[number];
@@ -43,6 +43,15 @@ export async function login(page: Page, email: string) {
 /** Document is not wider than the viewport (no sideways scrolling). */
 export async function hasNoHorizontalScroll(page: Page) {
   return page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+}
+
+/** Full-page screenshots must include the existing below-the-fold, lazy-loaded vehicle images. */
+export async function prepareHomeScreenshot(page: Page) {
+  for (const image of await page.locator('#fleet img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((node) => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
 }
 
 export function uniquePhone() {

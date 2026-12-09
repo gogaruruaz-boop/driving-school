@@ -6,6 +6,26 @@
 type T3 = { ka: string; en: string; ru: string };
 const t = (ka: string, en: string, ru: string): T3 => ({ ka, en, ru });
 
+/** Confirmed owner settings for a new database; the seed never replaces an existing settings row. */
+export const INITIAL_BUSINESS_SETTINGS = {
+  brand: { name: t('Drive School Poti', 'Drive School Poti', 'Drive School Poti') },
+  contact: {
+    phone: '+995 557 40 54 41',
+    whatsapp: '+995557405441',
+    address: t(
+      'გურიის ქ. 195, ფოთი (სოკარის ბენზინგასამართი სადგურის უკან)',
+      '195 Guria St, Poti (behind the SOCAR petrol station)',
+      'ул. Гурии, 195, Поти (за заправкой SOCAR)',
+    ),
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E1%83%92%E1%83%A3%E1%83%A0%E1%83%98%E1%83%98%E1%83%A1%20%E1%83%A5%E1%83%A3%E1%83%A9%E1%83%90%20195%2C%20%E1%83%A4%E1%83%9D%E1%83%97%E1%83%98',
+    workingHours: t('ყოველდღე, 08:00–20:00', 'Every day, 8:00–20:00', 'Ежедневно, 8:00–20:00'),
+  },
+  social: { instagram: 'https://www.instagram.com/driveschoolpoti/' },
+  theory: { enabled: false },
+  payments: { onSite: true, online: false, depositEnabled: false, giftCertificates: false },
+  site: { demoMode: false, showInstructors: false },
+};
+
 export const SERVICES = [
   {
     key: 'stage1',
@@ -33,9 +53,9 @@ export const SERVICES = [
     unit: 'route',
     name: t('ქალაქი', 'City', 'Город'),
     short: t(
-      'მართვა ქალაქში მარშრუტების მიხედვით — სულ 4 მარშრუტი, დაახლოებით 2 საათი.',
-      'City driving by routes — 4 routes, about 2 hours in total.',
-      'Вождение в городе по маршрутам — всего 4 маршрута, около 2 часов.',
+      'მართვა ქალაქში მარშრუტების მიხედვით — სულ 4 მარშრუტი.',
+      'City driving by routes — 4 routes in total.',
+      'Вождение в городе по маршрутам — всего 4 маршрута.',
     ),
     description: t(
       'ქალაქში მართავთ ინსტრუქტორთან ერთად რეალურ საგზაო მოძრაობაში. გაკვეთილები ითვლება არა საათებით, არამედ მარშრუტებით: ერთი მარშრუტი — ერთი გაკვეთილი, სულ საჭიროა 4 მარშრუტის გავლა.',
@@ -251,9 +271,9 @@ export const PACKAGES = [
     demo: false,
     name: t('ქალაქი — 4 მარშრუტი', 'City — 4 routes', 'Город — 4 маршрута'),
     description: t(
-      'ქალაქის სრული კურსი ერთიანი გადახდით: 4 მარშრუტი, სულ დაახლოებით 2 საათი.',
-      'The full city course in one payment: 4 routes, about 2 hours in total.',
-      'Полный курс в городе одной оплатой: 4 маршрута, всего около 2 часов.',
+      'ქალაქში 4 მარშრუტი — 200 ₾. გადახდა ნაღდი ფულით ან საბანკო გადარიცხვით, გაკვეთილის შემდეგ.',
+      '4 city routes — 200 ₾. Pay in cash or by bank transfer after the lesson.',
+      '4 маршрута в городе — 200 ₾. Оплата наличными или банковским переводом после занятия.',
     ),
   },
 ] as const
@@ -308,17 +328,17 @@ export const FAQS: [T3, T3][] = [
   [
     t('როგორ ჩავეწერო?', 'How do I sign up?', 'Как записаться?'),
     t(
-      'აირჩიეთ მექანიკა ან ავტომატიკა, შემდეგ მოედანი, ქალაქი ან ორივე და მოგვწერეთ WhatsApp-ზე ან Instagram-ზე — შეტყობინება ავტომატურად მომზადდება. ასევე შეგიძლიათ დაგვირეკოთ.',
-      'Choose manual or automatic, then the training ground, the city or both, and message us on WhatsApp or Instagram — the message is prepared for you. You can also call us.',
-      'Выберите механику или автомат, затем площадку, город или всё вместе и напишите нам в WhatsApp или Instagram — сообщение подготовится автоматически. Можно и позвонить.',
+      'ჩაწერისთვის ანგარიშის შექმნა საჭირო არ არის. მოგვწერეთ WhatsApp-ზე ან აირჩიეთ კოლოფი და პრაქტიკის ტიპი, შემდეგ დაჯავშნეთ დრო კალენდარში. ასევე შეგიძლიათ დაგვირეკოთ.',
+      'No account is needed to book. Message us on WhatsApp, or choose your gearbox and practice type and pick a time in the calendar. You can also call us.',
+      'Для записи аккаунт не нужен. Напишите в WhatsApp или выберите коробку и вид практики, затем удобное время в календаре. Можно и позвонить.',
     ),
   ],
   [
     t('რა განსხვავებაა მოედანსა და ქალაქს შორის?', 'What is the difference between the training ground and the city?', 'Чем отличаются площадка и город?'),
     t(
-      'მოედანზე ვარჯიში ტარდება დახურულ სასწავლო მოედანზე: საბაზისო უნარები, მანევრები და პარკირება, გადახდა საათობრივია. ქალაქში მართავთ რეალურ საგზაო მოძრაობაში მარშრუტების მიხედვით — სულ 4 მარშრუტი, დაახლოებით 2 საათი. ქალაქის გაკვეთილზე ვხვდებით მომსახურების სააგენტოსთან (ჭავჭავაძის ქ. 146).',
-      'The training ground is a closed course for core skills, manoeuvres and parking, paid by the hour. In the city you drive in real traffic by routes — 4 routes, about 2 hours in total. City lessons start at the Service Agency (146 Chavchavadze St).',
-      'Площадка — это закрытая учебная площадка: базовые навыки, манёвры и парковка, оплата почасовая. В городе вы ездите в реальном движении по маршрутам — всего 4 маршрута, около 2 часов. На занятия в городе встречаемся у Агентства услуг (ул. Чавчавадзе, 146).',
+      'მოედანზე ვარჯიში ტარდება დახურულ სასწავლო მოედანზე: საბაზისო უნარები, მანევრები და პარკირება, გადახდა საათობრივია. ქალაქში მართავთ რეალურ საგზაო მოძრაობაში მარშრუტების მიხედვით — სულ 4 მარშრუტი. ქალაქის გაკვეთილზე ვხვდებით მომსახურების სააგენტოსთან (ჭავჭავაძის ქ. 146).',
+      'The training ground is a closed course for core skills, manoeuvres and parking, paid by the hour. In the city you drive in real traffic by routes — 4 routes in total. City lessons start at the Service Agency (146 Chavchavadze St).',
+      'Площадка — это закрытая учебная площадка: базовые навыки, манёвры и парковка, оплата почасовая. В городе вы ездите в реальном движении по маршрутам — всего 4 маршрута. На занятия в городе встречаемся у Агентства услуг (ул. Чавчавадзе, 146).',
     ),
   ],
   [
@@ -332,9 +352,9 @@ export const FAQS: [T3, T3][] = [
   [
     t('როგორ ხდება გადახდა?', 'How can I pay?', 'Как можно оплатить?'),
     t(
-      'გადახდა ხდება ნაღდი ფულით ან საბანკო გადარიცხვით, გაკვეთილის შემდეგ — საიტზე ონლაინ გადახდა არ არის. შეგიძლიათ გადაიხადოთ ყოველი გაკვეთილისთვის ცალ-ცალკე, ქალაქის 4 მარშრუტისთვის კი — პაკეტით.',
-      'You pay in cash or by bank transfer after the lesson — there is no online payment on the website. You can pay for each lesson separately, or take the city course of 4 routes as a package.',
-      'Оплата наличными или банковским переводом после занятия — онлайн-оплаты на сайте нет. Можно платить за каждое занятие отдельно, а за 4 маршрута в городе — пакетом.',
+      'გადახდა ხდება ნაღდი ფულით ან საბანკო გადარიცხვით, გაკვეთილის შემდეგ. საიტზე ონლაინ გადახდა არ ხორციელდება.',
+      'You pay in cash or by bank transfer after the lesson. No payments are taken online on the website.',
+      'Оплата наличными или банковским переводом после занятия. Онлайн-оплаты на сайте нет.',
     ),
   ],
 ];
@@ -463,9 +483,9 @@ export const CONTENT: Record<string, T3> = {
     'Уроки вождения в Поти — механика и автомат',
   ),
   'home.hero.subtitle': t(
-    'აირჩიეთ სასურველი სამ ნაბიჯში და მოგვწერეთ WhatsApp-ზე ან Instagram-ზე.',
-    'Choose what you need in three steps and message us on WhatsApp or Instagram.',
-    'Выберите нужное в три шага и напишите нам в WhatsApp или Instagram.',
+    'კოლოფი და პრაქტიკის ტიპი აქვე აირჩიეთ, მოგვწერეთ WhatsApp-ზე ან დაჯავშნეთ დრო კალენდარში. ანგარიშის შექმნა საჭირო არ არის.',
+    'Choose your gearbox and practice type here, then message us on WhatsApp or pick a time in the calendar. No account needed.',
+    'Выберите коробку и вид практики здесь, затем напишите в WhatsApp или выберите время в календаре. Аккаунт не нужен.',
   ),
   'about.body': t(
     'Drive School Poti — ავტოსკოლა ფოთში. ვატარებთ პრაქტიკულ მართვის გაკვეთილებს მექანიკურ და ავტომატურ მანქანებზე: სასწავლო მოედანზე — საათობრივად, ქალაქში — მარშრუტებით.\n\nმოგვწერეთ WhatsApp-ზე ან Instagram-ზე და შევარჩევთ თქვენთვის მოსახერხებელ დროს.',

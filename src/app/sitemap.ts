@@ -5,7 +5,7 @@ import { siteLocales } from '@/lib/locales';
 
 export const dynamic = 'force-dynamic';
 
-const STATIC_PATHS = ['', '/vehicles', '/stage-1', '/stage-2', '/pricing', '/packages', '/about', '/faq', '/contacts', '/booking', '/terms', '/privacy', '/cancellation-policy'];
+const STATIC_PATHS = ['', '/vehicles', '/stage-1', '/stage-2', '/pricing', '/about', '/faq', '/contacts', '/booking', '/terms', '/privacy', '/cancellation-policy'];
 
 function entry(path: string, lastModified?: Date, priority = 0.6): MetadataRoute.Sitemap[number] {
   return {

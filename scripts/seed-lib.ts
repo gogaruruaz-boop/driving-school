@@ -13,6 +13,7 @@ import {
   FAQS,
   INSTRUCTOR_BIO,
   INSTRUCTORS,
+  INITIAL_BUSINESS_SETTINGS,
   LEGAL,
   LOCATIONS,
   MOCK_CRITERIA,
@@ -52,8 +53,8 @@ export async function seed(databaseUrl: string, opts: SeedOptions = {}) {
         for (const p of ROLE_PERMISSIONS[role]) await tx`insert into role_permissions (role_key, permission_key) values (${role}, ${p})`;
       }
 
-      // Business settings (defaults; keep existing values)
-      await tx`insert into business_settings (id, data) values (1, ${tx.json(settingsSchema.parse({}) as never)}) on conflict (id) do nothing`;
+      // New databases start with confirmed school facts; existing production settings are never overwritten.
+      await tx`insert into business_settings (id, data) values (1, ${tx.json(settingsSchema.parse(INITIAL_BUSINESS_SETTINGS) as never)}) on conflict (id) do nothing`;
 
       // Services, durations and locations
       const serviceIds: Record<string, string> = {};

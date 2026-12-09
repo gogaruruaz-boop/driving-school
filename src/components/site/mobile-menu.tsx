@@ -8,32 +8,28 @@ import { Button } from '@/components/ui/button';
 
 export function MobileMenu({
   items,
-  extra,
-  account,
   labels,
 }: {
   items: { href: string; label: string }[];
-  extra: { href: string; label: string }[];
-  account: { href: string; label: string };
   labels: { menu: string; close: string };
 }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="ghost" size="icon" className="lg:hidden" aria-label={labels.menu} onClick={() => setOpen(true)}>
+      <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label={labels.menu} aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(true)}>
         <Menu className="size-5" />
       </Button>
       <Sheet open={open} onOpenChange={setOpen} title={labels.menu} closeLabel={labels.close}>
-        <nav className="grid gap-0.5" onClick={(e) => (e.target as HTMLElement).closest('a') && setOpen(false)}>
-          {[...items, ...extra].map((i) => (
-            <Link key={i.href} href={i.href} className="rounded-md px-3 py-2.5 text-[15px] hover:bg-surface">
-              {i.label}
-            </Link>
-          ))}
-          <div className="my-3 h-px bg-border" />
-          <Link href={account.href} className="rounded-md px-3 py-2.5 text-[15px] font-medium hover:bg-surface">
-            {account.label}
-          </Link>
+        <nav aria-label={labels.menu}>
+          <ul className="grid gap-0.5">
+            {items.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} onClick={() => setOpen(false)} className="block rounded-md px-3 py-3 text-[15px] hover:bg-surface">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
       </Sheet>
     </>

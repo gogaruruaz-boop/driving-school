@@ -216,7 +216,9 @@
     "giftCertificates": "Gift certificates",
     "terms": "Terms and conditions",
     "privacy": "Privacy policy",
-    "cancellation": "Cancellation policy"
+    "cancellation": "Cancellation policy",
+    "lessons": "Lessons",
+    "enroll": "Book a lesson"
   },
   "footer": {
     "tagline": "Practical driving lessons in Poti — on the training ground and in the city, manual and automatic.",
@@ -224,7 +226,11 @@
     "school": "School",
     "booking": "Booking",
     "legal": "Legal",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "navigation": "Useful links",
+    "staff": "For staff",
+    "whatsapp": "WhatsApp",
+    "instagram": "Instagram"
   },
   "demo": {
     "banner": "Demonstration content: prices, instructors, locations and texts are placeholders until the school publishes its real information."
@@ -234,7 +240,9 @@
     "text": "We use essential cookies to run the site. With your permission we also use analytics to improve the booking experience.",
     "policy": "Privacy policy",
     "accept": "Allow analytics",
-    "necessaryOnly": "Essential only"
+    "necessaryOnly": "Essential only",
+    "shortText": "Essential cookies run the site. Analytics is optional.",
+    "details": "Details"
   },
   "search": {
     "label": "Find a lesson time",
@@ -423,6 +431,50 @@
         "title": "Our cars",
         "all": "All cars"
       }
+    },
+    "refresh": {
+      "eyebrow": "Training ground and city practice",
+      "subtitle": "Training ground or city — choose your practice and a convenient time. No account needed.",
+      "perUnit": "/ {unit}",
+      "cityBundle": "City: {count} routes — {price}",
+      "payment": "Pay after the lesson, in cash or by bank transfer.",
+      "whatsapp": "Message on WhatsApp",
+      "calendar": "Choose a time",
+      "call": "Call us",
+      "pickLesson": "Choose a lesson",
+      "noAccount": "Book without creating an account",
+      "message": "Hello! I am interested in driving lessons in Poti and would like to arrange a time.",
+      "lessonsEyebrow": "Lessons",
+      "lessonsTitle": "Choose where to practise",
+      "lessonsText": "Core manoeuvres on the training ground or practice in city traffic.",
+      "cityMeeting": "City lesson meeting point",
+      "groundMeeting": "Training ground",
+      "details": "About the lesson",
+      "processTitle": "How to book",
+      "processText": "Choose your practice and plan your first lesson.",
+      "process": {
+        "choose": {
+          "title": "Choose your practice",
+          "text": "Manual or automatic, training ground or city."
+        },
+        "time": {
+          "title": "Pick a time",
+          "text": "Arrange it on WhatsApp or choose an available time in the calendar."
+        },
+        "lesson": {
+          "title": "Come to the lesson",
+          "text": "Find the meeting point on the card for your chosen lesson."
+        },
+        "pay": {
+          "title": "Pay afterwards",
+          "text": "Pay in cash or by bank transfer after the lesson."
+        }
+      },
+      "carsText": "Choose the transmission you would like to learn on.",
+      "reviewsTitle": "Student reviews",
+      "faqText": "Answers before your first lesson.",
+      "contactTitle": "Let's find a convenient time",
+      "contactText": "Message us on WhatsApp or call us. Training-ground and city lessons have different meeting points."
     }
   },
   "vehicles": {
@@ -525,7 +577,9 @@
     "packagesTitle": "Packages",
     "packagesText": "The full city course in one payment.",
     "ctaTitle": "Check free times now",
-    "ctaText": "Real-time availability of both cars."
+    "ctaText": "Real-time availability of both cars.",
+    "bundleOffer": "{count, plural, one {# route} other {# routes}} — {price}",
+    "paymentNote": "Pay after your lesson, in cash or by bank transfer."
   },
   "about": {
     "eyebrow": "About us",
@@ -931,27 +985,42 @@
     "whatsapp": "Message us on WhatsApp",
     "instagram": "Instagram",
     "facebook": "Facebook",
-    "call": "Call",
+    "call": "Call us",
     "copied": "Text copied — paste it into the chat and send",
     "copyHint": "For {apps}, the text is copied automatically — just paste it into the chat.",
-    "onlineLink": "or pick an exact time online",
-    "noContacts": "Contact us via the contacts page.",
-    "noContactsDemo": "Demo version: the WhatsApp number and Instagram/Facebook links are added in the admin panel (Settings).",
+    "onlineLink": "Choose a time in the calendar",
+    "noContacts": "No contact number has been added.",
+    "noContactsDemo": "No contact number has been added to this demo site.",
     "msg": {
-      "greeting": "Hello! I'd like to sign up.",
+      "greeting": "Hello! I'd like to book a practical driving lesson.",
       "transmission": "Gearbox: {value}",
       "practice": "Practice: {value}",
       "payment": "Payment: {value}",
       "theoryToo": "I'm also interested in theory.",
       "theoryOnly": "I'm interested in theory lessons.",
-      "footer": "(from the website)"
+      "footer": "What times are available?",
+      "price": "Price: {value}"
     },
-    "payNote": "You pay in cash or by bank transfer after the lesson. There is no online payment on the website."
+    "payNote": "You pay in cash or by bank transfer after the lesson. There is no online payment on the website.",
+    "title": "Book a lesson",
+    "intro": "Choose your options or message us directly.",
+    "transmissionLabel": "Gearbox",
+    "practiceLabel": "Where would you like to practise?",
+    "routeCountLabel": "Number of routes",
+    "oneRoute": "1 route",
+    "routeOption": "{count, plural, one {# route} other {# routes}}",
+    "packagePrice": "{price} for {count, plural, one {# route} other {# routes}}",
+    "fromPrice": "From {price}",
+    "unavailable": "Unavailable",
+    "sumPrice": "Price",
+    "calendarSingleLesson": "The calendar books one lesson. We will arrange the remaining routes on WhatsApp.",
+    "paymentNote": "Payment after the lesson"
   },
   "contactFab": {
     "label": "Contact us",
     "whatsapp": "Message us on WhatsApp",
     "instagram": "Message us on Instagram",
     "message": "Hello! I am interested in driving lessons. (from the website)"
-  }
+  },
+  "auth": {}
 }

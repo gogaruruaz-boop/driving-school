@@ -229,9 +229,10 @@
   }
 }
 
-/* Floating contact buttons sit above the mobile sticky booking bar when a page shows one. */
+/* Floating controls sit above the mobile sticky booking bar when a page shows one. */
 @media (width < 48rem) {
-  body:has([data-sticky-cta]) .contact-fab {
+  body:has([data-sticky-cta]) .contact-fab,
+  body:has([data-sticky-cta]) .consent-banner {
     bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }

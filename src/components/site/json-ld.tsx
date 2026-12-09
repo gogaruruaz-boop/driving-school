@@ -2,12 +2,11 @@ import { t18n } from '@/lib/i18n-text';
 import type { Locale } from '@/lib/locales';
 import type { BusinessSettings } from '@/lib/settings-schema';
 import type { PublicService } from '@/server/catalog';
+import { getSiteUrl } from '@/lib/site-url';
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
 }
-
-const site = () => (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 /** schema.org DrivingSchool (a LocalBusiness / EducationalOrganization subtype). Only configured facts are included. */
 const DAYS = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -32,7 +31,7 @@ export function localBusinessJsonLd(settings: BusinessSettings, locale: Locale, 
     '@context': 'https://schema.org',
     '@type': 'DrivingSchool',
     name: t18n(settings.brand.name, locale),
-    url: `${site()}/${locale}`,
+    url: `${getSiteUrl()}/${locale}`,
     ...(c.phone ? { telephone: c.phone } : {}),
     ...(c.email ? { email: c.email } : {}),
     ...(address ? { address: { '@type': 'PostalAddress', streetAddress: address, addressCountry: 'GE' } } : {}),

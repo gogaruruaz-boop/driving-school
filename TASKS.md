@@ -1,7 +1,7 @@
 # TASKS — implementation checklist
 
 Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented with a known gap (see note) ·
-`[ ]` pending. Last updated: 2026-11-30.
+`[ ]` pending. Last updated: 2026-12-09.
 
 ## Milestone 0 — Project setup
 - [x] Inspect repository (empty skeleton: README + .gitignore)
@@ -42,12 +42,12 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Layout verified without horizontal scrolling down to 320 px in ka/en/ru
 
 ## Launch for Drive School Poti (owner data, December 2026)
-- [x] Simple home page: gearbox → training ground / city / both → package or per lesson → prepared WhatsApp message
+- [x] Home booking panel: gearbox and ground/city choices together; WhatsApp and guest calendar available immediately
 - [x] Owner's data: phone / WhatsApp, Instagram, address in Poti, prices (ground 45 ₾/hour, city 50 ₾/route,
       4 routes 200 ₾), Škoda Octavia 2009 and Volkswagen Jetta 2015, city meeting point at the MIA Service Agency
       (address from sa.gov.ge) — migration `20261210000000_poti_launch.sql`
 - [x] Public site in Georgian only (`siteLocales`); /en and /ru links redirect; staff areas keep ka/en/ru
-- [x] Floating WhatsApp / Instagram buttons; Instagram on the contacts page
+- [x] One floating WhatsApp button; Instagram remains in the footer and on the contacts page
 - [x] Demo mode off, online test payment off (on-site payment only), theory and mock exams switched off
 - [x] Placeholder instructor profiles hidden from public pages (still used by the booking engine until real
       instructors are added)
@@ -62,10 +62,50 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
       hides the instructor choice in booking, the instructors page (404), and instructor names on the vehicle,
       about, booking-management and student-portal pages; the booking action ignores a requested instructor
 - [x] Training ground at 195 Guria St; open every day 08:00–20:00 (site, booking engine, structured data);
-      a city route is booked as 30 minutes for now (4 routes ≈ 2 hours, owner's estimate) —
+      a city route is booked as 30 minutes internally for now (public copy does not promise a duration) —
       migration `20261211000000_hours_and_routes.sql`
 - [ ] Google Business Profile (owner is setting it up), Facebook page (none yet)
 - [ ] Real instructor profiles (with consent)
+
+## Site SEO and mobile pricing — 2026-12-09
+- [x] Use one public URL resolver for canonical/hreflang, Open Graph, metadataBase, JSON-LD and server links;
+      preserve Render/Vercel discovery and local development, with a production deployment URL fallback.
+- [x] Add six URL regression tests, including production metadata, JSON-LD and robots consistency when
+      `NEXT_PUBLIC_SITE_URL` is not configured. All 55 unit tests pass.
+- [x] Individual prices use mobile cards below `md`, keeping service, price, billing unit and transmission visible
+      without the desktop table's horizontal scroll. Desktop table retained.
+- [x] Add a mobile price-visibility regression for 320/390/430 px and collect a 390 px pricing screenshot in CI
+      artifacts, including successful runs.
+- [x] Local lint, TypeScript and translation checks pass (2,241 keys per catalogue, no missing keys).
+- [x] Full Linux CI for PR #2 passed: 55 unit + 33 integration tests, production build without a database,
+      and 22 Playwright tests passed / 0 skipped. CI uses its own PostgreSQL service and temporary data.
+- [x] Local Windows production build passes after the filesystem permissions reset. Local integration/E2E
+      tests still need a separate PostgreSQL test database; full verification uses the isolated PostgreSQL in CI.
+
+## Public UI / UX simplification — 2026-12-09
+- [x] Prices in the hero, two lesson cards with meeting points, a single booking panel, compact process / fleet /
+      FAQ / contacts, and reviews only when real published reviews exist. No new photos or placeholder photo blocks.
+- [x] Remove student account links and registration prompts from public navigation, login and guest management;
+      preserve existing accounts, server authorization and staff access via the footer.
+- [x] Four public navigation links, one WhatsApp shortcut, guest calendar with chosen service/gearbox prefilled;
+      route bundles prepare a WhatsApp request and explain that the calendar books one lesson.
+- [x] Review translated copy and the content-only migration; full CI passes (88 unit/integration tests and 22
+      Playwright scenarios). Review desktop and mobile layout, including 320/390/430 px bounds; manually verify
+      the prepared route price and preselected guest calendar without creating a live booking.
+- [x] Correct anchor spacing for the existing sticky-header scroll padding; make CI screenshot capture wait for
+      the existing lazy-loaded car images.
+- [x] Compact the first-visit cookie panel with two equally sized 44 px choices, keeping optional analytics off
+      until explicit consent and respecting the mobile sticky booking bar.
+
+## Custom domain — 2026-12-09
+- [x] Connect `driveschoolpoti.ge` to Production and configure `www.driveschoolpoti.ge` as a 308 redirect to apex.
+- [x] Enable Vercel DNS; both domains have valid configuration and HTTPS certificates. Registrar remains Domenebi.ge.
+- [x] Set `NEXT_PUBLIC_SITE_URL=https://driveschoolpoti.ge` for Production and redeploy the existing production
+      commit `a3d51694` successfully (`dpl_7qYC84hmG53Hn3NnXdLBCorJAnbn`).
+- [x] Verify HTTPS, home/pricing HTTP 200, canonical/JSON-LD, robots/sitemap, www path/query preservation,
+      and the admin-to-login redirect using the authoritative Vercel DNS address with normal TLS validation.
+- [x] Public resolver 1.1.1.1 has the new records; after the initial parking cache expired, Chrome loads the custom
+      domain with the application and a valid HTTPS connection.
 
 ## Milestone 4 — Administration (Phase 1 core)
 - [x] Admin shell + navigation filtered by permission, mobile bottom bar

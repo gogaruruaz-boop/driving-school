@@ -9,16 +9,15 @@ import { AnalyticsTracker } from '@/components/site/analytics';
 import { getSettings } from '@/server/settings';
 import { isPreviewMode } from '@/server/content';
 import { PreviewBanner } from '@/components/site/preview-banner';
-import { optionalUser } from '@/server/auth/guards';
 import { t18n } from '@/lib/i18n-text';
 import { pick } from '@/lib/pick';
 import type { Locale } from '@/lib/locales';
-import { accountHrefFor, CLIENT_NAMESPACES } from '@/lib/site';
+import { CLIENT_NAMESPACES } from '@/lib/site';
 
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = (await params) as { locale: Locale };
   setRequestLocale(locale);
-  const [settings, user, messages, preview] = await Promise.all([getSettings(), optionalUser(), getMessages(), isPreviewMode()]);
+  const [settings, messages, preview] = await Promise.all([getSettings(), getMessages(), isPreviewMode()]);
   const logoUrl = settings.brand.logoMediaId ? `/api/media/${settings.brand.logoMediaId}` : null;
   return (
     <NextIntlClientProvider messages={pick(messages, CLIENT_NAMESPACES)}>
@@ -27,7 +26,7 @@ export default async function SiteLayout({ children, params }: { children: React
       </a>
       {preview && <PreviewBanner />}
       {settings.site.demoMode && <DemoBanner locale={locale} />}
-      <SiteHeader locale={locale} brandName={t18n(settings.brand.name, locale)} logoUrl={logoUrl} accountHref={accountHrefFor(user?.role)} />
+      <SiteHeader locale={locale} brandName={t18n(settings.brand.name, locale)} logoUrl={logoUrl} />
       <main id="main" className="min-h-[60vh]">
         {children}
       </main>
