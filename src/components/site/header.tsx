@@ -1,6 +1,5 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { Button } from '@/components/ui/button';
 import { MobileMenu } from './mobile-menu';
 import { Logo } from './logo';
 import type { Locale } from '@/lib/locales';
@@ -18,22 +17,22 @@ export async function SiteHeader({ locale, brandName, logoUrl }: { locale: Local
     getTranslations({ locale, namespace: 'common' }),
   ]);
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
-      <div className="container-page flex h-[var(--header-height)] items-center gap-2 sm:gap-4 xl:gap-6">
+    <header className="site-header sticky top-0 z-40 border-b border-border bg-background">
+      <div className="site-header-inner container-page flex h-[var(--header-height)] items-center gap-2 sm:gap-4 xl:gap-6">
         <div className="min-w-0 flex-1 lg:flex-none">
-          <Logo name={brandName} logoUrl={logoUrl} className="max-w-full [&>span:first-child]:shrink-0 [&>span:last-child]:truncate [&>span:last-child]:text-[13px] sm:[&>span:last-child]:text-[15px]" />
+          <Logo name={brandName} logoUrl={logoUrl} showMark={false} className="site-wordmark max-w-full [&>span:last-child]:truncate [&>span:last-child]:text-[15px] [&>span:last-child]:font-medium [&>span:last-child]:tracking-[-0.015em] sm:[&>span:last-child]:text-base" />
         </div>
         <nav aria-label={t('main')} className="hidden flex-1 items-center justify-center gap-0.5 lg:flex">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="rounded-md px-2.5 py-2 text-[14px] whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground xl:px-3">
+            <Link key={item.href} href={item.href} className="inline-flex min-h-11 items-center px-2.5 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground xl:px-3">
               {t(item.key)}
             </Link>
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-          <Button asChild variant="brand" size="sm" className="h-11 px-3 text-[13px] whitespace-nowrap sm:px-4 sm:text-sm">
-            <Link href="/#choose">{t('enroll')}</Link>
-          </Button>
+          <Link href="/#choose" className="site-header-cta inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-sm font-medium whitespace-nowrap text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-foreground">
+            {t('enroll')}
+          </Link>
           <MobileMenu
             items={NAV.map((n) => ({ href: n.href, label: t(n.key) }))}
             labels={{ menu: tc('menu'), close: tc('close') }}

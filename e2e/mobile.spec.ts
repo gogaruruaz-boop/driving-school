@@ -8,7 +8,7 @@ test('public pages fit the phone screen and the home offers a simple lesson choi
     expect(await hasNoHorizontalScroll(page), url).toBe(true);
   }
   await page.goto('/ka');
-  await expect(page.getByRole('heading', { name: msg('ka', 'chooser.title'), exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: msg('ka', 'chooser.title'), exact: true })).toBeVisible();
 });
 
 test('home prices and lesson names fit small phones', async ({ page, context, baseURL }, testInfo) => {

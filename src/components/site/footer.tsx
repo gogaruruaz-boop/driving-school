@@ -29,35 +29,34 @@ export async function SiteFooter({ locale, settings, logoUrl }: { locale: Locale
     ['/admin', t('staff')],
   ];
   return (
-    <footer className="border-t border-border bg-surface/60">
-      <div className="container-page py-10 sm:py-12">
-        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-12">
-          <div className="grid max-w-sm gap-3">
-            <Logo name={name} logoUrl={logoUrl} />
-            <p className="text-sm leading-relaxed text-muted-foreground">{t('tagline')}</p>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+    <footer className="site-footer border-t border-border bg-background">
+      <div className="container-page py-7 sm:py-8">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-10">
+          <div className="grid max-w-sm gap-1">
+            <Logo name={name} logoUrl={logoUrl} showMark={false} className="site-wordmark [&>span:last-child]:font-medium [&>span:last-child]:tracking-[-0.015em]" />
+            <div className="flex flex-wrap gap-x-4 text-sm">
               {settings.contact.phone && (
-                <a href={`tel:${settings.contact.phone.replace(/\s/g, '')}`} className="py-1 hover:underline">
+                <a href={`tel:${settings.contact.phone.replace(/\s/g, '')}`} className="inline-flex min-h-11 items-center hover:underline">
                   {formatPhone(settings.contact.phone)}
                 </a>
               )}
               {whatsapp && (
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="py-1 hover:underline">
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:underline">
                   {t('whatsapp')}
                 </a>
               )}
               {settings.social.instagram && (
-                <a href={settings.social.instagram} target="_blank" rel="noopener noreferrer" className="py-1 hover:underline">
+                <a href={settings.social.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:underline">
                   {t('instagram')}
                 </a>
               )}
             </div>
           </div>
           <nav aria-label={t('navigation')} className="md:max-w-sm">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <ul className="flex flex-wrap gap-x-5">
               {links.map(([href, label]) => (
                 <li key={href}>
-                  <Link href={href} className="inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
+                  <Link href={href} className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground">
                     {label}
                   </Link>
                 </li>
@@ -65,7 +64,7 @@ export async function SiteFooter({ locale, settings, logoUrl }: { locale: Locale
             </ul>
           </nav>
         </div>
-        <div className="mt-8 flex flex-col gap-4 border-t border-border pt-5 text-xs text-muted-foreground lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-5 flex flex-col gap-3 border-t border-border pt-4 text-xs text-muted-foreground lg:flex-row lg:items-center lg:justify-between">
           <p>© {year} {settings.company.legalName || name}. {t('rights')}</p>
           <nav aria-label={t('legal')}>
             <ul className="flex flex-wrap gap-x-4 gap-y-2">

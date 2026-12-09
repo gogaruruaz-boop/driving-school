@@ -97,6 +97,13 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Compact the first-visit cookie panel with two equally sized 44 px choices, keeping optional analytics off
       until explicit consent and respecting the mobile sticky booking bar.
 
+## Mobile visual redesign preview — 2026-12-09
+- [x] Replace public typography with local FiraGO 400/500 (original licensed files); retain staff/account fonts.
+- [x] Combine the hero and chooser, use one price band and one main WhatsApp action, remove repeated CTA / process
+      cards, and show lesson details / existing cars as rows. Use a monochrome public palette and text-based header.
+- [~] Local build, unit and translation checks pass; prepare an isolated CI / Vercel preview and review on a phone.
+      This visual direction is awaiting owner feedback and is not published to the production domain.
+
 ## Custom domain — 2026-12-09
 - [x] Connect `driveschoolpoti.ge` to Production and configure `www.driveschoolpoti.ge` as a 308 redirect to apex.
 - [x] Enable Vercel DNS; both domains have valid configuration and HTTPS certificates. Registrar remains Domenebi.ge.
