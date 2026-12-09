@@ -31,7 +31,30 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       <PageHero eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
       <Section>
         <SectionHeader title={t('individualTitle')} description={t('individualText')} />
-        <div className="overflow-x-auto rounded-lg border border-border">
+        <ul className="grid gap-3 md:hidden">
+          {services.flatMap((s) =>
+            s.durations.map((d) => (
+              <li key={d.id} className="rounded-lg border border-border p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <Link href={servicePath(s.key)} className="min-w-0 break-words font-medium hover:underline">
+                    {t18n(s.name, locale)}
+                  </Link>
+                  <div className="shrink-0 text-right">
+                    <p className="text-xs text-muted-foreground">{t('price')}</p>
+                    <p className="whitespace-nowrap text-xl font-semibold tabular">{formatMoney(d.priceTetri, locale)}</p>
+                  </div>
+                </div>
+                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                  <dt className="min-w-0 break-words text-muted-foreground">{t('duration')}</dt>
+                  <dd className="min-w-0 break-words text-right tabular">{durationLabel(s.unit, d.minutes, tc as never)}</dd>
+                  <dt className="min-w-0 break-words text-muted-foreground">{t('transmission')}</dt>
+                  <dd className="min-w-0 break-words text-right">{d.transmission ? tt(d.transmission) : t('both')}</dd>
+                </dl>
+              </li>
+            )),
+          )}
+        </ul>
+        <div className="hidden overflow-x-auto rounded-lg border border-border md:block">
           <table className="w-full min-w-[560px] text-sm">
             <thead>
               <tr className="border-b border-border bg-surface/60 text-left text-xs text-muted-foreground">

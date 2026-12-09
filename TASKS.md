@@ -1,7 +1,7 @@
 # TASKS — implementation checklist
 
 Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented with a known gap (see note) ·
-`[ ]` pending. Last updated: 2026-11-30.
+`[ ]` pending. Last updated: 2026-12-09.
 
 ## Milestone 0 — Project setup
 - [x] Inspect repository (empty skeleton: README + .gitignore)
@@ -66,6 +66,19 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
       migration `20261211000000_hours_and_routes.sql`
 - [ ] Google Business Profile (owner is setting it up), Facebook page (none yet)
 - [ ] Real instructor profiles (with consent)
+
+## Site SEO and mobile pricing — 2026-12-09
+- [x] Use one public URL resolver for canonical/hreflang, Open Graph, metadataBase, JSON-LD and server links;
+      preserve Render/Vercel discovery and local development, with a production deployment URL fallback.
+- [x] Add six URL regression tests, including production metadata, JSON-LD and robots consistency when
+      `NEXT_PUBLIC_SITE_URL` is not configured. All 55 unit tests pass.
+- [~] Individual prices use mobile cards below `md`, keeping service, price, billing unit and transmission visible
+      without the desktop table's horizontal scroll. Desktop table retained; local browser QA is still pending.
+- [x] Local lint, TypeScript and translation checks pass (2,185 keys per catalogue, no missing keys).
+- [~] Production build attempted on Windows: Turbopack is blocked by junction creation permissions;
+      the Webpack fallback is blocked by `EPERM` creating a generated `.next` route directory.
+      Recheck the normal build in CI/Linux before release. Integration and local booking E2E tests were not run:
+      no separate local PostgreSQL test database is configured. No deployment or production data changes made.
 
 ## Milestone 4 — Administration (Phase 1 core)
 - [x] Admin shell + navigation filtered by permission, mobile bottom bar

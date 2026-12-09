@@ -8,6 +8,7 @@ import { routing } from '@/i18n/routing';
 import { getSettings } from '@/server/settings';
 import { t18n } from '@/lib/i18n-text';
 import { localeNames, type Locale } from '@/lib/locales';
+import { getSiteUrl } from '@/lib/site-url';
 import { ServiceWorkerRegistrar } from '@/components/site/sw-registrar';
 import '../globals.css';
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'meta' });
   const name = t18n(settings.brand.name, locale as Locale);
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+    metadataBase: new URL(getSiteUrl()),
     title: { default: `${name} — ${t('defaultTitle')}`, template: `%s — ${name}` },
     description: t('defaultDescription'),
     applicationName: name,

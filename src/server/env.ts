@@ -1,16 +1,11 @@
 import 'server-only';
 import crypto from 'node:crypto';
 import { resolveDatabaseUrl } from '@/lib/database-url';
+import { getSiteUrl } from '@/lib/site-url';
 
 function bool(v: string | undefined, def = false) {
   if (v === undefined || v === '') return def;
   return ['1', 'true', 'yes', 'on'].includes(v.toLowerCase());
-}
-
-/** Public URL of a Vercel deployment when NEXT_PUBLIC_SITE_URL is not set (stable per branch for previews). */
-function vercelUrl(): string {
-  const host = process.env.VERCEL_ENV === 'production' ? process.env.VERCEL_PROJECT_PRODUCTION_URL : process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
-  return host ? `https://${host}` : '';
 }
 
 /**
@@ -28,7 +23,7 @@ export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   isProd: process.env.NODE_ENV === 'production',
   databaseUrl: resolveDatabaseUrl(),
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || process.env.RENDER_EXTERNAL_URL || vercelUrl() || 'http://localhost:3000').replace(/\/$/, ''),
+  siteUrl: getSiteUrl(),
   authProvider: (process.env.AUTH_PROVIDER === 'supabase' ? 'supabase' : 'local') as 'supabase' | 'local',
   sessionSecret: process.env.SESSION_SECRET || derivedSecret(),
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? '',
