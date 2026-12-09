@@ -33,3 +33,11 @@ test('the mock exam page is gone', async ({ page }) => {
   const res = await page.goto('/ka/mock-exam');
   expect(res?.status()).toBe(404);
 });
+
+test('instructors are assigned by the school, not shown or chosen on the site', async ({ page }) => {
+  const res = await page.goto('/ka/instructors');
+  expect(res?.status()).toBe(404);
+  await page.goto('/ka/booking');
+  await expect(page.getByText(msg('ka', 'booking.instructorTitle'), { exact: true })).toHaveCount(0);
+  await expect(page.getByText(msg('ka', 'booking.summaryRows.instructor'), { exact: true })).toHaveCount(0);
+});

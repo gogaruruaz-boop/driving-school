@@ -22,6 +22,9 @@ for (const locale of SITE_LOCALES) {
     await page.getByRole('button', { name: msg(locale, 'common.continue') }).click();
 
     await expect(page.getByText(msg(locale, 'booking.paymentTitle'))).toBeVisible({ timeout: 30_000 });
+    // Only pay-after-the-lesson is offered (cash or bank transfer); there is no online payment.
+    await expect(page.getByText(msg(locale, 'booking.pay.onSite'), { exact: true })).toBeVisible();
+    await expect(page.getByText(msg(locale, 'booking.pay.online'), { exact: true })).toHaveCount(0);
     await page.locator('input[type=checkbox]').first().check();
     await page.getByRole('button', { name: msg(locale, 'booking.confirm') }).click();
 

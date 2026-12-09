@@ -43,6 +43,8 @@ export interface WizardVehicle {
   renderShape: 'sedan' | 'liftback' | 'hatchback';
   colorHex: string | null;
   photoUrl: string | null;
+  /** Bundled cut-out photo (transparent background), used when no photo was uploaded. */
+  cutoutUrl?: string | null;
 }
 export interface WizardInstructor {
   id: string;
@@ -55,6 +57,8 @@ export interface WizardConfig {
   maxLessons: number;
   recurringMaxWeeks: number;
   enforceAssignments: boolean;
+  /** When false the school assigns instructors: no choice, no names. */
+  showInstructors: boolean;
   payments: { onSite: boolean; online: boolean; onlineTestMode: boolean; giftCertificates: boolean; packages: boolean; deposit: boolean; depositPercent: number };
   waitlist: boolean;
   loyalty: { enabled: boolean; available: number; minRedeem: number; pointValueTetri: number };
@@ -162,6 +166,8 @@ export function BookingWizard({
   );
   // Dependent choices are derived, so a selection that no longer fits (e.g. after switching transmission) is dropped.
   const vehicleId = vehicleIdRaw && vehicleOptions.some((v) => v.id === vehicleIdRaw) ? vehicleIdRaw : null;
+  // With a single car for the chosen gearbox there is nothing to choose: show that car instead of "any free car".
+  const soleVehicle = transmission && vehicleOptions.length === 1 ? vehicleOptions[0] : null;
   const instructorOptions = useMemo(
     () =>
       instructors.filter(
@@ -332,7 +338,7 @@ export function BookingWizard({
     });
   }
 
-  const vehicleLabel = (id: string | null) => (id ? vehicles.find((v) => v.id === id)?.label : t('anyVehicle'));
+  const vehicleLabel = (id: string | null) => (id ? vehicles.find((v) => v.id === id)?.label : (soleVehicle?.label ?? t('anyVehicle')));
   const instructorLabel = (id: string | null) => (id ? instructors.find((i) => i.id === id)?.name : t('anyInstructor'));
   const lessonsCount = held.length || (multi ? cart.length : cart.length ? weeks : 0);
   const estimate = quote ? quote.total : price !== null ? price * Math.max(lessonsCount, 1) : null;
@@ -419,26 +425,34 @@ export function BookingWizard({
             <fieldset className="grid gap-3" disabled={!transmission}>
               <legend className="mb-3 text-[17px] font-semibold">{t('vehicleTitle')}</legend>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                <ChoiceCard checked={!vehicleId} onSelect={() => setVehicleId(null)} name="vehicle" title={t('anyVehicle')} text={t('anyVehicleHint')} />
+                {!soleVehicle && <ChoiceCard checked={!vehicleId} onSelect={() => setVehicleId(null)} name="vehicle" title={t('anyVehicle')} text={t('anyVehicleHint')} />}
                 {vehicleOptions.map((v) => (
-                  <ChoiceCard key={v.id} checked={vehicleId === v.id} onSelect={() => setVehicleId(v.id)} name="vehicle" title={v.label} text={`#${v.code} · ${tt(v.transmission)}`}>
+                  <ChoiceCard key={v.id} checked={soleVehicle ? true : vehicleId === v.id} onSelect={() => setVehicleId(soleVehicle ? null : v.id)} name="vehicle" title={v.label} text={`#${v.code} · ${tt(v.transmission)}`}>
                     <div className="mb-2 aspect-[16/7] overflow-hidden rounded-sm bg-surface">
-                      {v.photoUrl ? <img src={v.photoUrl} alt="" className="size-full object-cover" /> : <VehicleRender shape={v.renderShape} color={v.colorHex} className="size-full p-1" />}
+                      {v.photoUrl ? (
+                        <img src={v.photoUrl} alt="" className="size-full object-cover" />
+                      ) : v.cutoutUrl ? (
+                        <img src={v.cutoutUrl} alt="" className="size-full object-contain p-1.5" />
+                      ) : (
+                        <VehicleRender shape={v.renderShape} color={v.colorHex} className="size-full p-1" />
+                      )}
                     </div>
                   </ChoiceCard>
                 ))}
               </div>
             </fieldset>
 
-            <fieldset className="grid gap-3" disabled={!transmission}>
-              <legend className="mb-3 text-[17px] font-semibold">{t('instructorTitle')}</legend>
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                <ChoiceCard checked={!instructorId} onSelect={() => setInstructorId(null)} name="instructor" title={t('anyInstructor')} text={t('anyInstructorHint')} />
-                {instructorOptions.map((i) => (
-                  <ChoiceCard key={i.id} checked={instructorId === i.id} onSelect={() => setInstructorId(i.id)} name="instructor" title={i.name} text={i.transmissions.map((x) => tt(x)).join(', ')} />
-                ))}
-              </div>
-            </fieldset>
+            {config.showInstructors && (
+              <fieldset className="grid gap-3" disabled={!transmission}>
+                <legend className="mb-3 text-[17px] font-semibold">{t('instructorTitle')}</legend>
+                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  <ChoiceCard checked={!instructorId} onSelect={() => setInstructorId(null)} name="instructor" title={t('anyInstructor')} text={t('anyInstructorHint')} />
+                  {instructorOptions.map((i) => (
+                    <ChoiceCard key={i.id} checked={instructorId === i.id} onSelect={() => setInstructorId(i.id)} name="instructor" title={i.name} text={i.transmissions.map((x) => tt(x)).join(', ')} />
+                  ))}
+                </div>
+              </fieldset>
+            )}
 
             {service && (
               <fieldset className="grid gap-3">
@@ -641,7 +655,7 @@ export function BookingWizard({
                         {formatWeekday(toLocalDate(Date.parse(h.start)), locale, 'long')}, {formatDate(h.start, locale, 'medium')} · {formatTime(h.start, locale)}–{formatTime(h.end, locale)}
                       </p>
                       <p className="text-muted-foreground">
-                        {h.service} · {h.vehicle} · {h.instructor}
+                        {[h.service, h.vehicle, config.showInstructors ? h.instructor : null].filter(Boolean).join(' · ')}
                       </p>
                       <p className="text-muted-foreground">{h.location}</p>
                     </div>
@@ -755,7 +769,7 @@ export function BookingWizard({
             <SummaryRow label={t('summaryRows.transmission')} value={transmission ? tt(transmission) : '—'} />
             <SummaryRow label={t('summaryRows.lesson')} value={service?.name ?? '—'} />
             <SummaryRow label={t('summaryRows.vehicle')} value={held.length && new Set(held.map((h) => h.vehicle)).size === 1 ? held[0].vehicle : (vehicleLabel(vehicleId) ?? '—')} />
-            <SummaryRow label={t('summaryRows.instructor')} value={held.length && new Set(held.map((h) => h.instructor)).size === 1 ? held[0].instructor : (instructorLabel(instructorId) ?? '—')} />
+            {config.showInstructors && <SummaryRow label={t('summaryRows.instructor')} value={held.length && new Set(held.map((h) => h.instructor)).size === 1 ? held[0].instructor : (instructorLabel(instructorId) ?? '—')} />}
             <SummaryRow label={t('summaryRows.duration')} value={duration && service ? durationLabel(service.unit, duration, tc as never) : '—'} />
             <SummaryRow label={t('summaryRows.lessons')} value={lessonsCount ? String(lessonsCount) : '—'} />
           </dl>

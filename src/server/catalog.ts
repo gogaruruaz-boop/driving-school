@@ -191,8 +191,13 @@ export const getPublicInstructors = cache(async (): Promise<PublicInstructor[]> 
   }));
 });
 
-/** Instructors to present on public pages: placeholder (demo) profiles are never shown as real people. */
+/**
+ * Instructors to present on public pages: none unless the school shows instructors (`site.showInstructors`),
+ * and placeholder (demo) profiles are never shown as real people.
+ */
 export async function getShowcaseInstructors(): Promise<PublicInstructor[]> {
+  const settings = await getSettings();
+  if (!settings.site.showInstructors) return [];
   return (await getPublicInstructors()).filter((i) => !i.isDemo);
 }
 

@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
     localPatterns: [
       { pathname: '/api/media/**' },
       { pathname: '/images/**' },
+      { pathname: '/cars/**' },
       { pathname: '/icons/**' },
     ],
     remotePatterns: process.env.NEXT_PUBLIC_SUPABASE_URL

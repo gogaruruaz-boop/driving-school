@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHero } from '@/components/site/section';
-import { VehicleCard, vehicleFromPrice } from '@/components/site/vehicle-card';
+import { VehicleCard, vehicleFromPrice, vehicleGridClass } from '@/components/site/vehicle-card';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Link } from '@/i18n/navigation';
@@ -94,7 +94,7 @@ export default async function VehiclesPage({ params, searchParams }: { params: P
           {t('results', { count: list.length })}
         </p>
         {list.length ? (
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className={vehicleGridClass(list.length)}>
             {list.map((v, i) => (
               <VehicleCard key={v.id} vehicle={v} services={services} next={next[v.id] ?? null} locale={locale} priority={i === 0} />
             ))}

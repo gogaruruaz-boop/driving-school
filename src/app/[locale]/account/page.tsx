@@ -25,6 +25,7 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
   const [lessons, summary, settings, vehicles, instructors] = await Promise.all([studentLessons(studentId), studentSummary(studentId), getSettings(), getPublicVehicles(), getPublicInstructors()]);
   const next = lessons.upcoming[0];
   const last = lessons.past.find((l) => l.status === 'completed');
+  const showInstructors = settings.site.showInstructors;
   const fav = (type: string, id: string) => summary.favorites.some((f) => f.target_type === type && f.target_id === id);
   const qr = next ? await checkinQrSvg(next.reference, locale) : null;
   return (
@@ -91,15 +92,15 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
           <div>
             <p className="font-medium">{t('repeatTitle')}</p>
             <p className="text-sm text-muted-foreground">
-              {t18n(last.service_name, locale)} · {last.vehicle_label} · {t18n(last.instructor_name, locale)}
+              {[t18n(last.service_name, locale), last.vehicle_label, showInstructors ? t18n(last.instructor_name, locale) : null].filter(Boolean).join(' · ')}
             </p>
           </div>
           <Button asChild variant="outline">
-            <Link href={`/booking?service=${last.service_id}&transmission=${last.transmission}&duration=${last.duration_minutes}&vehicle=${last.vehicle_id}&instructor=${last.instructor_id}`}>{t('repeat')}</Link>
+            <Link href={`/booking?service=${last.service_id}&transmission=${last.transmission}&duration=${last.duration_minutes}&vehicle=${last.vehicle_id}${showInstructors ? `&instructor=${last.instructor_id}` : ''}`}>{t('repeat')}</Link>
           </Button>
         </section>
       )}
-      <section className="grid gap-4 md:grid-cols-2">
+      <section className={showInstructors ? 'grid gap-4 md:grid-cols-2' : 'grid gap-4'}>
         <div className="rounded-lg border border-border bg-background p-4">
           <h2 className="mb-2 font-semibold">{t('favoriteVehicles')}</h2>
           <ul className="grid gap-1 text-sm">
@@ -113,19 +114,21 @@ export default async function AccountOverview({ params }: { params: Promise<{ lo
             ))}
           </ul>
         </div>
-        <div className="rounded-lg border border-border bg-background p-4">
-          <h2 className="mb-2 font-semibold">{t('favoriteInstructors')}</h2>
-          <ul className="grid gap-1 text-sm">
-            {instructors.map((i) => (
-              <li key={i.id} className="flex items-center justify-between">
-                <Link href={`/booking?instructor=${i.id}`} className="hover:underline">
-                  {t18n(i.name, locale)}
-                </Link>
-                <FavoriteButton type="instructor" id={i.id} active={fav('instructor', i.id)} label={t('favorite')} />
-              </li>
-            ))}
-          </ul>
-        </div>
+        {showInstructors && (
+          <div className="rounded-lg border border-border bg-background p-4">
+            <h2 className="mb-2 font-semibold">{t('favoriteInstructors')}</h2>
+            <ul className="grid gap-1 text-sm">
+              {instructors.map((i) => (
+                <li key={i.id} className="flex items-center justify-between">
+                  <Link href={`/booking?instructor=${i.id}`} className="hover:underline">
+                    {t18n(i.name, locale)}
+                  </Link>
+                  <FavoriteButton type="instructor" id={i.id} active={fav('instructor', i.id)} label={t('favorite')} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
       <p className="flex items-center gap-2 text-sm text-muted-foreground">
         <Copy className="size-4" /> {t('referralCode')}: <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-foreground">{summary.student.referral_code}</code>

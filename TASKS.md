@@ -51,7 +51,16 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Demo mode off, online test payment off (on-site payment only), theory and mock exams switched off
 - [x] Placeholder instructor profiles hidden from public pages (still used by the booking engine until real
       instructors are added)
-- [ ] Car photos (official press photos could not be downloaded from this environment; owner to upload photos)
+- [x] Car photos supplied by the owner (Jetta, Octavia; cut-outs in `public/cars`, used until photos are
+      uploaded in the admin panel)
+- [x] No online payment, ever (owner decision): lessons are paid in cash or by bank transfer after the lesson;
+      `payments.online` defaults to off; copy in booking, chooser, prices, FAQ and terms —
+      migration `20261212000000_cash_payment_one_jetta.sql`
+- [x] Fleet: one Volkswagen Jetta (automatic) and the Škoda Octavia (manual); the second Jetta (#003) is
+      retired (inactive, kept for history); with one car per gearbox the booking form shows that car directly
+- [x] Instructors are assigned by the school: `site.showInstructors` (off by default, toggle in admin settings)
+      hides the instructor choice in booking, the instructors page (404), and instructor names on the vehicle,
+      about, booking-management and student-portal pages; the booking action ignores a requested instructor
 - [x] Training ground at 195 Guria St; open every day 08:00–20:00 (site, booking engine, structured data);
       a city route is booked as 30 minutes for now (4 routes ≈ 2 hours, owner's estimate) —
       migration `20261211000000_hours_and_routes.sql`

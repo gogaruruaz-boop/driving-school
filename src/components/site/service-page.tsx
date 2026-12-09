@@ -4,7 +4,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { PageHero, Section, SectionHeader } from '@/components/site/section';
-import { VehicleCard } from '@/components/site/vehicle-card';
+import { VehicleCard, vehicleGridClass } from '@/components/site/vehicle-card';
 import { PackageCard, FaqList } from '@/components/site/blocks';
 import { Alert } from '@/components/ui/alert';
 import { JsonLd, serviceJsonLd } from '@/components/site/json-ld';
@@ -88,7 +88,7 @@ export async function ServicePage({ serviceKey, locale }: { serviceKey: string; 
             </Button>
           }
         />
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className={vehicleGridClass(own.length)}>
           {own.map((v) => (
             <VehicleCard key={v.id} vehicle={v} services={services} next={next[v.id] ?? null} locale={locale} />
           ))}

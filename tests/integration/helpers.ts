@@ -23,6 +23,10 @@ export async function resetDatabase(opts: { demoUsers?: boolean } = {}) {
     select id, null, 60, 5000, 1 from services where key = 'stage2'
     on conflict (service_id, transmission, duration_minutes) do nothing
   `;
+  // Payment tests exercise the online (test-provider) flow, which the school keeps off by default.
+  await fixture`update business_settings set data = jsonb_set(data, '{payments,online}', 'true') where id = 1`;
+  // The seed keeps the retired second Jetta inactive; engine tests use it as a second automatic car.
+  await fixture`update vehicles set is_active = true, is_bookable = true where code = '003'`;
   await fixture.end();
 }
 

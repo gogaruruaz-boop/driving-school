@@ -8,6 +8,8 @@ test('home chooser leads to a prepared WhatsApp message in three steps', async (
   await expect(page.getByRole('button', { name: new RegExp(`^${msg('ka', 'chooser.theory')}`) })).toHaveCount(0);
   await page.getByRole('button', { name: new RegExp(msg('ka', 'chooser.automatic')) }).click();
   await page.getByRole('button', { name: new RegExp(`^${msg('ka', 'chooser.both')}`) }).click();
+  // Payment is cash or bank transfer after the lesson; nothing is paid online.
+  await expect(page.getByText(msg('ka', 'chooser.payNote'))).toBeVisible();
   await page.getByRole('button', { name: new RegExp(`^${msg('ka', 'chooser.single')}`) }).click();
   await expect(page.getByRole('heading', { name: msg('ka', 'chooser.contactTitle') })).toBeVisible();
   await expect(page.getByText(msg('ka', 'chooser.paySingleValue'), { exact: true })).toBeVisible();

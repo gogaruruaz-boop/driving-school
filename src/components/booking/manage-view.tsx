@@ -71,10 +71,12 @@ export async function ManageView({ token, bookings, locale, justBooked }: { toke
                       {b.vehicleLabel} · #{b.vehicleCode} · {tt(b.transmission)}
                     </dd>
                   </div>
-                  <div>
-                    <dt className="text-muted-foreground">{t('instructor')}</dt>
-                    <dd>{t18n(b.instructorName, locale)}</dd>
-                  </div>
+                  {settings.site.showInstructors && (
+                    <div>
+                      <dt className="text-muted-foreground">{t('instructor')}</dt>
+                      <dd>{t18n(b.instructorName, locale)}</dd>
+                    </div>
+                  )}
                   <div>
                     <dt className="text-muted-foreground">{t('location')}</dt>
                     <dd className="flex items-start gap-1">

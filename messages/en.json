@@ -13,7 +13,7 @@
       },
       "vehicle": {
         "title": "{name} #{code} — {transmission}",
-        "description": "Book practical driving lessons in the {name} ({transmission}). See prices, assigned instructors and available times."
+        "description": "Book practical driving lessons in the {name} ({transmission}). See prices and available times."
       },
       "stage1": {
         "title": "Training ground — practice on a closed course",
@@ -53,7 +53,7 @@
       },
       "booking": {
         "title": "Book a lesson",
-        "description": "Choose the transmission, lesson type, car, instructor and time. No registration needed."
+        "description": "Choose the transmission, lesson type, car and time. No registration needed."
       },
       "manage": {
         "title": "Manage booking",
@@ -470,8 +470,7 @@
     "availabilityText": "Free times for this car. Pick a time to continue booking.",
     "notBookable": "This car is not available for online booking at the moment.",
     "instructorsTitle": "Instructors for this car",
-    "lessonType": "Lesson type",
-    "modelPhoto": "Model photo"
+    "lessonType": "Lesson type"
   },
   "servicePage": {
     "closedCourse": "Training course",
@@ -514,7 +513,7 @@
   "pricing": {
     "eyebrow": "Prices",
     "title": "Clear prices, no surprises",
-    "description": "All prices are in Georgian Lari (₾). The final price, including any discount, is always shown before you confirm.",
+    "description": "All prices are in Georgian Lari (₾). You pay in cash or by bank transfer after the lesson.",
     "individualTitle": "Individual lessons",
     "individualText": "Pay for each lesson separately.",
     "lessonType": "Lesson",
@@ -526,7 +525,7 @@
     "packagesTitle": "Packages",
     "packagesText": "The full city course in one payment.",
     "ctaTitle": "Check free times now",
-    "ctaText": "Real-time availability of every car and instructor."
+    "ctaText": "Real-time availability of both cars."
   },
   "about": {
     "eyebrow": "About us",
@@ -596,8 +595,8 @@
     "usePoints": "Use loyalty points ({points} available)",
     "paymentTitle": "Payment method",
     "pay": {
-      "onSite": "Pay on site",
-      "onSiteHint": "Cash or card before the lesson",
+      "onSite": "Pay after the lesson",
+      "onSiteHint": "Cash or bank transfer",
       "online": "Pay online by card",
       "onlineHint": "Secure payment page of the bank",
       "testMode": "Test mode",
@@ -946,7 +945,8 @@
       "theoryToo": "I'm also interested in theory.",
       "theoryOnly": "I'm interested in theory lessons.",
       "footer": "(from the website)"
-    }
+    },
+    "payNote": "You pay in cash or by bank transfer after the lesson. There is no online payment on the website."
   },
   "contactFab": {
     "label": "Contact us",

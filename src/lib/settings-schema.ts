@@ -73,7 +73,8 @@ export const settingsSchema = z.object({
   payments: z
     .object({
       onSite: z.boolean().default(true),
-      online: z.boolean().default(true),
+      // Online card payment is off unless the school enables it (and configures a merchant account).
+      online: z.boolean().default(false),
       depositEnabled: z.boolean().default(false),
       depositPercent: z.number().int().min(1).max(100).default(20),
       giftCertificates: z.boolean().default(true),
@@ -124,6 +125,8 @@ export const settingsSchema = z.object({
     .object({
       demoMode: z.boolean().default(true),
       showReviews: z.boolean().default(true),
+      /** Instructors are assigned by the school; students neither see nor choose them unless this is on. */
+      showInstructors: z.boolean().default(false),
     })
     .prefault({}),
 });

@@ -56,7 +56,8 @@ export async function holdSlotsAction(raw: z.input<typeof holdSchema>) {
       transmission: input.transmission,
       durationMinutes: input.durationMinutes,
       vehicleId: input.vehicleId ?? null,
-      instructorId: input.instructorId ?? null,
+      // The school assigns instructors unless it lets students choose them.
+      instructorId: (await getSettingsUncached()).site.showInstructors ? (input.instructorId ?? null) : null,
       starts,
       studentId: user?.studentId ?? null,
       locale,

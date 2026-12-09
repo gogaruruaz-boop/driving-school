@@ -151,6 +151,8 @@ export const VEHICLES = [
   {
     code: '003',
     slug: 'volkswagen-jetta-003',
+    // Retired: the school runs one Jetta. Kept (inactive) so the seeded fleet matches production.
+    active: false,
     brand: 'Volkswagen',
     model: 'Jetta',
     year: 2015,
@@ -330,9 +332,9 @@ export const FAQS: [T3, T3][] = [
   [
     t('როგორ ხდება გადახდა?', 'How can I pay?', 'Как можно оплатить?'),
     t(
-      'შეგიძლიათ გადაიხადოთ ყოველი გაკვეთილისთვის ცალ-ცალკე, ქალაქის 4 მარშრუტისთვის კი — პაკეტით. გადახდის დეტალებს ჩაწერისას გეტყვით.',
-      'You can pay for each lesson separately, or take the city course of 4 routes as a package. We will explain the payment details when you sign up.',
-      'Можно платить за каждое занятие отдельно, а за 4 маршрута в городе — пакетом. Детали оплаты расскажем при записи.',
+      'გადახდა ხდება ნაღდი ფულით ან საბანკო გადარიცხვით, გაკვეთილის შემდეგ — საიტზე ონლაინ გადახდა არ არის. შეგიძლიათ გადაიხადოთ ყოველი გაკვეთილისთვის ცალ-ცალკე, ქალაქის 4 მარშრუტისთვის კი — პაკეტით.',
+      'You pay in cash or by bank transfer after the lesson — there is no online payment on the website. You can pay for each lesson separately, or take the city course of 4 routes as a package.',
+      'Оплата наличными или банковским переводом после занятия — онлайн-оплаты на сайте нет. Можно платить за каждое занятие отдельно, а за 4 маршрута в городе — пакетом.',
     ),
   ],
 ];
@@ -348,7 +350,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'cancellation', { title: T3; bo
 ჯავშანი ძალაშია დადასტურების შემდეგ. დადასტურებისას მიიღებთ ჯავშნის კოდს და მართვის უსაფრთხო ბმულს.
 
 ## 3. გადახდა
-ფასები მითითებულია ლარში (₾). საბოლოო ფასი, ფასდაკლებების ჩათვლით, ნაჩვენებია დადასტურებამდე.
+ფასები მითითებულია ლარში (₾). გადახდა ხდება ნაღდი ფულით ან საბანკო გადარიცხვით, გაკვეთილის შემდეგ. ვებგვერდზე ონლაინ გადახდა არ ხორციელდება.
 
 ## 4. პასუხისმგებლობა
 გაკვეთილზე გამოცხადდით დროულად და თან იქონიეთ პირადობის დამადასტურებელი დოკუმენტი. ინსტრუქტორს უფლება აქვს შეწყვიტოს გაკვეთილი, თუ უსაფრთხოებას საფრთხე ემუქრება.`,
@@ -359,7 +361,7 @@ The school provides practical driving lessons on the training ground and in the 
 A booking is valid once confirmed. On confirmation you receive a booking reference and a secure management link.
 
 ## 3. Payment
-Prices are in Georgian Lari (₾). The final price, including any discounts, is shown before you confirm.
+Prices are in Georgian Lari (₾). Payment is made in cash or by bank transfer after the lesson. No payments are taken online on the website.
 
 ## 4. Responsibilities
 Please arrive on time and bring an identity document. The instructor may stop a lesson if safety is at risk.`,
@@ -370,7 +372,7 @@ Please arrive on time and bring an identity document. The instructor may stop a 
 Запись действительна после подтверждения. При подтверждении вы получаете код бронирования и защищённую ссылку для управления.
 
 ## 3. Оплата
-Цены указаны в грузинских лари (₾). Итоговая цена с учётом скидок показывается до подтверждения.
+Цены указаны в грузинских лари (₾). Оплата производится наличными или банковским переводом после занятия. Онлайн-оплата на сайте не принимается.
 
 ## 4. Ответственность
 Приходите вовремя и имейте при себе документ, удостоверяющий личность. Инструктор вправе прервать занятие, если под угрозой безопасность.`,

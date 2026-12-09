@@ -78,3 +78,8 @@ export function VehicleCard({ vehicle, services, next, locale, priority }: { veh
     </article>
   );
 }
+
+/** Card grid sized to the fleet: a small fleet gets wider cards instead of an empty third column. */
+export function vehicleGridClass(count: number): string {
+  return count <= 2 ? 'grid gap-5 sm:grid-cols-2 lg:max-w-4xl' : 'grid gap-5 md:grid-cols-2 lg:grid-cols-3';
+}

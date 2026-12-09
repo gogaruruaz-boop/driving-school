@@ -911,7 +911,8 @@
         },
         "site": {
           "demoMode": "Show demonstration notice",
-          "showReviews": "Show reviews on the website"
+          "showReviews": "Show reviews on the website",
+          "showInstructors": "Show instructors on the website"
         },
         "theory": {
           "enabled": "Offer theory lessons",
@@ -940,7 +941,8 @@
           "pointValueTetri": "100 tetri = 1 ₾."
         },
         "site": {
-          "demoMode": "Turn off once all demonstration content has been replaced."
+          "demoMode": "Turn off once all demonstration content has been replaced.",
+          "showInstructors": "When on, students see instructors and can choose one when booking. When off, the school assigns the instructor."
         },
         "theory": {
           "priceGel": "Shown on the home page chooser. Theory is arranged by message, not booked online."

@@ -8,6 +8,7 @@ import { formatDate } from '@/lib/time';
 import { t18n } from '@/lib/i18n-text';
 import { cn } from '@/lib/utils';
 import type { Locale } from '@/lib/locales';
+import { getSettings } from '@/server/settings';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,7 +17,7 @@ export default async function ProgressPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
   const user = await requireUser(locale);
   const t = await getTranslations('account.progress');
-  const p = await studentProgress(user.studentId!);
+  const [p, settings] = await Promise.all([studentProgress(user.studentId!), getSettings()]);
   const assessed = p.skills.filter((s) => s.level !== null);
   return (
     <div className="grid gap-8">
@@ -57,7 +58,7 @@ export default async function ProgressPage({ params }: { params: Promise<{ local
           p.feedback.map((f) => (
             <article key={f.id} className="rounded-lg border border-border bg-background p-4 text-sm">
               <p className="text-xs text-muted-foreground">
-                {formatDate(f.created_at, locale)} · {t18n(f.service, locale)} · {t18n(f.instructor ?? {}, locale)}
+                {[formatDate(f.created_at, locale), t18n(f.service, locale), settings.site.showInstructors ? t18n(f.instructor ?? {}, locale) : null].filter(Boolean).join(' · ')}
               </p>
               {f.summary && <p className="mt-2">{f.summary}</p>}
               {f.strengths && (

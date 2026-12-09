@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { ArrowLeft, BookOpen, Building2, CalendarDays, Check, Layers, Package, Phone, RotateCcw, TrafficCone, Wallet } from 'lucide-react';
+import { ArrowLeft, Banknote, BookOpen, Building2, CalendarDays, Check, Layers, Package, Phone, RotateCcw, TrafficCone, Wallet } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { formatMoney } from '@/lib/money';
 import { instagramChatLink, messengerChatLink, whatsappLink } from '@/lib/contact-links';
@@ -229,6 +229,10 @@ export function QuickChooser({ transmissions, ground, city, packages, theory, co
               details={chosenServices.map((s) => `${s.name}: ${unitPrice(s) ?? '—'}`)}
             />
           </div>
+          <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
+            <Banknote className="mt-0.5 size-4 shrink-0" aria-hidden />
+            {t('payNote')}
+          </p>
         </>
       )}
 

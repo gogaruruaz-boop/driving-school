@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BookingWizard } from '@/components/booking/booking-wizard';
 import { getPublicInstructors, getPublicServices, getPublicVehicles } from '@/server/catalog';
+import { stockPhotoFor } from '@/lib/stock-photos';
 import { getSettings } from '@/server/settings';
 import { optionalUser } from '@/server/auth/guards';
 import { activeOnlineProvider } from '@/server/payments/providers';
@@ -71,12 +72,14 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
           renderShape: v.renderShape,
           colorHex: v.colorHex,
           photoUrl: v.photos[0]?.url ?? null,
+          cutoutUrl: v.photos[0] ? null : (stockPhotoFor(v.brand, v.model)?.src ?? null),
         }))}
-        instructors={instructors.map((i) => ({ id: i.id, name: t18n(i.name, locale), transmissions: i.transmissions, serviceIds: i.serviceIds, vehicleIds: i.vehicleIds }))}
+        instructors={(settings.site.showInstructors ? instructors : []).map((i) => ({ id: i.id, name: t18n(i.name, locale), transmissions: i.transmissions, serviceIds: i.serviceIds, vehicleIds: i.vehicleIds }))}
         config={{
           maxLessons: settings.booking.maxLessonsPerCheckout,
           recurringMaxWeeks: settings.booking.recurringMaxWeeks,
           enforceAssignments: settings.booking.enforceInstructorVehicleAssignment,
+          showInstructors: settings.site.showInstructors,
           payments: {
             onSite: settings.payments.onSite,
             online: settings.payments.online && !!provider,
@@ -96,7 +99,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
           transmission: sp.transmission === 'manual' || sp.transmission === 'automatic' ? sp.transmission : undefined,
           serviceId: findService(sp.service),
           vehicleId: findVehicle(sp.vehicle),
-          instructorId: findInstructor(sp.instructor),
+          instructorId: settings.site.showInstructors ? findInstructor(sp.instructor) : undefined,
           duration: sp.duration ? Number(sp.duration) || undefined : undefined,
           date: sp.date && isValidLocalDate(sp.date) ? sp.date : undefined,
           time: sp.time,

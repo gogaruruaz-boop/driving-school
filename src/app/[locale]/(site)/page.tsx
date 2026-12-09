@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Section, SectionHeader } from '@/components/site/section';
 import { VehicleMedia } from '@/components/site/vehicle-media';
+import { vehicleGridClass } from '@/components/site/vehicle-card';
 import { ContactBlock, FaqList } from '@/components/site/blocks';
 import { QuickChooser, type ChooserService } from '@/components/site/quick-chooser';
 import { JsonLd, localBusinessJsonLd } from '@/components/site/json-ld';
@@ -96,7 +97,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               </Button>
             }
           />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className={vehicleGridClass(vehicles.length)}>
             {vehicles.map((v, i) => (
               <li key={v.id}>
                 <Link href={`/vehicles/${v.slug}`} className="group block overflow-hidden rounded-lg border border-border bg-background transition-colors hover:border-foreground/30">

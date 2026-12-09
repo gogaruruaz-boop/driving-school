@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/booking/status-badge';
 import { LessonActions } from './portal-ui';
+import { getSettings } from '@/server/settings';
 import { formatMoney } from '@/lib/money';
 import { formatDate, formatTime, formatWeekday, toLocalDate } from '@/lib/time';
 import { t18n } from '@/lib/i18n-text';
@@ -12,6 +13,7 @@ import type { Locale } from '@/lib/locales';
 
 export async function LessonCard({ lesson, locale, rules, manageToken }: { lesson: StudentLesson; locale: Locale; rules: BookingRules; manageToken: string | null }) {
   const t = await getTranslations('account.lessons');
+  const { showInstructors } = (await getSettings()).site;
   const hours = (lesson.starts_at.getTime() - Date.now()) / 3_600_000;
   const active = ['pending', 'confirmed'].includes(lesson.status);
   const canCancel = active && rules.allowStudentCancel && hours > 0 && (hours >= rules.cancellationNoticeHours || rules.allowLateCancellation);
@@ -24,7 +26,7 @@ export async function LessonCard({ lesson, locale, rules, manageToken }: { lesso
             {formatWeekday(toLocalDate(lesson.starts_at), locale, 'long')}, {formatDate(lesson.starts_at, locale, 'medium')} · {formatTime(lesson.starts_at, locale)}–{formatTime(lesson.ends_at, locale)}
           </p>
           <p className="mt-0.5 text-sm text-muted-foreground">
-            {t18n(lesson.service_name, locale)} · {lesson.vehicle_label} · {t18n(lesson.instructor_name, locale)}
+            {[t18n(lesson.service_name, locale), lesson.vehicle_label, showInstructors ? t18n(lesson.instructor_name, locale) : null].filter(Boolean).join(' · ')}
           </p>
           <p className="text-sm text-muted-foreground">{t18n(lesson.location_name, locale)}</p>
         </div>

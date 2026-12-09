@@ -92,11 +92,12 @@ export async function seed(databaseUrl: string, opts: SeedOptions = {}) {
       // Vehicles
       const vehicleIds: Record<string, string> = {};
       for (const [i, v] of VEHICLES.entries()) {
+        const active = !('active' in v) || v.active;
         const r = await tx<{ id: string }[]>`
           insert into vehicles (code, slug, brand, model, year, transmission, render_shape, color_hex, fuel_type, description,
-            allocation_priority, calendar_color, is_demo, sort_order, service_interval_km, oil_change_interval_km)
+            allocation_priority, calendar_color, is_demo, sort_order, service_interval_km, oil_change_interval_km, is_active, is_bookable)
           values (${v.code}, ${v.slug}, ${v.brand}, ${v.model}, ${v.year}, ${v.transmission}, ${v.render_shape}, ${v.color_hex}, ${v.fuel_type},
-            ${tx.json(v.description)}, ${v.priority}, ${v.calendar_color}, false, ${i}, 15000, 10000)
+            ${tx.json(v.description)}, ${v.priority}, ${v.calendar_color}, false, ${i}, 15000, 10000, ${active}, ${active})
           on conflict (code) do update set code = excluded.code
           returning id
         `;

@@ -116,6 +116,7 @@ const SECTIONS: { id: string; fields: FieldSpec[] }[] = [
       { path: 'analytics.metaPixelId', type: 'text' },
       { path: 'site.demoMode', type: 'bool' },
       { path: 'site.showReviews', type: 'bool' },
+      { path: 'site.showInstructors', type: 'bool' },
     ],
   },
 ];
