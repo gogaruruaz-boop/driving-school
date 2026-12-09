@@ -101,8 +101,10 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Replace public typography with local FiraGO 400/500 (original licensed files); retain staff/account fonts.
 - [x] Combine the hero and chooser, use one price band and one main WhatsApp action, remove repeated CTA / process
       cards, and show lesson details / existing cars as rows. Use a monochrome public palette and text-based header.
-- [~] Local build, unit and translation checks pass; prepare an isolated CI / Vercel preview and review on a phone.
-      This visual direction is awaiting owner feedback and is not published to the production domain.
+- [x] Local build, unit and translation checks pass; isolated CI passes 88 unit/integration + 22 browser scenarios.
+      Review the 390 px preview with real data; retain the complete CMS title using a smaller second line, and pass
+      the public font into the mobile menu portal. Capture a first-screen image for owner review.
+- [~] This visual direction is awaiting owner feedback and is not published to the production domain.
 
 ## Custom domain — 2026-12-09
 - [x] Connect `driveschoolpoti.ge` to Production and configure `www.driveschoolpoti.ge` as a 308 redirect to apex.

@@ -38,6 +38,7 @@ test('home prices and lesson names fit small phones', async ({ page, context, ba
 
     if (width === 390 && process.env.CI && !process.env.E2E_BASE_URL) {
       await prepareHomeScreenshot(page);
+      await page.screenshot({ path: testInfo.outputPath('home-mobile-first-screen-390.png'), animations: 'disabled' });
       await page.screenshot({ path: testInfo.outputPath('home-mobile-390.png'), fullPage: true, animations: 'disabled' });
     }
   }

@@ -11,7 +11,7 @@ export const NAV = [
   { href: '/contacts', key: 'contacts' },
 ] as const;
 
-export async function SiteHeader({ locale, brandName, logoUrl }: { locale: Locale; brandName: string; logoUrl: string | null }) {
+export async function SiteHeader({ locale, brandName, logoUrl, menuClassName }: { locale: Locale; brandName: string; logoUrl: string | null; menuClassName?: string }) {
   const [t, tc] = await Promise.all([
     getTranslations({ locale, namespace: 'nav' }),
     getTranslations({ locale, namespace: 'common' }),
@@ -34,6 +34,7 @@ export async function SiteHeader({ locale, brandName, logoUrl }: { locale: Local
             {t('enroll')}
           </Link>
           <MobileMenu
+            className={menuClassName}
             items={NAV.map((n) => ({ href: n.href, label: t(n.key) }))}
             labels={{ menu: tc('menu'), close: tc('close') }}
           />

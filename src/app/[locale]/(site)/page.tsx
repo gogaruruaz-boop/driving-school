@@ -62,6 +62,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     .map((pkg) => ({ id: pkg.id, name: t18n(pkg.name, locale), serviceId: pkg.service_id!, transmission: pkg.transmission, lessons: pkg.lessons_count, priceTetri: pkg.price_tetri }));
   const cityBundle = cityService ? packages.find((pkg) => pkg.service_id === cityService.id && pkg.unit === 'route' && !pkg.transmission) : undefined;
   const title = t18n(content['home.hero.title'], locale) || t('hero.fallbackTitle');
+  const [headline, ...titleDetails] = title.split(' — ');
   const subtitle = t18n(content['home.hero.subtitle'], locale) || t('refresh.subtitle');
 
   return (
@@ -70,7 +71,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <section id="start" className="home-intro">
         <div className="container-page grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-20">
           <div>
-            <h1 className="home-title">{title}</h1>
+            <h1 className="home-title">
+              {headline}
+              {titleDetails.length > 0 && <span className="mt-3 block text-base leading-normal text-muted-foreground"><span className="sr-only"> — </span>{titleDetails.join(' — ')}</span>}
+            </h1>
             <p className="home-description">{subtitle}</p>
             {lessonServices.length > 0 && (
               <dl data-home-prices className="home-prices">

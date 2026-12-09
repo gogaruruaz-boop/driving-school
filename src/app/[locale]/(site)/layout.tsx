@@ -38,7 +38,7 @@ export default async function SiteLayout({ children, params }: { children: React
       </a>
       {preview && <PreviewBanner />}
       {settings.site.demoMode && <DemoBanner locale={locale} />}
-      <SiteHeader locale={locale} brandName={t18n(settings.brand.name, locale)} logoUrl={logoUrl} />
+      <SiteHeader locale={locale} brandName={t18n(settings.brand.name, locale)} logoUrl={logoUrl} menuClassName={`${publicFont.variable} site-shell`} />
       <main id="main" className="min-h-[60vh]">
         {children}
       </main>
