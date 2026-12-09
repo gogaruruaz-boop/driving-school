@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { Logo } from './logo';
 import { t18n } from '@/lib/i18n-text';
 import { formatPhone } from '@/lib/phone';
+import { whatsappLink } from '@/lib/contact-links';
 import type { Locale } from '@/lib/locales';
 import type { BusinessSettings } from '@/lib/settings-schema';
 
@@ -13,9 +14,9 @@ export async function SiteFooter({ locale, settings, logoUrl }: { locale: Locale
   const year = new Date().getFullYear();
   const social = Object.entries(settings.social).filter(([, url]) => url);
   const cols = [
-    { title: t('services'), links: [['/stage-1', nav('stage1')], ['/stage-2', nav('stage2')], ['/mock-exam', nav('mockExam')], ['/packages', nav('packages')], ['/pricing', nav('pricing')]] },
-    { title: t('school'), links: [['/vehicles', nav('vehicles')], ['/instructors', nav('instructors')], ['/about', nav('about')], ['/faq', nav('faq')], ['/contacts', nav('contacts')]] },
-    { title: t('booking'), links: [['/booking', nav('booking')], ['/manage', nav('manageBooking')], ['/account', nav('account')], ['/gift-certificates', nav('giftCertificates')]] },
+    { title: t('services'), links: [['/stage-1', nav('stage1')], ['/stage-2', nav('stage2')], ['/packages', nav('packages')], ['/pricing', nav('pricing')]] },
+    { title: t('school'), links: [['/vehicles', nav('vehicles')], ['/about', nav('about')], ['/faq', nav('faq')], ['/contacts', nav('contacts')]] },
+    { title: t('booking'), links: [['/booking', nav('booking')], ['/manage', nav('manageBooking')], ['/account', nav('account')]] },
     { title: t('legal'), links: [['/terms', nav('terms')], ['/privacy', nav('privacy')], ['/cancellation-policy', nav('cancellation')]] },
   ];
   return (
@@ -28,6 +29,11 @@ export async function SiteFooter({ locale, settings, logoUrl }: { locale: Locale
             {settings.contact.phone && (
               <a href={`tel:${settings.contact.phone.replace(/\s/g, '')}`} className="w-fit hover:underline">
                 {formatPhone(settings.contact.phone)}
+              </a>
+            )}
+            {settings.contact.whatsapp && (
+              <a href={whatsappLink(settings.contact.whatsapp, '') ?? '#'} target="_blank" rel="noopener noreferrer" className="w-fit hover:underline">
+                WhatsApp
               </a>
             )}
             {settings.contact.email && (

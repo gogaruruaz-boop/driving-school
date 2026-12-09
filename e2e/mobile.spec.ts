@@ -3,7 +3,7 @@ import { acceptNecessaryOnly, hasNoHorizontalScroll, login, msg } from './helper
 
 test('public pages fit the phone screen and the home page starts with the chooser', async ({ page, context, baseURL }) => {
   await acceptNecessaryOnly(context, baseURL!);
-  for (const url of ['/ka', '/ka/vehicles', '/ka/pricing', '/ka/booking', '/ru', '/en/vehicles']) {
+  for (const url of ['/ka', '/ka/vehicles', '/ka/pricing', '/ka/booking', '/ka/contacts', '/ka/faq']) {
     await page.goto(url);
     expect(await hasNoHorizontalScroll(page), url).toBe(true);
   }

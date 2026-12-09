@@ -1,7 +1,6 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { Logo } from '@/components/site/logo';
-import { LanguageSwitcher } from '@/components/site/language-switcher';
 import { getSettings } from '@/server/settings';
 import { t18n } from '@/lib/i18n-text';
 import { pick } from '@/lib/pick';
@@ -17,7 +16,6 @@ export default async function AuthLayout({ children, params }: { children: React
         <div className="flex flex-col px-5 py-6 sm:px-10">
           <div className="flex items-center justify-between">
             <Logo name={t18n(settings.brand.name, locale)} logoUrl={settings.brand.logoMediaId ? `/api/media/${settings.brand.logoMediaId}` : null} />
-            <LanguageSwitcher />
           </div>
           <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">{children}</main>
         </div>

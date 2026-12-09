@@ -61,10 +61,10 @@ export const settingsSchema = z.object({
     })
     .prefault({}),
   company: z.object({ legalName: z.string().default(''), registrationNumber: z.string().default('') }).prefault({}),
-  /** Theory lessons are offered through the quick chooser and arranged by message (not booked online). */
+  /** Theory lessons are offered through the quick chooser and arranged by message (not booked online). Off until the school offers them. */
   theory: z
     .object({
-      enabled: z.boolean().default(true),
+      enabled: z.boolean().default(false),
       /** Price in GEL shown in the chooser; 0 means "price on request". */
       priceGel: z.number().min(0).max(100000).default(0),
     })

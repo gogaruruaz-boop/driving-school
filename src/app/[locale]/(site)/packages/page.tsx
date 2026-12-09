@@ -11,6 +11,8 @@ import { getPackages, getPublicServices } from '@/server/catalog';
 import { formatMoney } from '@/lib/money';
 import { t18n } from '@/lib/i18n-text';
 import { durationLabel } from '@/lib/units';
+import { whatsappLink } from '@/lib/contact-links';
+import { getSettings } from '@/server/settings';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +26,9 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
   const t = await getTranslations('packages');
   const tc = await getTranslations('common');
-  const [packages, services] = await Promise.all([getPackages(), getPublicServices()]);
+  const [packages, services, settings] = await Promise.all([getPackages(), getPublicServices(), getSettings()]);
+  // Packages are sold online only when online payments are on; otherwise visitors ask on WhatsApp.
+  const onlineSales = settings.payments.online && settings.payments.packages;
   return (
     <>
       <PageHero eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
@@ -47,17 +51,28 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
                     <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{t18n(p.description, locale)}</p>
                     <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
                       <div><dt className="text-muted-foreground">{t('lessonsLabel')}</dt><dd className="font-medium tabular">{p.unit === 'route' ? tc('unit.routes', { count: p.lessons_count }) : `${p.lessons_count} × ${durationLabel(p.unit, p.duration_minutes, tc as never)}`}</dd></div>
-                      <div><dt className="text-muted-foreground">{t('perLessonLabel')}</dt><dd className="font-medium tabular">{formatMoney(Math.round(p.price_tetri / p.lessons_count), locale)}</dd></div>
-                      <div><dt className="text-muted-foreground">{t('validityLabel')}</dt><dd className="font-medium">{t('days', { count: p.validity_days })}</dd></div>
+                      <div><dt className="text-muted-foreground">{t(p.unit === 'route' ? 'perRouteLabel' : 'perLessonLabel')}</dt><dd className="font-medium tabular">{formatMoney(Math.round(p.price_tetri / p.lessons_count), locale)}</dd></div>
                       {saving > 0 && <div><dt className="text-muted-foreground">{t('savingLabel')}</dt><dd className="font-medium text-success tabular">{formatMoney(saving, locale)}</dd></div>}
                     </dl>
                   </div>
                   <div className="flex flex-col items-start gap-3 sm:items-end">
                     <p className="text-3xl font-semibold tabular">{formatMoney(p.price_tetri, locale)}</p>
-                    <Button asChild variant="brand">
-                      <Link href={`/account/payments?buy=${p.id}`}>{t('buy')}</Link>
-                    </Button>
-                    <p className="max-w-56 text-xs text-muted-foreground sm:text-right">{t('buyNote')}</p>
+                    {onlineSales ? (
+                      <>
+                        <Button asChild variant="brand">
+                          <Link href={`/account/payments?buy=${p.id}`}>{t('buy')}</Link>
+                        </Button>
+                        <p className="max-w-56 text-xs text-muted-foreground sm:text-right">{t('buyNote')}</p>
+                      </>
+                    ) : (
+                      settings.contact.whatsapp && (
+                        <Button asChild variant="brand">
+                          <a href={whatsappLink(settings.contact.whatsapp, t('askMessage', { name: t18n(p.name, locale) })) ?? '#'} target="_blank" rel="noopener noreferrer">
+                            {t('ask')}
+                          </a>
+                        </Button>
+                      )
+                    )}
                   </div>
                 </article>
               );

@@ -8,7 +8,7 @@ import type { Locale } from '@/lib/locales';
 export async function StickyBookingCta({ locale, fromPriceTetri }: { locale: Locale; fromPriceTetri: number | null }) {
   const t = await getTranslations({ locale, namespace: 'common' });
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+    <div data-sticky-cta className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
       <div className="flex items-center gap-3">
         {fromPriceTetri !== null && (
           <div className="leading-tight">

@@ -4,6 +4,8 @@ import type { BrowserContext, Page } from '@playwright/test';
 
 export const LOCALES = ['ka', 'en', 'ru'] as const;
 export type Loc = (typeof LOCALES)[number];
+/** Languages served on the public site (see siteLocales in src/lib/locales.ts). */
+export const SITE_LOCALES = ['ka'] as const;
 
 type Tree = { [k: string]: Tree | string };
 const cache = new Map<Loc, Tree>();

@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { LOCALES, acceptNecessaryOnly, msg, uniquePhone } from './helpers';
+import { SITE_LOCALES, acceptNecessaryOnly, msg, uniquePhone } from './helpers';
 
 const CITY = { ka: 'ქალაქი', en: 'City', ru: 'Город' };
 
-for (const locale of LOCALES) {
+for (const locale of SITE_LOCALES) {
   test(`guest books a lesson (${locale})`, async ({ page, context, baseURL }) => {
     await acceptNecessaryOnly(context, baseURL!);
     await page.goto(`/${locale}/booking`);

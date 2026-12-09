@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
-import { isLocale, LOCALE_COOKIE } from './lib/locales';
+import { isLocale, isServedLocalePath, LOCALE_COOKIE } from './lib/locales';
 
 const intl = createMiddleware(routing);
 
@@ -14,9 +14,17 @@ export default async function proxy(req: NextRequest) {
   const first = pathname.split('/')[1];
   if (!isLocale(first)) {
     const saved = req.cookies.get(LOCALE_COOKIE)?.value;
-    const locale = isLocale(saved) ? saved : routing.defaultLocale;
+    const rest = pathname === '/' ? '' : pathname;
+    const locale = isLocale(saved) && isServedLocalePath(`/${saved}${rest}`) ? saved : routing.defaultLocale;
     const url = req.nextUrl.clone();
-    url.pathname = `/${locale}${pathname === '/' ? '' : pathname}`;
+    url.pathname = `/${locale}${rest}`;
+    return NextResponse.redirect(url);
+  }
+
+  // The public site is Georgian only (see siteLocales); old /en and /ru links land on the Georgian page.
+  if (!isServedLocalePath(pathname)) {
+    const url = req.nextUrl.clone();
+    url.pathname = `/${routing.defaultLocale}${pathname.slice(first.length + 1)}`;
     return NextResponse.redirect(url);
   }
 

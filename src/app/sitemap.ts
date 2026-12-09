@@ -1,18 +1,18 @@
 import type { MetadataRoute } from 'next';
 import { sql } from '@/server/db';
 import { env } from '@/server/env';
-import { locales } from '@/lib/locales';
+import { siteLocales } from '@/lib/locales';
 
 export const dynamic = 'force-dynamic';
 
-const STATIC_PATHS = ['', '/vehicles', '/stage-1', '/stage-2', '/mock-exam', '/pricing', '/packages', '/instructors', '/about', '/faq', '/contacts', '/booking', '/gift-certificates', '/terms', '/privacy', '/cancellation-policy'];
+const STATIC_PATHS = ['', '/vehicles', '/stage-1', '/stage-2', '/pricing', '/packages', '/about', '/faq', '/contacts', '/booking', '/terms', '/privacy', '/cancellation-policy'];
 
 function entry(path: string, lastModified?: Date, priority = 0.6): MetadataRoute.Sitemap[number] {
   return {
     url: `${env.siteUrl}/ka${path}`,
     lastModified,
     priority,
-    alternates: { languages: Object.fromEntries(locales.map((l) => [l, `${env.siteUrl}/${l}${path}`])) },
+    alternates: { languages: Object.fromEntries(siteLocales.map((l) => [l, `${env.siteUrl}/${l}${path}`])) },
   };
 }
 

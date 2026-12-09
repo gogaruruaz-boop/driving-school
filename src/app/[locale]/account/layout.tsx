@@ -3,7 +3,6 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { LogOut } from 'lucide-react';
 import { Logo } from '@/components/site/logo';
-import { LanguageSwitcher } from '@/components/site/language-switcher';
 import { PortalNav } from '@/components/portal/portal-ui';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
@@ -38,7 +37,6 @@ export default async function AccountLayout({ children, params }: { children: Re
           <div className="container-page flex h-14 max-w-5xl items-center justify-between gap-3">
             <Logo name={t18n(settings.brand.name, locale)} logoUrl={settings.brand.logoMediaId ? `/api/media/${settings.brand.logoMediaId}` : null} />
             <div className="flex items-center gap-2">
-              <LanguageSwitcher className="hidden sm:inline-flex" />
               <Button asChild size="sm" variant="brand">
                 <Link href="/booking">{t('book')}</Link>
               </Button>

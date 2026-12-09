@@ -32,6 +32,12 @@
   --info: #2457a6;
   --info-soft: #e9f0fb;
 
+  /* Messenger buttons (icon contrast >= 3:1 against the white glyph) */
+  --whatsapp: #1f9d55;
+  --whatsapp-hover: #178a49;
+  --instagram: #c13584;
+  --instagram-hover: #a82c72;
+
   /* Booking status palette (always paired with a text label) */
   --status-pending: #b7791f;
   --status-confirmed: #2f5fc4;
@@ -84,6 +90,10 @@
   --color-danger-soft: var(--danger-soft);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-instagram: var(--instagram);
+  --color-instagram-hover: var(--instagram-hover);
 
   --color-status-pending: var(--status-pending);
   --color-status-confirmed: var(--status-confirmed);
@@ -216,5 +226,12 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Floating contact buttons sit above the mobile sticky booking bar when a page shows one. */
+@media (width < 48rem) {
+  body:has([data-sticky-cta]) .contact-fab {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }

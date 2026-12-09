@@ -12,8 +12,10 @@ import type { Locale } from '@/lib/locales';
 import type { PublicInstructor, PublicService } from '@/server/catalog';
 import type { BusinessSettings } from '@/lib/settings-schema';
 import { durationLabel } from '@/lib/units';
+import { instagramHandle, instagramProfileLink } from '@/lib/contact-links';
+import { InstagramIcon, WhatsAppIcon } from './brand-icons';
 
-const SERVICE_PATHS: Record<string, string> = { stage1: '/stage-1', stage2: '/stage-2', mock_exam: '/mock-exam' };
+const SERVICE_PATHS: Record<string, string> = { stage1: '/stage-1', stage2: '/stage-2' };
 export const servicePath = (key: string) => SERVICE_PATHS[key] ?? '/pricing';
 
 export function ServiceCard({ service, index, locale }: { service: PublicService; index: number; locale: Locale }) {
@@ -51,7 +53,7 @@ export function PackageCard({
   locale,
   serviceName,
 }: {
-  pkg: { id: string; slug: string; name: I18nText; description: I18nText; lessons_count: number; duration_minutes: number; price_tetri: number; validity_days: number; single_price_tetri: number | null; is_demo: boolean };
+  pkg: { id: string; slug: string; name: I18nText; description: I18nText; lessons_count: number; duration_minutes: number; price_tetri: number; validity_days: number; single_price_tetri: number | null; is_demo: boolean; unit?: string };
   locale: Locale;
   serviceName?: string;
 }) {
@@ -75,11 +77,11 @@ export function PackageCard({
       <ul className="mt-5 grid gap-2 text-sm">
         <li className="flex gap-2">
           <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
-          {t('lessons', { count: pkg.lessons_count, minutes: pkg.duration_minutes })}
+          {pkg.unit === 'route' ? tc('unit.routes', { count: pkg.lessons_count }) : t('lessons', { count: pkg.lessons_count, minutes: pkg.duration_minutes })}
         </li>
         <li className="flex gap-2">
           <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
-          {t('perLesson', { price: formatMoney(perLesson, locale) })}
+          {t(pkg.unit === 'route' ? 'perRoute' : 'perLesson', { price: formatMoney(perLesson, locale) })}
         </li>
         {saving > 0 && (
           <li className="flex gap-2">
@@ -87,10 +89,6 @@ export function PackageCard({
             {t('saving', { amount: formatMoney(saving, locale) })}
           </li>
         )}
-        <li className="flex gap-2">
-          <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
-          {t('validity', { days: pkg.validity_days })}
-        </li>
       </ul>
       <Button asChild variant="outline" className="mt-6">
         <Link href={`/packages#${pkg.slug}`}>{t('choose')}</Link>
@@ -266,11 +264,12 @@ export function ContactBlock({ settings, locale }: { settings: BusinessSettings;
   const c = settings.contact;
   const items = [
     c.phone && { icon: Phone, label: t('phone'), value: formatPhone(c.phone), href: `tel:${c.phone.replace(/\s/g, '')}` },
-    c.whatsapp && { icon: MessageCircle, label: 'WhatsApp', value: formatPhone(c.whatsapp), href: `https://wa.me/${c.whatsapp.replace(/\D/g, '')}` },
+    c.whatsapp && { icon: WhatsAppIcon, label: 'WhatsApp', value: formatPhone(c.whatsapp), href: `https://wa.me/${c.whatsapp.replace(/\D/g, '')}` },
+    settings.social.instagram && { icon: InstagramIcon, label: t('instagram'), value: instagramHandle(settings.social.instagram) ?? settings.social.instagram, href: instagramProfileLink(settings.social.instagram) },
     c.email && { icon: Mail, label: t('email'), value: c.email, href: `mailto:${c.email}` },
     t18n(c.address, locale) && { icon: MapPin, label: t('address'), value: t18n(c.address, locale), href: c.mapUrl || null },
     t18n(c.workingHours, locale) && { icon: Clock, label: t('hours'), value: t18n(c.workingHours, locale), href: null },
-  ].filter(Boolean) as { icon: typeof Phone; label: string; value: string; href: string | null }[];
+  ].filter(Boolean) as { icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean }>; label: string; value: string; href: string | null }[];
   if (!items.length) {
     return <EmptyState title={t('notConfiguredTitle')} description={t('notConfiguredText')} />;
   }

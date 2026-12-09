@@ -5,7 +5,9 @@ Requirements: `PROJECT_SPEC.md`. Progress checklist: `TASKS.md` (update after ev
 
 ## Golden rules
 
-- Georgian (`ka`) is the default locale; locales are exactly `ka`, `en`, `ru` in that order. Every user-facing
+- Georgian (`ka`) is the default locale; locales are exactly `ka`, `en`, `ru` in that order. The public site, auth pages
+  and student portal currently serve only `ka` (owner decision; `siteLocales` in `src/lib/locales.ts`), staff areas keep
+  all three — still keep all three catalogs complete. Every user-facing
   string goes through `messages/{ka,en,ru}.json` (UI) or `I18nText` JSON columns (DB content). Never hardcode copy.
 - Never invent business facts (addresses, phone numbers, real prices, people, reviews, statistics). Seed data is
   demonstration content and must be flagged (`is_demo`, demo banner) so the owner can replace it.

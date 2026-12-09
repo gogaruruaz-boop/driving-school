@@ -11,7 +11,7 @@ import { Section, SectionHeader } from '@/components/site/section';
 import { VehicleAvailability } from '@/components/booking/vehicle-availability';
 import { StickyBookingCta } from '@/components/site/sticky-cta';
 import { vehicleFromPrice } from '@/components/site/vehicle-card';
-import { getPublicInstructors, getPublicServices, getPublicVehicles, nextAvailableForVehicles } from '@/server/catalog';
+import { getShowcaseInstructors, getPublicServices, getPublicVehicles, nextAvailableForVehicles } from '@/server/catalog';
 import { pageMetadata } from '@/lib/seo';
 import { formatMoney } from '@/lib/money';
 import { t18n } from '@/lib/i18n-text';
@@ -34,7 +34,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ locale
   const t = await getTranslations('vehicles');
   const tc = await getTranslations('common');
   const tt = await getTranslations('transmission');
-  const [vehicles, services, instructors, next] = await Promise.all([getPublicVehicles(), getPublicServices(), getPublicInstructors(), nextAvailableForVehicles()]);
+  const [vehicles, services, instructors, next] = await Promise.all([getPublicVehicles(), getPublicServices(), getShowcaseInstructors(), nextAvailableForVehicles()]);
   const v = vehicles.find((x) => x.slug === slug);
   if (!v) notFound();
   const own = services.filter((s) => v.serviceIds.includes(s.id));

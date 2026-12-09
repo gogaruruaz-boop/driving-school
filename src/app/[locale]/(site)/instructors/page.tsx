@@ -5,7 +5,7 @@ import type { Locale } from '@/lib/locales';
 import { PageHero, Section } from '@/components/site/section';
 import { InstructorCard } from '@/components/site/blocks';
 import { EmptyState } from '@/components/ui/empty-state';
-import { getPublicInstructors, getPublicVehicles } from '@/server/catalog';
+import { getShowcaseInstructors, getPublicVehicles } from '@/server/catalog';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,7 +18,7 @@ export default async function InstructorsPage({ params }: { params: Promise<{ lo
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('instructors');
-  const [instructors, vehicles] = await Promise.all([getPublicInstructors(), getPublicVehicles()]);
+  const [instructors, vehicles] = await Promise.all([getShowcaseInstructors(), getPublicVehicles()]);
   const label = (id: string) => {
     const v = vehicles.find((x) => x.id === id);
     return v ? `${v.model} #${v.code}` : '';

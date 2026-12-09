@@ -5,7 +5,6 @@ import { Menu } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Sheet } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { LanguageSwitcher } from './language-switcher';
 
 export function MobileMenu({
   items,
@@ -16,7 +15,7 @@ export function MobileMenu({
   items: { href: string; label: string }[];
   extra: { href: string; label: string }[];
   account: { href: string; label: string };
-  labels: { menu: string; close: string; language: string };
+  labels: { menu: string; close: string };
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -36,8 +35,6 @@ export function MobileMenu({
             {account.label}
           </Link>
         </nav>
-        <p className="mt-6 mb-2 px-3 text-xs text-muted-foreground">{labels.language}</p>
-        <LanguageSwitcher variant="list" />
       </Sheet>
     </>
   );

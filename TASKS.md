@@ -41,6 +41,20 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] SEO: metadata, hreflang, canonical, sitemap, robots, JSON-LD
 - [x] Layout verified without horizontal scrolling down to 320 px in ka/en/ru
 
+## Launch for Drive School Poti (owner data, December 2026)
+- [x] Simple home page: gearbox → training ground / city / both → package or per lesson → prepared WhatsApp message
+- [x] Owner's data: phone / WhatsApp, Instagram, address in Poti, prices (ground 45 ₾/hour, city 50 ₾/route,
+      4 routes 200 ₾), Škoda Octavia 2009 and Volkswagen Jetta 2015, city meeting point at the MIA Service Agency
+      (address from sa.gov.ge) — migration `20261210000000_poti_launch.sql`
+- [x] Public site in Georgian only (`siteLocales`); /en and /ru links redirect; staff areas keep ka/en/ru
+- [x] Floating WhatsApp / Instagram buttons; Instagram on the contacts page
+- [x] Demo mode off, online test payment off (on-site payment only), theory and mock exams switched off
+- [x] Placeholder instructor profiles hidden from public pages (still used by the booking engine until real
+      instructors are added)
+- [ ] Car photos (official press photos could not be downloaded from this environment; owner to upload photos)
+- [ ] Training ground address (not given yet), working hours, Google Business Profile
+- [ ] Real instructor profiles (with consent)
+
 ## Milestone 4 — Administration (Phase 1 core)
 - [x] Admin shell + navigation filtered by permission, mobile bottom bar
 - [x] Dashboard KPIs from real data with date range (empty states when there is no data)
@@ -88,7 +102,7 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] README and docs
 
 ## Needs the owner (cannot be done without real information or credentials)
-- [ ] Real business details, prices, locations, car photos, instructor profiles (with consent)
-- [ ] Legal texts reviewed by a lawyer (terms, privacy, cancellation policy)
+- [ ] Remaining business details: training ground address, working hours, car photos, instructor profiles (with consent)
+- [ ] Legal texts reviewed by a lawyer (terms, privacy, cancellation policy) — the public "template" banner was removed at the owner's request; the documents stay flagged `is_template` in the database
 - [ ] Supabase project, Vercel project and domain
 - [ ] Bank merchant agreements and API credentials (BOG and/or TBC); SMS and e-mail provider accounts

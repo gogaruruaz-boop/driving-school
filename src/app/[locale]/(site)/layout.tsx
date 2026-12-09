@@ -4,6 +4,7 @@ import { SiteHeader } from '@/components/site/header';
 import { SiteFooter } from '@/components/site/footer';
 import { DemoBanner } from '@/components/site/demo-banner';
 import { ConsentBanner } from '@/components/site/consent-banner';
+import { ContactFab } from '@/components/site/contact-fab';
 import { AnalyticsTracker } from '@/components/site/analytics';
 import { getSettings } from '@/server/settings';
 import { isPreviewMode } from '@/server/content';
@@ -31,6 +32,7 @@ export default async function SiteLayout({ children, params }: { children: React
         {children}
       </main>
       <SiteFooter locale={locale} settings={settings} logoUrl={logoUrl} />
+      <ContactFab locale={locale} settings={settings} />
       <ConsentBanner gaId={settings.analytics.ga4MeasurementId} pixelId={settings.analytics.metaPixelId} />
       <AnalyticsTracker enabled={settings.analytics.firstParty} />
     </NextIntlClientProvider>

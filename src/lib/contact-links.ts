@@ -33,3 +33,15 @@ export function messengerChatLink(page: string): string | null {
   const h = handleFrom(page, /facebook\.com\/([^/?#]+)/i);
   return h ? `https://m.me/${h}` : null;
 }
+
+/** "@handle" for display, from a profile URL or a bare handle. */
+export function instagramHandle(profile: string): string | null {
+  const h = handleFrom(profile, /instagram\.com\/([^/?#]+)/i);
+  return h ? `@${h}` : null;
+}
+
+/** Public profile URL, from a profile URL or a bare handle. */
+export function instagramProfileLink(profile: string): string | null {
+  const h = handleFrom(profile, /instagram\.com\/([^/?#]+)/i);
+  return h ? `https://www.instagram.com/${h}/` : null;
+}

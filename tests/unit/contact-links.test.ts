@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { instagramChatLink, messengerChatLink, whatsappLink } from '@/lib/contact-links';
+import { instagramChatLink, instagramHandle, instagramProfileLink, messengerChatLink, whatsappLink } from '@/lib/contact-links';
 
 describe('messenger links', () => {
   it('builds WhatsApp links with a prepared message', () => {
@@ -12,6 +12,12 @@ describe('messenger links', () => {
     expect(instagramChatLink('https://www.instagram.com/my.school/')).toBe('https://ig.me/m/my.school');
     expect(instagramChatLink('@my.school')).toBe('https://ig.me/m/my.school');
     expect(instagramChatLink('')).toBeNull();
+  });
+
+  it('derives the Instagram handle and profile link for display', () => {
+    expect(instagramHandle('https://www.instagram.com/driveschoolpoti/')).toBe('@driveschoolpoti');
+    expect(instagramProfileLink('@driveschoolpoti')).toBe('https://www.instagram.com/driveschoolpoti/');
+    expect(instagramHandle('')).toBeNull();
   });
 
   it('turns Facebook page links into Messenger links', () => {

@@ -1,23 +1,26 @@
 import { expect, test } from '@playwright/test';
-import { LOCALES, acceptNecessaryOnly, msg } from './helpers';
+import { acceptNecessaryOnly, msg } from './helpers';
 
-for (const locale of LOCALES) {
-  test(`home chooser leads to a summary in three steps (${locale})`, async ({ page, context, baseURL }) => {
-    await acceptNecessaryOnly(context, baseURL!);
-    await page.goto(`/${locale}`);
-    await page.getByRole('button', { name: new RegExp(msg(locale, 'chooser.automatic')) }).click();
-    await page.getByRole('button', { name: new RegExp(`^${msg(locale, 'chooser.both')}`) }).click();
-    await page.getByRole('button', { name: new RegExp(`^${msg(locale, 'chooser.single')}`) }).click();
-    await expect(page.getByRole('heading', { name: msg(locale, 'chooser.contactTitle') })).toBeVisible();
-    await expect(page.getByText(msg(locale, 'chooser.paySingleValue'), { exact: true })).toBeVisible();
-    // Online booking stays available as a secondary path.
-    await expect(page.getByRole('link', { name: msg(locale, 'chooser.onlineLink') })).toBeVisible();
-  });
-}
-
-test('theory goes straight to the summary', async ({ page, context, baseURL }) => {
+test('home chooser leads to a prepared WhatsApp message in three steps', async ({ page, context, baseURL }) => {
   await acceptNecessaryOnly(context, baseURL!);
-  await page.goto('/ru');
-  await page.getByRole('button', { name: new RegExp(`^${msg('ru', 'chooser.theory')}`) }).click();
-  await expect(page.getByRole('heading', { name: msg('ru', 'chooser.contactTitle') })).toBeVisible();
+  await page.goto('/ka');
+  // Theory is switched off: only the two gearboxes are offered.
+  await expect(page.getByRole('button', { name: new RegExp(`^${msg('ka', 'chooser.theory')}`) })).toHaveCount(0);
+  await page.getByRole('button', { name: new RegExp(msg('ka', 'chooser.automatic')) }).click();
+  await page.getByRole('button', { name: new RegExp(`^${msg('ka', 'chooser.both')}`) }).click();
+  await page.getByRole('button', { name: new RegExp(`^${msg('ka', 'chooser.single')}`) }).click();
+  await expect(page.getByRole('heading', { name: msg('ka', 'chooser.contactTitle') })).toBeVisible();
+  await expect(page.getByText(msg('ka', 'chooser.paySingleValue'), { exact: true })).toBeVisible();
+  const wa = page.locator('section[aria-labelledby="chooser-title"]').getByRole('link', { name: msg('ka', 'chooser.whatsapp') });
+  if (await wa.count()) await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
+  // Online booking stays available as a secondary path.
+  await expect(page.getByRole('link', { name: msg('ka', 'chooser.onlineLink') })).toBeVisible();
+});
+
+test('floating WhatsApp and Instagram buttons open the chats', async ({ page, context, baseURL }) => {
+  await acceptNecessaryOnly(context, baseURL!);
+  await page.goto('/ka/pricing');
+  const fab = page.getByRole('navigation', { name: msg('ka', 'contactFab.label') });
+  test.skip((await fab.count()) === 0, 'no WhatsApp / Instagram configured in this database');
+  await expect(fab.getByRole('link', { name: msg('ka', 'contactFab.whatsapp') })).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
 });

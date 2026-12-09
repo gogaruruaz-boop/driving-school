@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { locales, localeNames, defaultLocale, type Locale } from './locales';
+import { siteLocales, localeNames, defaultLocale, type Locale } from './locales';
 
 const base = () => (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 export function alternates(locale: Locale, path: string): Metadata['alternates'] {
   const languages: Record<string, string> = {};
-  for (const l of locales) languages[localeNames[l].bcp47] = `${base()}/${l}${path}`;
+  for (const l of siteLocales) languages[localeNames[l].bcp47] = `${base()}/${l}${path}`;
   languages['x-default'] = `${base()}/${defaultLocale}${path}`;
   return { canonical: `${base()}/${locale}${path}`, languages };
 }

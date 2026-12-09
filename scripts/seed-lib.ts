@@ -76,8 +76,8 @@ export async function seed(databaseUrl: string, opts: SeedOptions = {}) {
       const locationIds: Record<string, string> = {};
       for (const [i, l] of LOCATIONS.entries()) {
         const r = await tx<{ id: string }[]>`
-          insert into training_locations (slug, name, description, kind, capacity, is_demo, sort_order)
-          values (${l.slug}, ${tx.json(l.name)}, ${tx.json(l.description)}, ${l.kind}, ${l.capacity}, true, ${i})
+          insert into training_locations (slug, name, description, address, map_url, kind, capacity, is_demo, sort_order)
+          values (${l.slug}, ${tx.json(l.name)}, ${tx.json(l.description)}, ${tx.json(l.address ?? { ka: '', en: '', ru: '' })}, ${l.mapUrl}, ${l.kind}, ${l.capacity}, false, ${i})
           on conflict (slug) do update set slug = excluded.slug
           returning id
         `;
@@ -96,7 +96,7 @@ export async function seed(databaseUrl: string, opts: SeedOptions = {}) {
           insert into vehicles (code, slug, brand, model, year, transmission, render_shape, color_hex, fuel_type, description,
             allocation_priority, calendar_color, is_demo, sort_order, service_interval_km, oil_change_interval_km)
           values (${v.code}, ${v.slug}, ${v.brand}, ${v.model}, ${v.year}, ${v.transmission}, ${v.render_shape}, ${v.color_hex}, ${v.fuel_type},
-            ${tx.json(v.description)}, ${v.priority}, ${v.calendar_color}, true, ${i}, 15000, 10000)
+            ${tx.json(v.description)}, ${v.priority}, ${v.calendar_color}, false, ${i}, 15000, 10000)
           on conflict (code) do update set code = excluded.code
           returning id
         `;
@@ -177,7 +177,7 @@ export async function seed(databaseUrl: string, opts: SeedOptions = {}) {
       const faqCount = await tx<{ n: number }[]>`select count(*)::int as n from faqs`;
       if (!faqCount[0].n) {
         for (const [i, [q, a]] of FAQS.entries()) {
-          await tx`insert into faqs (question, answer, sort_order, is_demo) values (${tx.json(q)}, ${tx.json(a)}, ${i}, true)`;
+          await tx`insert into faqs (question, answer, sort_order, is_demo) values (${tx.json(q)}, ${tx.json(a)}, ${i}, false)`;
         }
       }
       for (const [key, doc] of Object.entries(LEGAL)) {

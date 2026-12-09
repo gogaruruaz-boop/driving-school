@@ -1,11 +1,11 @@
 {
   "meta": {
-    "defaultTitle": "Practical driving lessons",
-    "defaultDescription": "Practical driving lessons with manual and automatic cars: training ground and city, plus theory. Choose what you need and message us on WhatsApp, Instagram or Facebook.",
+    "defaultTitle": "Driving school in Poti — driving lessons",
+    "defaultDescription": "Practical driving lessons in Poti, manual and automatic: training ground and city. Choose what you need and message us on WhatsApp or Instagram.",
     "pages": {
       "home": {
-        "title": "Practical driving lessons — book online",
-        "description": "Training ground and city lessons with manual or automatic cars, plus theory. Choose what you need in seconds."
+        "title": "Driving school in Poti — manual and automatic driving lessons",
+        "description": "Training ground and city, manual and automatic — a driving school in Poti. Choose what you need and message us on WhatsApp or Instagram."
       },
       "vehicles": {
         "title": "Vehicles",
@@ -45,11 +45,11 @@
       },
       "faq": {
         "title": "Frequently asked questions",
-        "description": "Answers about booking, payment, the training ground, city lessons and the exam."
+        "description": "Answers about signing up, payment, the training ground and the city."
       },
       "contacts": {
         "title": "Contacts",
-        "description": "Contact details and training locations."
+        "description": "Address in Poti, phone, WhatsApp and Instagram."
       },
       "booking": {
         "title": "Book a lesson",
@@ -219,7 +219,7 @@
     "cancellation": "Cancellation policy"
   },
   "footer": {
-    "tagline": "Practical driving lessons on the training course and in the city. Real-time availability and online booking.",
+    "tagline": "Practical driving lessons in Poti — on the training ground and in the city, manual and automatic.",
     "services": "Lessons",
     "school": "School",
     "booking": "Booking",
@@ -271,7 +271,7 @@
     "choose": "View package",
     "eyebrow": "Packages",
     "title": "Lesson packages",
-    "description": "Prepay several lessons and pay less per lesson. Book each lesson whenever it suits you.",
+    "description": "Pay for the whole course at once and choose the time of each lesson when it suits you.",
     "emptyTitle": "No packages are available right now",
     "emptyText": "Individual lessons can be booked at any time.",
     "lessonsLabel": "Lessons",
@@ -280,7 +280,11 @@
     "savingLabel": "Saving",
     "days": "{count} days",
     "buy": "Buy package",
-    "buyNote": "Packages are linked to your account so you can book lessons from your balance."
+    "buyNote": "Packages are linked to your account so you can book lessons from your balance.",
+    "perRoute": "{price} per route",
+    "perRouteLabel": "One route",
+    "ask": "Message us on WhatsApp",
+    "askMessage": "Hello! I am interested in the package: {name}. (from the website)"
   },
   "instructors": {
     "transmissions": "Transmission",
@@ -328,24 +332,25 @@
     "eyebrow": "Contacts",
     "title": "Get in touch",
     "description": "Questions about lessons or your booking? Contact us or book online.",
-    "locationsTitle": "Training locations"
+    "locationsTitle": "Training locations",
+    "instagram": "Instagram"
   },
   "how": {
     "step1": {
-      "title": "Choose the lesson",
-      "text": "Manual or automatic, training ground, city or theory."
+      "title": "Choose",
+      "text": "Manual or automatic; training ground, city or both."
     },
     "step2": {
-      "title": "Pick a car and time",
-      "text": "See real availability of every car and instructor."
+      "title": "Message us",
+      "text": "On WhatsApp or Instagram — the message is already prepared."
     },
     "step3": {
-      "title": "Leave your details",
-      "text": "Just a name and phone number — no registration needed."
+      "title": "Agree on a time",
+      "text": "We reply and find a time that suits you."
     },
     "step4": {
-      "title": "Get a confirmation",
-      "text": "SMS confirmation with a link to manage your booking."
+      "title": "Start driving",
+      "text": "On the training ground by the hour, in the city by route."
     }
   },
   "home": {
@@ -378,8 +383,8 @@
     },
     "packages": {
       "eyebrow": "Packages",
-      "title": "Save with a package",
-      "description": "Prepaid lessons with a lower price per lesson."
+      "title": "Packages",
+      "description": "The full city course in one payment."
     },
     "instructors": {
       "eyebrow": "Instructors",
@@ -511,7 +516,7 @@
     "title": "Clear prices, no surprises",
     "description": "All prices are in Georgian Lari (₾). The final price, including any discount, is always shown before you confirm.",
     "individualTitle": "Individual lessons",
-    "individualText": "Pay for each lesson separately — on site or online.",
+    "individualText": "Pay for each lesson separately.",
     "lessonType": "Lesson",
     "duration": "Duration",
     "transmission": "Transmission",
@@ -519,7 +524,7 @@
     "both": "Manual and automatic",
     "transparent": "Free cancellation up to {hours} hours before the lesson. No hidden fees.",
     "packagesTitle": "Packages",
-    "packagesText": "Prepay several lessons for a lower price per lesson.",
+    "packagesText": "The full city course in one payment.",
     "ctaTitle": "Check free times now",
     "ctaText": "Real-time availability of every car and instructor."
   },
@@ -530,7 +535,7 @@
     "instructors": "Instructors",
     "transmissions": "Transmissions",
     "transmissionsValue": "Manual and automatic",
-    "howTitle": "How booking works"
+    "howTitle": "How to sign up"
   },
   "faqPage": {
     "eyebrow": "FAQ",
@@ -929,7 +934,7 @@
     "facebook": "Facebook",
     "call": "Call",
     "copied": "Text copied — paste it into the chat and send",
-    "copyHint": "For Instagram and Facebook the text is copied automatically — just paste it into the chat.",
+    "copyHint": "For {apps}, the text is copied automatically — just paste it into the chat.",
     "onlineLink": "or pick an exact time online",
     "noContacts": "Contact us via the contacts page.",
     "noContactsDemo": "Demo version: the WhatsApp number and Instagram/Facebook links are added in the admin panel (Settings).",
@@ -942,5 +947,11 @@
       "theoryOnly": "I'm interested in theory lessons.",
       "footer": "(from the website)"
     }
+  },
+  "contactFab": {
+    "label": "Contact us",
+    "whatsapp": "Message us on WhatsApp",
+    "instagram": "Message us on Instagram",
+    "message": "Hello! I am interested in driving lessons. (from the website)"
   }
 }

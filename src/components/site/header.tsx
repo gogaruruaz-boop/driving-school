@@ -2,7 +2,6 @@ import { getTranslations } from 'next-intl/server';
 import { UserRound } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
-import { LanguageSwitcher } from './language-switcher';
 import { MobileMenu } from './mobile-menu';
 import { Logo } from './logo';
 import type { Locale } from '@/lib/locales';
@@ -18,7 +17,6 @@ export const NAV = [
 const MORE = [
   { href: '/stage-1', key: 'stage1' },
   { href: '/stage-2', key: 'stage2' },
-  { href: '/mock-exam', key: 'mockExam' },
 ] as const;
 
 export async function SiteHeader({ locale, brandName, logoUrl, accountHref }: { locale: Locale; brandName: string; logoUrl: string | null; accountHref: string | null }) {
@@ -36,7 +34,6 @@ export async function SiteHeader({ locale, brandName, logoUrl, accountHref }: { 
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          <LanguageSwitcher className="hidden sm:inline-flex" />
           <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex" aria-label={accountHref ? tc('myAccount') : tc('signIn')}>
             <Link href={accountHref ?? '/login'}>
               <UserRound />
@@ -56,7 +53,7 @@ export async function SiteHeader({ locale, brandName, logoUrl, accountHref }: { 
               { href: '/manage', label: t('manageBooking') },
             ]}
             account={{ href: accountHref ?? '/login', label: accountHref ? tc('myAccount') : tc('signIn') }}
-            labels={{ menu: tc('menu'), close: tc('close'), language: tc('language') }}
+            labels={{ menu: tc('menu'), close: tc('close') }}
           />
         </div>
       </div>

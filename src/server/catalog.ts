@@ -191,6 +191,11 @@ export const getPublicInstructors = cache(async (): Promise<PublicInstructor[]> 
   }));
 });
 
+/** Instructors to present on public pages: placeholder (demo) profiles are never shown as real people. */
+export async function getShowcaseInstructors(): Promise<PublicInstructor[]> {
+  return (await getPublicInstructors()).filter((i) => !i.isDemo);
+}
+
 export const getPackages = cache(async () => {
   return sql<{
     id: string;

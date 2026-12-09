@@ -11,7 +11,7 @@ import { t18n, type I18nText } from '@/lib/i18n-text';
 import { formatDate } from '@/lib/time';
 import { formatMoney } from '@/lib/money';
 import { env } from '@/server/env';
-import { locales, type Locale } from '@/lib/locales';
+import { siteLocales, type Locale } from '@/lib/locales';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const title = t18n(c.headline, locale) || t18n(c.name, locale);
   return {
     title,
-    alternates: { canonical: `${env.siteUrl}/${locale}/offers/${slug}`, languages: Object.fromEntries(locales.map((l) => [l, `${env.siteUrl}/${l}/offers/${slug}`])) },
+    alternates: { canonical: `${env.siteUrl}/${locale}/offers/${slug}`, languages: Object.fromEntries(siteLocales.map((l) => [l, `${env.siteUrl}/${l}/offers/${slug}`])) },
     openGraph: { title, images: c.hero_media_id ? [`${env.siteUrl}/api/media/${c.hero_media_id}`] : undefined },
   };
 }
