@@ -1,13 +1,13 @@
 /* Service worker: offline fallback for public pages, cached static assets and web push.
  * Personal pages (account, admin, instructor, booking, manage, check-in, payments, auth) and API calls are never cached. */
-const VERSION = 'v1';
+const VERSION = 'v2-brand';
 const STATIC_CACHE = `static-${VERSION}`;
 const PAGE_CACHE = `pages-${VERSION}`;
 const OFFLINE_URL = '/offline.html';
 const PRIVATE = /^\/(ka|en|ru)\/(account|admin|instructor|booking|manage|checkin|payments|login|register|forgot-password|reset-password|review|waitlist|forbidden)(\/|$)/;
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(STATIC_CACHE).then((c) => c.addAll([OFFLINE_URL, '/icons/icon-192.png'])).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(STATIC_CACHE).then((c) => c.addAll([OFFLINE_URL, '/icons/icon-192.png', '/brand/poti-mark.svg'])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -25,7 +25,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
-  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/fonts/')) {
+  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/fonts/') || url.pathname.startsWith('/brand/')) {
     event.respondWith(
       caches.match(req).then(
         (hit) =>

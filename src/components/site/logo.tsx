@@ -7,7 +7,7 @@ export function Logo({ name, logoUrl, className, showMark = true, publicBrand = 
   return (
     <Link href="/" className={`flex shrink-0 items-center gap-2.5 ${className ?? ''}`} aria-label={name}>
       {logoUrl ? (
-        <img src={logoUrl} alt="" className="h-8 w-auto" />
+        <img src={logoUrl} alt="" className={publicBrand ? 'site-brand-upload' : 'h-8 w-auto'} />
       ) : publicBrand ? (
         <img src="/brand/poti-mark.svg" alt="" width="32" height="32" className="site-brand-symbol" />
       ) : showMark ? (

@@ -133,6 +133,7 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Change the lighthouse bands to red through a dedicated token, retaining the blue road motif and green WhatsApp.
 - [x] Draw a compact D/road-turn mark with a red terminal; add the public two-line settings-based wordmark and matching browser/PWA icons.
 - [x] Export transparent SVG/PNG mark and outlined logo lockups, including a white-lettering version and Manrope license.
+- [x] Refresh service-worker icon caches and precache the new mark; add an offline-asset browser regression and bound uploaded public logos.
 - [x] Local lint/typecheck, 55 unit tests and build pass. Responsive/role checks, full CI and release are tracked in PR #7.
       Uploaded owner logos still take priority; no database or booking changes.
 

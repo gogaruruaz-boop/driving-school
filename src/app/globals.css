@@ -329,7 +329,9 @@
 .site-header-inner { height: var(--header-height); }
 .site-wordmark { letter-spacing: -0.035em; }
 .site-brand-symbol { width: 34px; height: 34px; flex: none; }
-.site-brand-name { display: grid; min-width: 0; gap: 1px; line-height: 1.05; }
+.site-brand-upload { width: auto; height: 32px; max-width: 48px; flex: none; object-fit: contain; }
+.site-brand-name { display: grid; min-width: 0; overflow: hidden; gap: 1px; line-height: 1.05; }
+.site-brand-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .site-brand-prefix { font-size: 12px; font-weight: 600; letter-spacing: -0.02em; }
 .site-brand-city { font-size: 19px; font-weight: 750; letter-spacing: -0.035em; }
 .site-header-cta { color: var(--brand); }
