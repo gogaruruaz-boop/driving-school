@@ -73,7 +73,8 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 
 ## Local search — 2026-12-10
 - [x] Google Search Console: domain property verified through a TXT record in Vercel DNS (owner submits the sitemap)
-- [x] Page titles and descriptions name the city and "driving school" (ავტოსკოლა ფოთში) in all three catalogs
+- [x] Page titles and descriptions name the city and "driving school" (ავტოსკოლა ფოთში) in all three catalogs;
+      the home title/description and a visible footer line also carry the Latin spelling "Avtoskola Poti"
 - [x] Shared 1200 × 630 link-preview image (`public/og-image.png`, POTI logo + Georgian tagline) on every page;
       structured data carries the logo
 - [ ] One business name everywhere (owner to choose Poti Drive School or Drive School Poti), then `alternateName`

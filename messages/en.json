@@ -4,8 +4,8 @@
     "defaultDescription": "Practical driving lessons in Poti, manual and automatic: training ground and city. Choose what you need and message us on WhatsApp or Instagram.",
     "pages": {
       "home": {
-        "title": "Driving school in Poti — manual and automatic driving lessons",
-        "description": "Training ground and city, manual and automatic — a driving school in Poti. Choose what you need and message us on WhatsApp or Instagram."
+        "title": "Driving school in Poti — driving lessons · Avtoskola Poti",
+        "description": "Avtoskola Poti — practical driving lessons in Poti: training ground and city, manual and automatic. Message us on WhatsApp or Instagram."
       },
       "vehicles": {
         "title": "Training cars in Poti",
@@ -231,7 +231,8 @@
     "navigation": "Useful links",
     "staff": "For staff",
     "whatsapp": "WhatsApp",
-    "instagram": "Instagram"
+    "instagram": "Instagram",
+    "searchLine": "Driving school in Poti · Avtoskola Poti"
   },
   "demo": {
     "banner": "Demonstration content: prices, instructors, locations and texts are placeholders until the school publishes its real information."
