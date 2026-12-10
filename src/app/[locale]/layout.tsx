@@ -9,6 +9,7 @@ import { getSettings } from '@/server/settings';
 import { t18n } from '@/lib/i18n-text';
 import { localeNames, type Locale } from '@/lib/locales';
 import { getSiteUrl } from '@/lib/site-url';
+import { OG_IMAGE } from '@/lib/seo';
 import { ServiceWorkerRegistrar } from '@/components/site/sw-registrar';
 import '../globals.css';
 
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     manifest: '/manifest.webmanifest',
     appleWebApp: { capable: true, title: name, statusBarStyle: 'default' },
     icons: { icon: [{ url: '/icons/icon.svg', type: 'image/svg+xml' }, { url: '/icons/icon-192.png', sizes: '192x192' }], apple: '/icons/apple-touch-icon.png' },
-    openGraph: { siteName: name, locale: localeNames[locale as Locale]?.bcp47.replace('-', '_'), type: 'website' },
+    openGraph: { siteName: name, locale: localeNames[locale as Locale]?.bcp47.replace('-', '_'), type: 'website', images: [{ ...OG_IMAGE, alt: t('ogImageAlt') }] },
     formatDetection: { telephone: false },
   };
 }

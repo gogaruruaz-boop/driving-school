@@ -8,19 +8,19 @@
         "description": "Training ground and city, manual and automatic — a driving school in Poti. Choose what you need and message us on WhatsApp or Instagram."
       },
       "vehicles": {
-        "title": "Vehicles",
-        "description": "Our training fleet: manual and automatic cars, each bookable individually with live availability."
+        "title": "Training cars in Poti",
+        "description": "Training cars in Poti: manual and automatic. Each car is booked individually."
       },
       "vehicle": {
         "title": "{name} #{code} — {transmission}",
         "description": "Book practical driving lessons in the {name} ({transmission}). See prices and available times."
       },
       "stage1": {
-        "title": "Training ground — practice on a closed course",
-        "description": "Practise core driving skills on a closed training course: starting, manoeuvres, reversing and parking."
+        "title": "Training ground — closed-course practice in Poti",
+        "description": "Core driving skills on a closed training ground in Poti: starting, manoeuvres, reversing and parking."
       },
       "stage2": {
-        "title": "City — driving lessons by route",
+        "title": "City — driving lessons on the streets of Poti",
         "description": "Practical city driving lessons in real traffic with an instructor's assessment after every lesson."
       },
       "mockExam": {
@@ -28,8 +28,8 @@
         "description": "Practise the exam format with a detailed instructor assessment. Not an official government examination."
       },
       "pricing": {
-        "title": "Prices",
-        "description": "Transparent prices for individual practical lessons and lesson packages in Georgian Lari."
+        "title": "Driving lesson prices in Poti",
+        "description": "Practical driving lesson prices in Poti, in lari: training ground by the hour, city by route. Pay after the lesson."
       },
       "packages": {
         "title": "Lesson packages",
@@ -40,19 +40,19 @@
         "description": "Meet our driving instructors and book a lesson with the instructor of your choice."
       },
       "about": {
-        "title": "About the school",
+        "title": "About us — driving school in Poti",
         "description": "A driving school focused exclusively on practical lessons."
       },
       "faq": {
-        "title": "Frequently asked questions",
-        "description": "Answers about signing up, payment, the training ground and the city."
+        "title": "Questions and answers — driving school in Poti",
+        "description": "Answers about signing up, payment, training-ground and city lessons — driving school in Poti."
       },
       "contacts": {
-        "title": "Contacts",
+        "title": "Contacts and address — driving school in Poti",
         "description": "Address in Poti, phone, WhatsApp and Instagram."
       },
       "booking": {
-        "title": "Book a lesson",
+        "title": "Book a lesson online — driving school in Poti",
         "description": "Choose the transmission, lesson type, car and time. No registration needed."
       },
       "manage": {
@@ -131,7 +131,8 @@
         "title": "{title}",
         "description": "{description}"
       }
-    }
+    },
+    "ogImageAlt": "POTI Drive School — driving school in Poti"
   },
   "common": {
     "myAccount": "My account",

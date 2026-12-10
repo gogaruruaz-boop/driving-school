@@ -3,6 +3,9 @@ import { getTranslations } from 'next-intl/server';
 import { siteLocales, localeNames, defaultLocale, type Locale } from './locales';
 import { getSiteUrl } from './site-url';
 
+/** Shared link-preview image (1200 × 630, served from /public). */
+export const OG_IMAGE = { url: '/og-image.png', width: 1200, height: 630 } as const;
+
 export function alternates(locale: Locale, path: string): Metadata['alternates'] {
   const base = getSiteUrl();
   const languages: Record<string, string> = {};
@@ -20,8 +23,15 @@ export async function pageMetadata(locale: Locale, path: string, key: string, va
     title: key === 'home' ? { absolute: `${title}` } : title,
     description,
     alternates: alternates(locale, path),
-    openGraph: { title, description, url: `${getSiteUrl()}/${locale}${path}`, locale: localeNames[locale].bcp47.replace('-', '_') },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: {
+      type: 'website',
+      title,
+      description,
+      url: `${getSiteUrl()}/${locale}${path}`,
+      locale: localeNames[locale].bcp47.replace('-', '_'),
+      images: [{ ...OG_IMAGE, alt: t('ogImageAlt') }],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [OG_IMAGE.url] },
     robots: opts.noindex ? { index: false, follow: false } : undefined,
   };
 }
