@@ -1,7 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { acceptNecessaryOnly } from './helpers';
 
-test('the selected wordmark and active PWA icon stay available offline', async ({ page, context, baseURL }) => {
+test('the selected wordmark and active PWA icon stay available offline', async ({ page, context, baseURL, request }) => {
+  // Browsers also request the conventional root favicon directly.
+  const favicon = await request.get('/favicon.ico');
+  expect(favicon.status()).toBe(200);
+  expect(favicon.headers()['content-type']).toMatch(/image\/(?:x-icon|vnd\.microsoft\.icon)/);
+  expect((await favicon.body()).subarray(0, 4)).toEqual(Buffer.from([0, 0, 1, 0]));
   await acceptNecessaryOnly(context, baseURL!);
   await page.goto('/ka');
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
