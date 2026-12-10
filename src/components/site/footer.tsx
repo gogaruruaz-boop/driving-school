@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Logo } from './logo';
+import { PotiLighthouse } from './poti-lighthouse';
 import { t18n } from '@/lib/i18n-text';
 import { formatPhone } from '@/lib/phone';
 import { whatsappLink } from '@/lib/contact-links';
@@ -32,7 +33,8 @@ export async function SiteFooter({ locale, settings, logoUrl }: { locale: Locale
     <footer className="site-footer border-t border-border bg-background">
       <div className="container-page py-7 sm:py-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-10">
-          <div className="grid max-w-sm gap-1">
+          <div className="footer-brand grid max-w-sm gap-1">
+            <PotiLighthouse />
             <Logo name={name} logoUrl={logoUrl} showMark={false} className="site-wordmark [&>span:last-child]:font-medium [&>span:last-child]:tracking-[-0.015em]" />
             <div className="flex flex-wrap gap-x-4 text-sm">
               {settings.contact.phone && (

@@ -122,6 +122,13 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Local lint/typecheck, 55 unit tests and build pass. Green-button text contrast is 7.26:1; plain green links 6.19:1.
       Mobile/CI/preview and release verification are tracked in PR #5. No content/database changes.
 
+## Poti roadscape — 2026-12-10
+- [x] Draw an original hero contour based on the official Poti B/BE route 1 (2026 annex, p20); record source and decorative limitations.
+- [x] Add low-opacity abstract road markings behind public content and a small source-based Poti Lighthouse vector in the footer.
+- [x] Keep decorative SVGs non-interactive/hidden from assistive technology; scope stacking to site-page, preserving the portaled menu.
+- [x] Local lint/typecheck, 55 unit tests and build pass. Mobile/desktop, full CI and release verification are tracked in PR #6.
+      No database or business-copy changes.
+
 ## Custom domain — 2026-12-09
 - [x] Connect `driveschoolpoti.ge` to Production and configure `www.driveschoolpoti.ge` as a 308 redirect to apex.
 - [x] Enable Vercel DNS; both domains have valid configuration and HTTPS certificates. Registrar remains Domenebi.ge.

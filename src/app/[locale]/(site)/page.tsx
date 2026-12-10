@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { Section, SectionHeader } from '@/components/site/section';
 import { VehicleMedia } from '@/components/site/vehicle-media';
 import { WhatsAppIcon } from '@/components/site/brand-icons';
+import { PotiRoute } from '@/components/site/poti-route';
 import { ContactBlock, FaqList, ReviewsBlock } from '@/components/site/blocks';
 import { QuickChooser, type ChooserService } from '@/components/site/quick-chooser';
 import { JsonLd, localBusinessJsonLd } from '@/components/site/json-ld';
@@ -76,7 +77,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <p className="hero-eyebrow">{t('road.location')}</p>
             <h1 className="home-title">{title}</h1>
             <p className="home-description">{subtitle}</p>
-            <div className="road-curve" aria-hidden="true" />
+            <PotiRoute className="road-curve" />
           </div>
           <div className="hero-offer">
             {lessonServices.length > 0 && (

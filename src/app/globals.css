@@ -271,6 +271,37 @@
   color: var(--foreground);
   background: var(--background);
 }
+.site-page { position: relative; isolation: isolate; }
+.poti-roadscape {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--brand);
+}
+.poti-roadscape svg {
+  position: absolute;
+  width: max(100%, 850px);
+  height: auto;
+  opacity: 0.065;
+}
+.roadscape-first { top: 70px; right: -290px; }
+.roadscape-second { top: 1520px; left: -330px; transform: scaleX(-1); }
+.roadscape-road { stroke: currentColor; stroke-width: 68; stroke-linecap: round; stroke-linejoin: round; }
+.roadscape-marking { stroke: var(--background); stroke-width: 3; stroke-dasharray: 14 16; }
+.roadscape-side-street { stroke: currentColor; stroke-width: 18; }
+.footer-brand { position: relative; padding-right: 74px; min-height: 128px; }
+.footer-brand .poti-lighthouse { position: absolute; right: 0; top: 0; width: 56px; height: 124px; color: var(--brand); }
+.poti-lighthouse .lighthouse-structure { fill: none; stroke: var(--foreground); stroke-width: 1.5; }
+.poti-lighthouse .lighthouse-band { fill: currentColor; }
+.poti-lighthouse .lighthouse-light { fill: var(--background); stroke: currentColor; stroke-width: 1.5; }
+@media (width >= 64rem) {
+  .poti-roadscape svg { width: max(100%, 1200px); opacity: 0.055; }
+  .roadscape-first { right: -130px; top: 20px; }
+  .roadscape-second { left: -200px; top: 1150px; }
+}
+@media print { .poti-roadscape, .poti-lighthouse { display: none; } }
 .site-shell h2,
 .site-shell h3,
 .site-shell strong,
@@ -324,21 +355,16 @@
 .road-curve {
   position: absolute;
   z-index: 0;
-  width: 170px;
-  height: 265px;
-  right: -92px;
-  top: 65px;
-  border: 32px solid var(--brand);
-  border-radius: 100px;
-  transform: rotate(24deg);
+  width: 150px;
+  height: 300px;
+  right: -12px;
+  top: 35px;
+  color: var(--brand);
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, black 38%);
 }
-.road-curve::after {
-  content: '';
-  position: absolute;
-  inset: -17px;
-  border: 2px dashed var(--background);
-  border-radius: inherit;
-}
+.poti-route-road { stroke: currentColor; stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; }
+.poti-route-marking { stroke: var(--background); stroke-width: 5; stroke-dasharray: 20 22; stroke-linecap: round; stroke-linejoin: round; }
 .home-prices {
   border-top: 1px solid var(--border);
 }
@@ -432,8 +458,7 @@
   .hero-poster { padding-block: 42px; }
   .site-shell .home-title { font-size: 52px; line-height: 1.18; }
   .home-description { font-size: 15px; }
-  .road-curve { width: 240px; height: 360px; border-width: 44px; right: 2%; top: 74px; }
-  .road-curve::after { inset: -23px; }
+  .road-curve { width: 210px; height: 400px; right: 3%; top: 20px; }
   .home-section { padding-block: 52px; }
   .home-section h2 { font-size: 28px; }
   .lesson-row { grid-template-columns: 1fr 2fr; gap: 48px; padding-block: 28px; }
@@ -444,6 +469,6 @@
   .home-hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: center; }
   .hero-poster { padding-block: 32px; }
   .site-shell .home-title { font-size: 60px; }
-  .road-curve { right: -100px; top: 36px; }
+  .road-curve { width: 210px; height: 390px; right: -12px; top: 8px; mask-image: none; }
   .hero-offer { padding-block: 32px; }
 }
