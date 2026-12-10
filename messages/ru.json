@@ -4,7 +4,7 @@
     "defaultDescription": "Практические уроки вождения в Поти на механике и автомате: площадка и город. Выберите, что нужно, и напишите нам в WhatsApp или Instagram.",
     "pages": {
       "home": {
-        "title": "Автошкола в Поти — уроки вождения · Avtoskola Poti",
+        "title": "Автошкола в Поти — практика вождения и уроки · Avtoskola Poti",
         "description": "Avtoskola Poti — практические уроки вождения в Поти: площадка и город, механика и автомат. Напишите нам в WhatsApp или Instagram."
       },
       "vehicles": {
@@ -16,11 +16,11 @@
         "description": "Практические уроки на автомобиле {name} ({transmission}). Цены и свободное время."
       },
       "stage1": {
-        "title": "Площадка — практика на учебной площадке в Поти",
+        "title": "Площадка — практика вождения на учебной площадке в Поти",
         "description": "Базовые навыки на закрытой учебной площадке в Поти: трогание, манёвры, движение задним ходом и парковка."
       },
       "stage2": {
-        "title": "Город — уроки вождения по улицам Поти",
+        "title": "Город — практика вождения по улицам Поти",
         "description": "Практические занятия в реальном городском движении с оценкой инструктора после каждого урока."
       },
       "mockExam": {
@@ -132,7 +132,8 @@
         "description": "{description}"
       }
     },
-    "ogImageAlt": "POTI Drive School — автошкола в Поти"
+    "ogImageAlt": "Drive School Poti — автошкола в Поти",
+    "alternateName": "Avtoskola Poti"
   },
   "common": {
     "myAccount": "Личный кабинет",
@@ -487,6 +488,11 @@
       "location": "Поти · Практика вождения",
       "chooseTitle": "Выберите своё занятие",
       "chooseText": "Выберите коробку и практику. Напишите нам в WhatsApp или выберите время в календаре."
+    },
+    "seo": {
+      "title": "Практика вождения в Поти",
+      "text": "{name} — автошкола в Поти. Проводим только практические занятия с инструктором: на учебной площадке — трогание, манёвры и парковка, в городе — вождение в реальном движении. Учитесь на автомате или механике и готовьтесь к практическому экзамену на права.",
+      "latin": "{name} (Avtoskola Poti) — martvis praqtika moedanze da qalaqshi, avtomatikaze da meqanikaze. Praqtikuli gakvetilebi instruqtortan ertad da momzadeba martvis mowmobis (pravis) praqtikuli gamocdistvis."
     }
   },
   "vehicles": {

@@ -4,7 +4,7 @@
     "defaultDescription": "Practical driving lessons in Poti, manual and automatic: training ground and city. Choose what you need and message us on WhatsApp or Instagram.",
     "pages": {
       "home": {
-        "title": "Driving school in Poti — driving lessons · Avtoskola Poti",
+        "title": "Driving school in Poti — driving practice and lessons · Avtoskola Poti",
         "description": "Avtoskola Poti — practical driving lessons in Poti: training ground and city, manual and automatic. Message us on WhatsApp or Instagram."
       },
       "vehicles": {
@@ -16,11 +16,11 @@
         "description": "Book practical driving lessons in the {name} ({transmission}). See prices and available times."
       },
       "stage1": {
-        "title": "Training ground — closed-course practice in Poti",
+        "title": "Training ground — driving practice on a closed course in Poti",
         "description": "Core driving skills on a closed training ground in Poti: starting, manoeuvres, reversing and parking."
       },
       "stage2": {
-        "title": "City — driving lessons on the streets of Poti",
+        "title": "City — driving practice on the streets of Poti",
         "description": "Practical city driving lessons in real traffic with an instructor's assessment after every lesson."
       },
       "mockExam": {
@@ -132,7 +132,8 @@
         "description": "{description}"
       }
     },
-    "ogImageAlt": "POTI Drive School — driving school in Poti"
+    "ogImageAlt": "Drive School Poti — driving school in Poti",
+    "alternateName": "Avtoskola Poti"
   },
   "common": {
     "myAccount": "My account",
@@ -487,6 +488,11 @@
       "location": "Poti · Driving practice",
       "chooseTitle": "Find your lesson",
       "chooseText": "Choose your gearbox and practice. Send your choices on WhatsApp or pick a time in the calendar."
+    },
+    "seo": {
+      "title": "Driving practice in Poti",
+      "text": "{name} is a driving school in Poti. We teach practical lessons only, always with an instructor: on the training ground — starting, manoeuvres and parking; in the city — driving in real traffic. Learn on an automatic or a manual and get ready for the practical driving licence exam.",
+      "latin": "{name} (Avtoskola Poti) — martvis praqtika moedanze da qalaqshi, avtomatikaze da meqanikaze. Praqtikuli gakvetilebi instruqtortan ertad da momzadeba martvis mowmobis (pravis) praqtikuli gamocdistvis."
     }
   },
   "vehicles": {

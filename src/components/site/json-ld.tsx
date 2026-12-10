@@ -24,13 +24,16 @@ export function openingHoursJsonLd(hours: { weekday: number; start: string; end:
   });
 }
 
-export function localBusinessJsonLd(settings: BusinessSettings, locale: Locale, services: PublicService[], hours: { weekday: number; start: string; end: string }[] = []) {
+export function localBusinessJsonLd(settings: BusinessSettings, locale: Locale, services: PublicService[], hours: { weekday: number; start: string; end: string }[] = [], alternateNames: string[] = []) {
   const c = settings.contact;
+  const name = t18n(settings.brand.name, locale);
+  const alternateName = alternateNames.filter((n) => n && n !== name);
   const address = t18n(c.address, locale);
   return {
     '@context': 'https://schema.org',
     '@type': 'DrivingSchool',
-    name: t18n(settings.brand.name, locale),
+    name,
+    ...(alternateName.length ? { alternateName } : {}),
     url: `${getSiteUrl()}/${locale}`,
     logo: `${getSiteUrl()}/brand-v2/poti-logo.png`,
     ...(c.phone ? { telephone: c.phone } : {}),

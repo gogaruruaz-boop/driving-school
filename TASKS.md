@@ -77,7 +77,14 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
       the home title/description and a visible footer line also carry the Latin spelling "Avtoskola Poti"
 - [x] Shared 1200 × 630 link-preview image (`public/og-image.png`, POTI logo + Georgian tagline) on every page;
       structured data carries the logo
-- [ ] One business name everywhere (owner to choose Poti Drive School or Drive School Poti), then `alternateName`
+- [x] One business name everywhere: Drive School Poti (owner decision); structured data adds `alternateName`
+      "Avtoskola Poti"
+- [x] Copy uses the words people search with (research of Georgian forums, auto.ge, Facebook groups): "პრაქტიკა",
+      "მართვის მოწმობა (პრავა)", "ავტომატიკა / მექანიკა". Home, ground and city titles say "მართვის პრაქტიკა";
+      the home page has a short "მართვის პრაქტიკა ფოთში" section with a Latin-letter Georgian paragraph
+- [x] Three FAQs answering common search questions (automatic gearbox, where lessons happen, price of practice);
+      migration `20261216000000_search_faqs.sql`. **The FAQ prices repeat the price list (45 ₾/hour, 50 ₾/route,
+      4 routes 200 ₾) — edit the FAQ in admin → content when prices change.**
 - [ ] Google review link and map embed code from the owner (admin settings → contacts)
 
 ## Site SEO and mobile pricing — 2026-12-09

@@ -360,6 +360,30 @@ export const FAQS: [T3, T3][] = [
       'Оплата наличными или банковским переводом после занятия. Онлайн-оплаты на сайте нет.',
     ),
   ],
+  [
+    t('შემიძლია ვისწავლო ავტომატიკაზე?', 'Can I learn on an automatic?', 'Можно учиться на автомате?'),
+    t(
+      'დიახ. ავტომატიკაზე ვასწავლით Volkswagen Jetta-ზე, მექანიკაზე — Škoda Octavia-ზე. კოლოფს ირჩევთ ჩაწერისას, მოედანზეც და ქალაქშიც.',
+      'Yes. Automatic lessons are on a Volkswagen Jetta and manual lessons on a Škoda Octavia. You choose the gearbox when you sign up, for both the training ground and the city.',
+      'Да. На автомате учим на Volkswagen Jetta, на механике — на Škoda Octavia. Коробку выбираете при записи — и для площадки, и для города.',
+    ),
+  ],
+  [
+    t('სად ტარდება გაკვეთილები?', 'Where do lessons take place?', 'Где проходят занятия?'),
+    t(
+      'მოედნის გაკვეთილები ტარდება სასწავლო მოედანზე: გურიის ქ. 195, ფოთი (სოკარის ბენზინგასამართი სადგურის უკან). ქალაქის გაკვეთილი იწყება შსს მომსახურების სააგენტოსთან, ჭავჭავაძის ქ. 146.',
+      'Training-ground lessons take place at 195 Guria St, Poti (behind the SOCAR petrol station). City lessons start at the MIA Service Agency, 146 Chavchavadze St.',
+      'Занятия на площадке проходят по адресу: ул. Гурии, 195, Поти (за заправкой SOCAR). Занятия в городе начинаются у Агентства услуг МВД, ул. Чавчавадзе, 146.',
+    ),
+  ],
+  [
+    t('რა ღირს მართვის პრაქტიკა?', 'How much do driving lessons cost?', 'Сколько стоит практика вождения?'),
+    t(
+      'მოედანი — 45 ₾ ერთი საათი. ქალაქი — 50 ₾ ერთი მარშრუტი, ან ოთხივე მარშრუტი ერთად — 200 ₾. გადახდა გაკვეთილის შემდეგ, ნაღდი ფულით ან საბანკო გადარიცხვით.',
+      'Training ground — 45 ₾ per hour. City — 50 ₾ per route, or all four routes together for 200 ₾. You pay after the lesson, in cash or by bank transfer.',
+      'Площадка — 45 ₾ за час. Город — 50 ₾ за маршрут или все четыре маршрута вместе — 200 ₾. Оплата после занятия, наличными или банковским переводом.',
+    ),
+  ],
 ];
 
 export const LEGAL: Record<'terms' | 'privacy' | 'cancellation', { title: T3; body: T3 }> = {

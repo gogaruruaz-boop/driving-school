@@ -50,6 +50,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const tc = await getTranslations('common');
   const tt = await getTranslations('transmission');
   const tl = await getTranslations('locations');
+  const tmeta = await getTranslations('meta');
   const [settings, content, allServices, vehicles, packages, faqs, hours, locations, reviews] = await Promise.all([
     getSettings(),
     isPreviewMode().then((preview) => getContent(['home.hero.title', 'home.hero.subtitle'], preview)),
@@ -67,10 +68,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const title = t18n(content['home.hero.title'], locale) || t('hero.fallbackTitle');
   const subtitle = t18n(content['home.hero.subtitle'], locale) || t('refresh.subtitle');
   const whatsapp = whatsappLink(settings.contact.whatsapp, t('refresh.message'));
+  const brandName = t18n(settings.brand.name, locale);
 
   return (
     <div className="site-home">
-      <JsonLd data={localBusinessJsonLd(settings, locale, services, hours)} />
+      <JsonLd data={localBusinessJsonLd(settings, locale, services, hours, [tmeta('alternateName')])} />
       <section id="start" className="home-intro">
         <div className="container-page home-hero-grid">
           <div className="hero-poster">
@@ -184,6 +186,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           </div>
         </Section>
       )}
+      <Section className="home-section">
+        <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <SectionHeader title={t('seo.title')} className="mb-0" />
+          <div className="grid max-w-2xl gap-3 text-[15px] leading-relaxed text-muted-foreground">
+            <p>{t('seo.text', { name: brandName })}</p>
+            <p lang="ka-Latn">{t('seo.latin', { name: brandName })}</p>
+          </div>
+        </div>
+      </Section>
       <Section id="contact" className="home-section scroll-mt-2">
         <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <SectionHeader title={t('refresh.contactTitle')} className="mb-0" />
