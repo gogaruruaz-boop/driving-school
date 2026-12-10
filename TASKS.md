@@ -129,6 +129,13 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Local lint/typecheck, 55 unit tests and build pass. Mobile/desktop, full CI and release verification are tracked in PR #6.
       No database or business-copy changes.
 
+## Public brandmark and red lighthouse — 2026-12-10
+- [x] Change the lighthouse bands to red through a dedicated token, retaining the blue road motif and green WhatsApp.
+- [x] Draw a compact D/road-turn mark with a red terminal; add the public two-line settings-based wordmark and matching browser/PWA icons.
+- [x] Export transparent SVG/PNG mark and outlined logo lockups, including a white-lettering version and Manrope license.
+- [x] Local lint/typecheck, 55 unit tests and build pass. Responsive/role checks, full CI and release are tracked in PR #7.
+      Uploaded owner logos still take priority; no database or booking changes.
+
 ## Custom domain — 2026-12-09
 - [x] Connect `driveschoolpoti.ge` to Production and configure `www.driveschoolpoti.ge` as a 308 redirect to apex.
 - [x] Enable Vercel DNS; both domains have valid configuration and HTTPS certificates. Registrar remains Domenebi.ge.

@@ -17,6 +17,6 @@ Only the geographic route contour is referenced. It is simplified and rotated 90
 
 ## Lighthouse
 
-`poti-lighthouse.tsx` is a simplified outline of the tapered cylindrical tower, projecting gallery, lantern and horizontal bands of **Poti Lighthouse**. Reference: [IALA Heritage — Poti Lighthouse](https://heritage.iala.int/lighthouses/poti-lighthouse/), using the operator's photo published with the nomination by the Maritime Transport Agency of Georgia. The reference photograph is not embedded or redistributed. Blue bands adapt the landmark to the site's existing palette.
+`poti-lighthouse.tsx` is a simplified outline of the tapered cylindrical tower, projecting gallery, lantern and horizontal bands of **Poti Lighthouse**. Reference: [IALA Heritage — Poti Lighthouse](https://heritage.iala.int/lighthouses/poti-lighthouse/), using the operator's photo published with the nomination by the Maritime Transport Agency of Georgia. The reference photograph is not embedded or redistributed. The owner requested red bands, supplied by the public `--landmark-red` token.
 
 Graphics are scoped to public pages; staff/account fonts, booking behavior and business data are unchanged.

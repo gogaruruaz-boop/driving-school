@@ -242,6 +242,7 @@
 .site-shell {
   --font-sans: var(--font-manrope), var(--font-noto-georgian), ui-sans-serif, system-ui, sans-serif;
   --brand: #124bca;
+  --landmark-red: #ce3830;
   --brand-hover: color-mix(in oklab, var(--brand) 85%, black);
   --brand-soft: color-mix(in oklab, var(--brand) 7%, var(--background));
   --brand-ring: color-mix(in oklab, var(--brand) 30%, transparent);
@@ -292,7 +293,7 @@
 .roadscape-marking { stroke: var(--background); stroke-width: 3; stroke-dasharray: 14 16; }
 .roadscape-side-street { stroke: currentColor; stroke-width: 18; }
 .footer-brand { position: relative; padding-right: 74px; min-height: 128px; }
-.footer-brand .poti-lighthouse { position: absolute; right: 0; top: 0; width: 56px; height: 124px; color: var(--brand); }
+.footer-brand .poti-lighthouse { position: absolute; right: 0; top: 0; width: 56px; height: 124px; color: var(--landmark-red); }
 .poti-lighthouse .lighthouse-structure { fill: none; stroke: var(--foreground); stroke-width: 1.5; }
 .poti-lighthouse .lighthouse-band { fill: currentColor; }
 .poti-lighthouse .lighthouse-light { fill: var(--background); stroke: currentColor; stroke-width: 1.5; }
@@ -327,6 +328,10 @@
 .site-header { background: var(--background); }
 .site-header-inner { height: var(--header-height); }
 .site-wordmark { letter-spacing: -0.035em; }
+.site-brand-symbol { width: 34px; height: 34px; flex: none; }
+.site-brand-name { display: grid; min-width: 0; gap: 1px; line-height: 1.05; }
+.site-brand-prefix { font-size: 12px; font-weight: 600; letter-spacing: -0.02em; }
+.site-brand-city { font-size: 19px; font-weight: 750; letter-spacing: -0.035em; }
 .site-header-cta { color: var(--brand); }
 .home-intro { padding-block: 0 26px; }
 .home-hero-grid { display: grid; }

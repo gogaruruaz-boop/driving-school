@@ -20,7 +20,7 @@ export async function SiteHeader({ locale, brandName, logoUrl, menuClassName }: 
     <header className="site-header sticky top-0 z-40 border-b border-border bg-background">
       <div className="site-header-inner container-page flex h-[var(--header-height)] items-center gap-2 sm:gap-4 xl:gap-6">
         <div className="min-w-0 flex-1 lg:flex-none">
-          <Logo name={brandName} logoUrl={logoUrl} showMark={false} className="site-wordmark max-w-full [&>span:last-child]:truncate [&>span:last-child]:text-[15px] [&>span:last-child]:font-medium [&>span:last-child]:tracking-[-0.015em] sm:[&>span:last-child]:text-base" />
+          <Logo name={brandName} logoUrl={logoUrl} publicBrand className="site-wordmark max-w-full" />
         </div>
         <nav aria-label={t('main')} className="hidden flex-1 items-center justify-center gap-0.5 lg:flex">
           {NAV.map((item) => (
