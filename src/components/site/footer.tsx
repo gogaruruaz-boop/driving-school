@@ -35,7 +35,7 @@ export async function SiteFooter({ locale, settings, logoUrl }: { locale: Locale
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-10">
           <div className="footer-brand grid max-w-sm gap-1">
             <PotiLighthouse />
-            <Logo name={name} logoUrl={logoUrl} publicBrand className="site-wordmark" />
+            <Logo name={name} logoUrl={logoUrl} publicBrand brandLockup="full" className="site-wordmark" />
             <div className="flex flex-wrap gap-x-4 text-sm">
               {settings.contact.phone && (
                 <a href={`tel:${settings.contact.phone.replace(/\s/g, '')}`} className="inline-flex min-h-11 items-center hover:underline">

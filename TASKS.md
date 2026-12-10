@@ -129,13 +129,21 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Local lint/typecheck, 55 unit tests and build pass. Mobile/desktop, full CI and release verification are tracked in PR #6.
       No database or business-copy changes.
 
-## Public brandmark and red lighthouse — 2026-12-10
+## Public brandmark and red lighthouse — 2026-12-10 (D direction rejected; historical record)
 - [x] Change the lighthouse bands to red through a dedicated token, retaining the blue road motif and green WhatsApp.
 - [x] Draw a compact D/road-turn mark with a red terminal; add the public two-line settings-based wordmark and matching browser/PWA icons.
 - [x] Export transparent SVG/PNG mark and outlined logo lockups, including a white-lettering version and Manrope license.
 - [x] Refresh service-worker icon caches and precache the new mark; add an offline-asset browser regression and bound uploaded public logos.
 - [x] Local lint/typecheck, 55 unit tests and build pass. Responsive/role checks, full CI and release are tracked in PR #7.
       Uploaded owner logos still take priority; no database or booking changes.
+
+## Selected POTI road wordmark — 2026-12-10
+- [x] Owner selected direction 01: POTI lettering with a blue road inside O. Finalize transparent paths-based SVG and PNG.
+- [x] Use a compact header wordmark, full footer lockup and a related O/road icon; preserve uploaded-logo priority, width guards and accessible business name.
+- [x] Keep the red lighthouse, road graphics and green WhatsApp. Archive the rejected D files under public/brand.
+- [x] Refresh service-worker caches to v3-poti-road and preserve offline availability of the active wordmark and PWA icon.
+- [x] Local lint/typecheck, 55 unit tests and build pass. Full CI, responsive review and release tracked in PR #8.
+      No database or booking changes.
 
 ## Custom domain — 2026-12-09
 - [x] Connect `driveschoolpoti.ge` to Production and configure `www.driveschoolpoti.ge` as a 308 redirect to apex.
