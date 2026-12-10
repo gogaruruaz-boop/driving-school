@@ -143,7 +143,7 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 
 ## Selected POTI road wordmark — 2026-12-10
 - [x] Owner selected direction 01: POTI lettering with a blue road inside O. Finalize transparent paths-based SVG and PNG.
-- [x] Use a compact header wordmark, full footer lockup and a related O/road icon; preserve uploaded-logo priority, width guards and accessible business name.
+- [x] Use the full POTI / DRIVE SCHOOL lockup in both header and footer following owner feedback; preserve the selected artwork, uploaded-logo priority, width guards and accessible business name. The compact wordmark remains an optional export.
 - [x] Keep the red lighthouse, road graphics and green WhatsApp. Archive the rejected D files under public/brand.
 - [x] Refresh service-worker caches to v3-poti-road and preserve offline availability of the active wordmark and PWA icon.
 - [x] Local lint/typecheck, 55 unit tests and build pass. Full CI, responsive review and release tracked in PR #8.

@@ -27,7 +27,7 @@ test('the selected wordmark and active PWA icon stay available offline', async (
     expect(asset.width).toBe(192);
     expect(asset.height).toBe(192);
     const wordmark = await page.evaluate(async () => {
-      const response = await fetch('/brand-v2/poti-wordmark.svg', { cache: 'no-store' });
+      const response = await fetch('/brand-v2/poti-logo.svg', { cache: 'no-store' });
       return { status: response.status, type: response.headers.get('content-type'), body: await response.text() };
     });
     expect(wordmark.status).toBe(200);
