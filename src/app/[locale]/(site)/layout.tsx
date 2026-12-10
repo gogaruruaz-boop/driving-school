@@ -3,6 +3,7 @@ import { Manrope } from 'next/font/google';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { SiteHeader } from '@/components/site/header';
 import { SiteFooter } from '@/components/site/footer';
+import { Roadscape } from '@/components/site/roadscape';
 import { DemoBanner } from '@/components/site/demo-banner';
 import { ConsentBanner } from '@/components/site/consent-banner';
 import { ContactFab } from '@/components/site/contact-fab';
@@ -29,7 +30,8 @@ export default async function SiteLayout({ children, params }: { children: React
   const logoUrl = settings.brand.logoMediaId ? `/api/media/${settings.brand.logoMediaId}` : null;
   return (
     <NextIntlClientProvider messages={pick(messages, CLIENT_NAMESPACES)}>
-      <div className={`${publicFont.variable} site-shell`}>
+      <div className={`${publicFont.variable} site-shell site-page`}>
+      <Roadscape />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:shadow-md">
         {(messages.common as Record<string, string>).skipToContent}
       </a>
