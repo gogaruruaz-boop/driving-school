@@ -85,6 +85,11 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Three FAQs answering common search questions (automatic gearbox, where lessons happen, price of practice);
       migration `20261216000000_search_faqs.sql`. **The FAQ prices repeat the price list (45 ₾/hour, 50 ₾/route,
       4 routes 200 ₾) — edit the FAQ in admin → content when prices change.**
+- [x] Technical pass (Lighthouse, mobile): only the Latin subset of Noto Sans is preloaded (Cyrillic and Latin
+      Extended still load on demand in staff areas), the contacts list is valid `dl` markup, the `*.vercel.app` copies send
+      `X-Robots-Tag: noindex` once the site has its own domain, and structured data carries the city
+      (`contact.city`, migration `20261217000000_contact_city.sql`) as `addressLocality` and `areaServed`.
+      Local run: performance 97, accessibility 100 (live before: 92 / 93)
 - [ ] Google review link and map embed code from the owner (admin settings → contacts)
 
 ## Site SEO and mobile pricing — 2026-12-09

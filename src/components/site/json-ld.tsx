@@ -29,6 +29,7 @@ export function localBusinessJsonLd(settings: BusinessSettings, locale: Locale, 
   const name = t18n(settings.brand.name, locale);
   const alternateName = alternateNames.filter((n) => n && n !== name);
   const address = t18n(c.address, locale);
+  const city = t18n(c.city, locale);
   return {
     '@context': 'https://schema.org',
     '@type': 'DrivingSchool',
@@ -38,7 +39,8 @@ export function localBusinessJsonLd(settings: BusinessSettings, locale: Locale, 
     logo: `${getSiteUrl()}/brand-v2/poti-logo.png`,
     ...(c.phone ? { telephone: c.phone } : {}),
     ...(c.email ? { email: c.email } : {}),
-    ...(address ? { address: { '@type': 'PostalAddress', streetAddress: address, addressCountry: 'GE' } } : {}),
+    ...(address ? { address: { '@type': 'PostalAddress', streetAddress: address, ...(city ? { addressLocality: city } : {}), addressCountry: 'GE' } } : {}),
+    ...(city ? { areaServed: { '@type': 'City', name: city } } : {}),
     ...(c.mapUrl ? { hasMap: c.mapUrl } : {}),
     ...(hours.length ? { openingHoursSpecification: openingHoursJsonLd(hours) } : {}),
     currenciesAccepted: 'GEL',

@@ -20,6 +20,7 @@ export const INITIAL_BUSINESS_SETTINGS = {
       '195 Guria St, Poti (behind the SOCAR petrol station)',
       'ул. Гурии, 195, Поти (за заправкой SOCAR)',
     ),
+    city: t('ფოთი', 'Poti', 'Поти'),
     mapUrl: GOOGLE_PROFILE_URL,
     workingHours: t('ყოველდღე, 08:00–20:00', 'Every day, 8:00–20:00', 'Ежедневно, 8:00–20:00'),
   },

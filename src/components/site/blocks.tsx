@@ -277,20 +277,20 @@ export function ContactBlock({ settings, locale }: { settings: BusinessSettings;
   return (
     <dl className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
       {items.map((i) => (
-        <div key={i.label} className="flex gap-4 bg-background p-5">
-          <i.icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden />
-          <div>
-            <dt className="text-sm text-muted-foreground">{i.label}</dt>
-            <dd className="mt-0.5 font-medium whitespace-pre-line">
-              {i.href ? (
-                <a href={i.href} className="hover:underline" target={i.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
-                  {i.value}
-                </a>
-              ) : (
-                i.value
-              )}
-            </dd>
-          </div>
+        <div key={i.label} className="relative bg-background p-5 pl-14 sm:odd:last:col-span-2">
+          <dt className="text-sm text-muted-foreground">
+            <i.icon className="absolute top-[1.375rem] left-5 size-5 text-muted-foreground" aria-hidden />
+            {i.label}
+          </dt>
+          <dd className="mt-0.5 font-medium whitespace-pre-line">
+            {i.href ? (
+              <a href={i.href} className="hover:underline" target={i.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+                {i.value}
+              </a>
+            ) : (
+              i.value
+            )}
+          </dd>
         </div>
       ))}
     </dl>

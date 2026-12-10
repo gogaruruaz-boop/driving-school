@@ -13,7 +13,9 @@ import { OG_IMAGE } from '@/lib/seo';
 import { ServiceWorkerRegistrar } from '@/components/site/sw-registrar';
 import '../globals.css';
 
-const notoSans = Noto_Sans({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable: '--font-noto-sans', display: 'swap' });
+// Only the Latin subset is preloaded: the public site is Georgian. Cyrillic and Latin Extended are still declared
+// (unicode-range) and download on demand in the staff areas.
+const notoSans = Noto_Sans({ subsets: ['latin'], variable: '--font-noto-sans', display: 'swap' });
 const notoGeorgian = Noto_Sans_Georgian({ subsets: ['georgian'], variable: '--font-noto-georgian', display: 'swap' });
 
 export const viewport: Viewport = {

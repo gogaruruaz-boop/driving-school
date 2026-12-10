@@ -48,6 +48,8 @@ export const settingsSchema = z.object({
       whatsapp: z.string().default(''),
       telegram: z.string().default(''),
       address: text.default({ ka: '', en: '', ru: '' }),
+      /** City name for structured data (addressLocality, areaServed). */
+      city: text.default({ ka: '', en: '', ru: '' }),
       mapUrl: z.string().default(''),
       /** Iframe HTML or src from Google Maps "Share → Embed a map"; the contacts page shows the map only when set. */
       mapEmbedUrl: z.string().default(''),
