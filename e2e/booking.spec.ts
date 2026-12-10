@@ -3,6 +3,10 @@ import { SITE_LOCALES, acceptNecessaryOnly, msg, uniquePhone } from './helpers';
 
 const CITY = { ka: 'ქალაქი', en: 'City', ru: 'Город' };
 
+// This spec creates real bookings. Never run it against a deployed site: only a local server or CI database.
+const REMOTE_TARGET = !!process.env.E2E_BASE_URL && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(process.env.E2E_BASE_URL);
+test.skip(REMOTE_TARGET, 'creates real bookings; local or CI only');
+
 for (const locale of SITE_LOCALES) {
   test(`guest books a lesson (${locale})`, async ({ page, context, baseURL }) => {
     await acceptNecessaryOnly(context, baseURL!);
