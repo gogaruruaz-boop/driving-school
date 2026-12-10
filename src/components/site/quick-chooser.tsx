@@ -163,7 +163,7 @@ export function QuickChooser({ transmissions, ground, city, packages, contacts, 
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track('chooser_contact', { channel: 'whatsapp', transmission, practice, package: selectedPackage?.id })}
-            className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[4px] bg-brand px-4 py-3 text-center text-[15px] font-medium text-brand-foreground transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="whatsapp-button inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[4px] px-4 py-3 text-center text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <WhatsAppIcon />
             {t('whatsapp')}

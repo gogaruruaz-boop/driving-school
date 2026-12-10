@@ -245,10 +245,14 @@
   --brand-hover: color-mix(in oklab, var(--brand) 85%, black);
   --brand-soft: color-mix(in oklab, var(--brand) 7%, var(--background));
   --brand-ring: color-mix(in oklab, var(--brand) 30%, transparent);
+  --whatsapp: #25d366;
+  --whatsapp-hover: #20c35e;
+  --whatsapp-foreground: #0b3020;
+  --whatsapp-link: #116b35;
   --background: #f7f8f3;
   --foreground: #13273d;
   --graphite: var(--foreground);
-  --muted-foreground: #516070;
+  --muted-foreground: #3d5063;
   --subtle-foreground: var(--muted-foreground);
   --surface: #edf0eb;
   --surface-2: #e4e9e4;
@@ -279,6 +283,16 @@
 .site-shell h3 {
   text-wrap: wrap;
 }
+.site-shell .text-xs { font-size: 13px; font-weight: 500; }
+.site-shell .whatsapp-button {
+  background: var(--whatsapp);
+  color: var(--whatsapp-foreground);
+  font-weight: 600;
+}
+.site-shell .whatsapp-button:hover { background: var(--whatsapp-hover); }
+.site-shell .whatsapp-button:focus-visible { outline-color: var(--whatsapp-link); }
+.site-shell a[href^="https://wa.me/"]:not(.whatsapp-button) { color: var(--whatsapp-link); }
+.lesson-chooser legend { color: var(--foreground); font-size: 14px; font-weight: 500; }
 .site-header { background: var(--background); }
 .site-header-inner { height: var(--header-height); }
 .site-wordmark { letter-spacing: -0.035em; }
@@ -286,7 +300,7 @@
 .home-intro { padding-block: 0 26px; }
 .home-hero-grid { display: grid; }
 .hero-poster { position: relative; isolation: isolate; overflow: hidden; padding-block: 27px 28px; }
-.hero-eyebrow { position: relative; z-index: 1; font-size: 12px; color: var(--muted-foreground); }
+.hero-eyebrow { position: relative; z-index: 1; font-size: 14px; font-weight: 600; color: var(--foreground); }
 .site-shell .home-title {
   position: relative;
   z-index: 1;
@@ -302,7 +316,8 @@
   z-index: 1;
   max-width: 23ch;
   margin-top: 18px;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.55;
   color: var(--muted-foreground);
 }
@@ -344,7 +359,7 @@
   font-weight: 650;
   letter-spacing: -0.035em;
 }
-.home-price-unit { margin-left: 5px; font-size: 11px; color: var(--muted-foreground); }
+.home-price-unit { margin-left: 5px; font-size: 13px; font-weight: 500; color: var(--muted-foreground); }
 .hero-actions { display: grid; margin-top: 22px; }
 .hero-primary {
   display: flex;
@@ -354,13 +369,10 @@
   gap: 10px;
   border-radius: var(--radius);
   padding: 12px 16px;
-  background: var(--brand);
-  color: var(--brand-foreground);
   font-size: 14px;
   font-weight: 600;
   text-align: center;
 }
-.hero-primary:hover { background: var(--brand-hover); }
 .home-choose { background: var(--brand-soft); }
 .home-choose .container-page > div:has(> div > h2) { margin-bottom: 0; }
 .choice-segments {

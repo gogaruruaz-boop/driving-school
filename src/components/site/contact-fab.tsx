@@ -10,10 +10,10 @@ export async function ContactFab({ locale, settings }: { locale: Locale; setting
   const wa = settings.contact.whatsapp ? whatsappLink(settings.contact.whatsapp, t('message')) : null;
   if (!wa) return null;
   const base =
-    'grid size-12 place-items-center sm:size-13 rounded-full text-white shadow-lg ring-1 ring-black/5 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none motion-reduce:hover:scale-100';
+    'whatsapp-button grid size-12 place-items-center sm:size-13 rounded-full shadow-lg ring-1 ring-black/5 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none motion-reduce:hover:scale-100';
   return (
     <nav aria-label={t('label')} className="contact-fab fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 print:hidden">
-      <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={t('whatsapp')} title={t('whatsapp')} className={`${base} bg-whatsapp hover:bg-whatsapp-hover`}>
+      <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={t('whatsapp')} title={t('whatsapp')} className={base}>
         <WhatsAppIcon className="size-7" />
       </a>
     </nav>

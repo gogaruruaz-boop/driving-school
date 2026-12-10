@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Section, SectionHeader } from '@/components/site/section';
 import { VehicleMedia } from '@/components/site/vehicle-media';
+import { WhatsAppIcon } from '@/components/site/brand-icons';
 import { ContactBlock, FaqList, ReviewsBlock } from '@/components/site/blocks';
 import { QuickChooser, type ChooserService } from '@/components/site/quick-chooser';
 import { JsonLd, localBusinessJsonLd } from '@/components/site/json-ld';
@@ -98,7 +99,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             )}
             {cityBundle && <p className="mt-3 text-xs text-muted-foreground">{t('refresh.cityBundle', { count: cityBundle.lessons_count, price: formatMoney(cityBundle.price_tetri, locale) })}</p>}
             <div className="hero-actions">
-              {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="hero-primary">{t('refresh.whatsapp')}<ArrowUpRight className="size-4 shrink-0" aria-hidden /></a>}
+              {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="hero-primary whatsapp-button"><WhatsAppIcon />{t('refresh.whatsapp')}</a>}
               <p className="mt-3 text-center text-xs text-muted-foreground">{t('refresh.payment')}</p>
               <Link href="/booking" className="home-text-link mt-1 justify-center">{t('refresh.calendar')}<ArrowUpRight className="size-3.5" aria-hidden /></Link>
             </div>
