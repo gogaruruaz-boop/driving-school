@@ -150,6 +150,8 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
       No database or booking changes.
 
 ## Custom domain — 2026-12-09
+- [x] Add a matching root `favicon.ico` for conventional browser requests, preserving the selected O/road artwork.
+      Local and isolated CI/release checks are tracked in the favicon follow-up PR.
 - [x] Connect `driveschoolpoti.ge` to Production and configure `www.driveschoolpoti.ge` as a 308 redirect to apex.
 - [x] Enable Vercel DNS; both domains have valid configuration and HTTPS certificates. Registrar remains Domenebi.ge.
 - [x] Set `NEXT_PUBLIC_SITE_URL=https://driveschoolpoti.ge` for Production and redeploy the existing production
