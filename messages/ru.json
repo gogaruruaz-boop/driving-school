@@ -341,7 +341,12 @@
     "title": "Свяжитесь с нами",
     "description": "Есть вопрос о занятиях или записи? Свяжитесь с нами или запишитесь онлайн.",
     "locationsTitle": "Места занятий",
-    "instagram": "Instagram"
+    "instagram": "Instagram",
+    "openInMaps": "Открыть в Google Maps",
+    "leaveReview": "Оставить отзыв в Google",
+    "showMap": "Показать карту",
+    "mapNote": "Карта загружается из Google Maps.",
+    "mapTitle": "Учебная площадка на карте"
   },
   "how": {
     "step1": {

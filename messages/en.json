@@ -341,7 +341,12 @@
     "title": "Get in touch",
     "description": "Questions about lessons or your booking? Contact us or book online.",
     "locationsTitle": "Training locations",
-    "instagram": "Instagram"
+    "instagram": "Instagram",
+    "openInMaps": "Open in Google Maps",
+    "leaveReview": "Leave a Google review",
+    "showMap": "Show map",
+    "mapNote": "The map loads from Google Maps.",
+    "mapTitle": "Training ground on the map"
   },
   "how": {
     "step1": {

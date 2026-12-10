@@ -49,6 +49,10 @@ export const settingsSchema = z.object({
       telegram: z.string().default(''),
       address: text.default({ ka: '', en: '', ru: '' }),
       mapUrl: z.string().default(''),
+      /** Iframe HTML or src from Google Maps "Share → Embed a map"; the contacts page shows the map only when set. */
+      mapEmbedUrl: z.string().default(''),
+      /** Google Business Profile "Ask for reviews" link; shown as a button on the contacts page when set. */
+      googleReviewUrl: z.string().default(''),
       workingHours: text.default({ ka: '', en: '', ru: '' }),
     })
     .prefault({}),

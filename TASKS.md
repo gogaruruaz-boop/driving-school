@@ -64,7 +64,11 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Training ground at 195 Guria St; open every day 08:00–20:00 (site, booking engine, structured data);
       a city route is booked as 30 minutes internally for now (public copy does not promise a duration) —
       migration `20261211000000_hours_and_routes.sql`
-- [ ] Google Business Profile (owner is setting it up), Facebook page (none yet)
+- [x] Google Business Profile verified; the contact address, the training-ground "open map" link and JSON-LD
+      `hasMap` open the profile (migration `20261215000000_google_business_profile.sql`); the contacts page has
+      "Open in Google Maps" and, once set in admin settings, "Leave a Google review" and a click-to-load map
+      (`contact.googleReviewUrl`, `contact.mapEmbedUrl` — only Google Maps embed URLs are accepted)
+- [ ] Owner to provide the Google review link and the "Embed a map" code; Facebook page (none yet)
 - [ ] Real instructor profiles (with consent)
 
 ## Site SEO and mobile pricing — 2026-12-09

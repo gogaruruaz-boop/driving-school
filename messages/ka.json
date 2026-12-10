@@ -341,7 +341,12 @@
     "title": "დაგვიკავშირდით",
     "description": "გაქვთ კითხვა გაკვეთილზე ან ჯავშანზე? დაგვიკავშირდით ან დაჯავშნეთ ონლაინ.",
     "locationsTitle": "სასწავლო ადგილები",
-    "instagram": "Instagram"
+    "instagram": "Instagram",
+    "openInMaps": "Google Maps-ზე გახსნა",
+    "leaveReview": "შეფასების დატოვება Google-ზე",
+    "showMap": "რუკის ჩვენება",
+    "mapNote": "რუკა ჩაიტვირთება Google Maps-იდან.",
+    "mapTitle": "სასწავლო მოედანი რუკაზე"
   },
   "how": {
     "step1": {

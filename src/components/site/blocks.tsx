@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { ArrowUpRight, Check, Mail, MapPin, Phone, Star, MessageCircle, Clock } from 'lucide-react';
+import { ArrowUpRight, Check, Mail, MapPin, Navigation, Phone, Star, MessageCircle, Clock } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -13,6 +13,7 @@ import type { PublicInstructor, PublicService } from '@/server/catalog';
 import type { BusinessSettings } from '@/lib/settings-schema';
 import { durationLabel } from '@/lib/units';
 import { instagramHandle, instagramProfileLink } from '@/lib/contact-links';
+import { httpsUrl } from '@/lib/google-maps';
 import { InstagramIcon, WhatsAppIcon } from './brand-icons';
 
 const SERVICE_PATHS: Record<string, string> = { stage1: '/stage-1', stage2: '/stage-2' };
@@ -293,6 +294,34 @@ export function ContactBlock({ settings, locale }: { settings: BusinessSettings;
         </div>
       ))}
     </dl>
+  );
+}
+
+/** Links to the school's Google Business Profile: open it on Google Maps and leave a Google review. */
+export function GoogleProfileLinks({ settings }: { settings: BusinessSettings }) {
+  const t = useTranslations('contacts');
+  const maps = httpsUrl(settings.contact.mapUrl);
+  const review = httpsUrl(settings.contact.googleReviewUrl);
+  if (!maps && !review) return null;
+  return (
+    <div className="flex flex-wrap gap-3">
+      {maps && (
+        <Button asChild variant="outline">
+          <a href={maps} target="_blank" rel="noopener noreferrer">
+            <Navigation aria-hidden />
+            {t('openInMaps')}
+          </a>
+        </Button>
+      )}
+      {review && (
+        <Button asChild variant="outline">
+          <a href={review} target="_blank" rel="noopener noreferrer">
+            <Star aria-hidden />
+            {t('leaveReview')}
+          </a>
+        </Button>
+      )}
+    </div>
   );
 }
 

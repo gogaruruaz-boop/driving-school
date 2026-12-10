@@ -7,6 +7,9 @@ type T3 = { ka: string; en: string; ru: string };
 const t = (ka: string, en: string, ru: string): T3 => ({ ka, en, ru });
 
 /** Confirmed owner settings for a new database; the seed never replaces an existing settings row. */
+/** The school's verified Google Business Profile (training ground, 195 Guria St). */
+export const GOOGLE_PROFILE_URL = 'https://maps.app.goo.gl/5SUGRsFDh9FmeBot5';
+
 export const INITIAL_BUSINESS_SETTINGS = {
   brand: { name: t('Drive School Poti', 'Drive School Poti', 'Drive School Poti') },
   contact: {
@@ -17,7 +20,7 @@ export const INITIAL_BUSINESS_SETTINGS = {
       '195 Guria St, Poti (behind the SOCAR petrol station)',
       'ул. Гурии, 195, Поти (за заправкой SOCAR)',
     ),
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E1%83%92%E1%83%A3%E1%83%A0%E1%83%98%E1%83%98%E1%83%A1%20%E1%83%A5%E1%83%A3%E1%83%A9%E1%83%90%20195%2C%20%E1%83%A4%E1%83%9D%E1%83%97%E1%83%98',
+    mapUrl: GOOGLE_PROFILE_URL,
     workingHours: t('ყოველდღე, 08:00–20:00', 'Every day, 8:00–20:00', 'Ежедневно, 8:00–20:00'),
   },
   social: { instagram: 'https://www.instagram.com/driveschoolpoti/' },
@@ -102,7 +105,7 @@ export const LOCATIONS = [
     capacity: 2,
     name: t('სასწავლო მოედანი', 'Training ground', 'Учебная площадка'),
     address: t('გურიის ქ. 195, ფოთი (სოკარის ბენზინგასამართი სადგურის უკან)', '195 Guria St, Poti (behind the SOCAR petrol station)', 'ул. Гурии, 195, Поти (за заправкой SOCAR)'),
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('გურიის ქუჩა 195, ფოთი'),
+    mapUrl: GOOGLE_PROFILE_URL,
     description: t(
       'დაძვრა, მანევრები, უკუსვლა და პარკირება — საგზაო მოძრაობის გარეშე.',
       'Starting, manoeuvres, reversing and parking — away from traffic.',

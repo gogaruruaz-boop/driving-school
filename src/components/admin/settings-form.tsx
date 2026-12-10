@@ -29,6 +29,8 @@ const SECTIONS: { id: string; fields: FieldSpec[] }[] = [
       { path: 'contact.telegram', type: 'text' },
       { path: 'contact.address', type: 'i18n' },
       { path: 'contact.mapUrl', type: 'text' },
+      { path: 'contact.mapEmbedUrl', type: 'text' },
+      { path: 'contact.googleReviewUrl', type: 'text' },
       { path: 'contact.workingHours', type: 'i18n' },
       { path: 'company.legalName', type: 'text' },
       { path: 'company.registrationNumber', type: 'text' },

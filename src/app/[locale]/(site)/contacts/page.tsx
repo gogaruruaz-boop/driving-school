@@ -3,7 +3,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/seo';
 import type { Locale } from '@/lib/locales';
 import { PageHero, Section, SectionHeader } from '@/components/site/section';
-import { ContactBlock, LocationsList } from '@/components/site/blocks';
+import { ContactBlock, GoogleProfileLinks, LocationsList } from '@/components/site/blocks';
+import { MapEmbed } from '@/components/site/map-embed';
+import { mapEmbedSrc } from '@/lib/google-maps';
 import { getLocations } from '@/server/catalog';
 import { getSettings } from '@/server/settings';
 
@@ -19,11 +21,16 @@ export default async function ContactsPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
   const t = await getTranslations('contacts');
   const [settings, locations] = await Promise.all([getSettings(), getLocations()]);
+  const embed = mapEmbedSrc(settings.contact.mapEmbedUrl);
   return (
     <>
       <PageHero eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
       <Section>
-        <ContactBlock settings={settings} locale={locale} />
+        <div className="grid gap-5">
+          <ContactBlock settings={settings} locale={locale} />
+          <GoogleProfileLinks settings={settings} />
+          {embed && <MapEmbed src={embed} title={t('mapTitle')} showLabel={t('showMap')} note={t('mapNote')} />}
+        </div>
       </Section>
       <Section tone="surface">
         <SectionHeader title={t('locationsTitle')} />

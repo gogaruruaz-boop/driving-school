@@ -834,7 +834,9 @@
           "telegram": "Telegram username",
           "address": "Office address",
           "mapUrl": "Map link",
-          "workingHours": "Working hours (text)"
+          "workingHours": "Working hours (text)",
+          "mapEmbedUrl": "Map embed code (Google Maps)",
+          "googleReviewUrl": "Google review link"
         },
         "company": {
           "legalName": "Legal name",
@@ -925,7 +927,9 @@
         },
         "contact": {
           "mapUrl": "Google Maps or other map link to the office.",
-          "whatsapp": "WhatsApp number with country code, e.g. +995 5XX XX XX XX. The home page chooser opens a chat with a prepared message."
+          "whatsapp": "WhatsApp number with country code, e.g. +995 5XX XX XX XX. The home page chooser opens a chat with a prepared message.",
+          "mapEmbedUrl": "Google Maps → Share → Embed a map → Copy HTML. The contacts page then shows the map.",
+          "googleReviewUrl": "Google Business Profile → Ask for reviews → copy the link. The contacts page then shows a review button."
         },
         "booking": {
           "bufferMinutes": "Added after each lesson for changeover; not shown to customers.",
