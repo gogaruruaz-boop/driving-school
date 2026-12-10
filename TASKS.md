@@ -1,7 +1,7 @@
 # TASKS — implementation checklist
 
 Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented with a known gap (see note) ·
-`[ ]` pending. Last updated: 2026-12-09.
+`[ ]` pending. Last updated: 2026-12-10.
 
 ## Milestone 0 — Project setup
 - [x] Inspect repository (empty skeleton: README + .gitignore)
@@ -115,6 +115,12 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Keep hero text editable through CMS; add a content-only migration and mirror all three languages in seed/catalogs.
 - [x] Verify 320/390/430 px, focus states and text contrast; full CI passed (88 unit/integration + 22 Playwright).
       Vercel preview and mobile/desktop images reviewed. Release is tracked in PR #4 to the configured production branch.
+
+## WhatsApp and supporting text — 2026-12-10
+- [x] Use one green WhatsApp button style for the hero, lesson chooser and floating contact; tint plain WhatsApp links dark green.
+- [x] Increase the hero location caption to 14 px / 600 in ink, strengthen supporting text and use 13 px for small public labels.
+- [x] Local lint/typecheck, 55 unit tests and build pass. Green-button text contrast is 7.26:1; plain green links 6.19:1.
+      Mobile/CI/preview and release verification are tracked in PR #5. No content/database changes.
 
 ## Custom domain — 2026-12-09
 - [x] Connect `driveschoolpoti.ge` to Production and configure `www.driveschoolpoti.ge` as a 308 redirect to apex.
