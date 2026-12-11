@@ -368,7 +368,7 @@
   position: absolute;
   z-index: 0;
   width: 150px;
-  height: 300px;
+  height: calc(100% - 40px);
   right: -36px;
   top: 35px;
   color: var(--brand);
@@ -469,7 +469,7 @@
   .hero-poster { padding-block: 42px; }
   .site-shell .home-title { font-size: 52px; line-height: 1.18; }
   .home-description { font-size: 15px; }
-  .road-curve { width: 210px; height: 400px; right: 3%; top: 20px; }
+  .road-curve { width: 210px; right: 3%; top: 20px; }
   .home-section { padding-block: 52px; }
   .home-section h2 { font-size: 28px; }
   .lesson-row { grid-template-columns: 1fr 2fr; gap: 48px; padding-block: 28px; }
@@ -480,6 +480,6 @@
   .home-hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: center; }
   .hero-poster { padding-block: 32px; }
   .site-shell .home-title { font-size: 60px; }
-  .road-curve { width: 210px; height: 390px; right: -12px; top: 8px; mask-image: none; }
+  .road-curve { width: 210px; height: calc(100% - 32px); right: -12px; top: 8px; mask-image: none; }
   .hero-offer { padding-block: 32px; }
 }
