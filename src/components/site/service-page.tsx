@@ -19,9 +19,10 @@ import { durationLabel } from '@/lib/units';
 export async function ServicePage({ serviceKey, locale }: { serviceKey: string; locale: Locale }) {
   const t = await getTranslations('servicePage');
   const tc = await getTranslations('common');
-  const [settings, services, vehicles, next, packages, faqs] = await Promise.all([getSettings(), getPublicServices(), getPublicVehicles(), nextAvailableForVehicles(), getPackages(), getFaqs()]);
+  const [settings, services, vehicles, next, packages, faqs] = await Promise.all([getSettings(), getPublicServices(), getPublicVehicles(), nextAvailableForVehicles(serviceKey), getPackages(), getFaqs()]);
   const service = services.find((s) => s.key === serviceKey);
   if (!service) notFound();
+  const fromDuration = service.durations.find((duration) => duration.priceTetri === service.fromPriceTetri);
   const own = vehicles.filter((v) => v.serviceIds.includes(service.id));
   const pkgs = packages.filter((p) => p.service_id === service.id);
   const highlights = t.raw(`highlights.${serviceKey}`) as string[];
@@ -35,7 +36,7 @@ export async function ServicePage({ serviceKey, locale }: { serviceKey: string; 
           </Button>
           {service.fromPriceTetri !== null && (
             <p className="text-sm text-muted-foreground">
-              {tc('from')} <span className="font-semibold text-foreground tabular">{formatMoney(service.fromPriceTetri, locale)}</span> / {tc('lesson')}
+              {tc('from')} <span className="font-semibold text-foreground tabular">{formatMoney(service.fromPriceTetri, locale)}</span> / {fromDuration ? durationLabel(service.unit, fromDuration.minutes, tc as never) : tc('lesson')}
             </p>
           )}
         </div>
@@ -90,7 +91,7 @@ export async function ServicePage({ serviceKey, locale }: { serviceKey: string; 
         />
         <div className={vehicleGridClass(own.length)}>
           {own.map((v) => (
-            <VehicleCard key={v.id} vehicle={v} services={services} next={next[v.id] ?? null} locale={locale} />
+            <VehicleCard key={v.id} vehicle={v} services={services} service={service} next={next[v.id] ?? null} locale={locale} />
           ))}
         </div>
       </Section>
@@ -108,7 +109,7 @@ export async function ServicePage({ serviceKey, locale }: { serviceKey: string; 
         <SectionHeader title={t('faqTitle')} />
         <FaqList items={faqs.slice(0, 4)} locale={locale} />
       </Section>
-      <StickyBookingCta locale={locale} fromPriceTetri={service.fromPriceTetri} />
+      <StickyBookingCta locale={locale} fromPriceTetri={service.fromPriceTetri} href={`/booking?service=${service.id}`} />
     </>
   );
 }

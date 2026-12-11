@@ -29,9 +29,11 @@ test('public pages render with a Georgian canonical and hreflang', async ({ page
   await expect(page.getByRole('button', { name: msg('ka', 'common.continue') })).toBeVisible();
 });
 
-test('the mock exam page is gone', async ({ page }) => {
-  const res = await page.goto('/ka/mock-exam');
-  expect(res?.status()).toBe(404);
+test('disabled mock exams and gift certificates are not advertised', async ({ page }) => {
+  for (const path of ['/ka/mock-exam', '/ka/gift-certificates']) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(404);
+  }
 });
 
 test('instructors are assigned by the school, not shown or chosen on the site', async ({ page }) => {

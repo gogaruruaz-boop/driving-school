@@ -4,8 +4,8 @@
     "defaultDescription": "Практические уроки вождения в Поти на механике и автомате: площадка и город. Выберите, что нужно, и напишите нам в WhatsApp или Instagram.",
     "pages": {
       "home": {
-        "title": "Автошкола в Поти — практика вождения и уроки · Avtoskola Poti",
-        "description": "Avtoskola Poti — практические уроки вождения в Поти: площадка и город, механика и автомат. Напишите нам в WhatsApp или Instagram."
+        "title": "Автошкола в Поти — Drive School Poti",
+        "description": "Практические уроки вождения в Поти: площадка и город, механика и автомат. Запись через WhatsApp или онлайн, без регистрации."
       },
       "vehicles": {
         "title": "Учебные автомобили в Поти",
@@ -132,7 +132,8 @@
         "description": "{description}"
       }
     },
-    "ogImageAlt": "Drive School Poti — автошкола в Поти",
+    "ogImageAlt": "POTI Drive School — автошкола в Поти",
+    "siteName": "Drive School Poti",
     "alternateName": "Avtoskola Poti"
   },
   "common": {
@@ -1017,7 +1018,9 @@
       "theoryToo": "Интересует и теория.",
       "theoryOnly": "Интересуют занятия по теории.",
       "footer": "Подскажите, пожалуйста, свободное время.",
-      "price": "Цена: {value}"
+      "price": "Цена: {value}",
+      "total": "Итого: {price}",
+      "arrangeTogether": "Хочу согласовать выбранную практику и время в WhatsApp."
     },
     "payNote": "Оплата наличными или банковским переводом после занятия. Онлайн-оплаты на сайте нет.",
     "title": "Запись на занятие",
@@ -1032,7 +1035,12 @@
     "unavailable": "Недоступно",
     "sumPrice": "Цена",
     "calendarSingleLesson": "В календаре записываются на одно занятие. Остальные маршруты согласуем в WhatsApp.",
-    "paymentNote": "Оплата после занятия"
+    "paymentNote": "Оплата после занятия",
+    "practiceHint": "Можно выбрать площадку, город или оба варианта.",
+    "groundSelection": "1 час — {price}",
+    "routeSelection": "Маршруты: {count} — {price}",
+    "totalLabel": "Итого",
+    "combinedWhatsapp": "Время занятий на площадке и в городе согласуем вместе в WhatsApp."
   },
   "contactFab": {
     "label": "Связаться с нами",

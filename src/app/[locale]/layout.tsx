@@ -27,6 +27,7 @@ export const viewport: Viewport = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   const settings = await getSettings();
   const t = await getTranslations({ locale, namespace: 'meta' });
   const name = t18n(settings.brand.name, locale as Locale);
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     applicationName: name,
     manifest: '/manifest.webmanifest',
     appleWebApp: { capable: true, title: name, statusBarStyle: 'default' },
-    icons: { icon: [{ url: '/icons/icon.svg', type: 'image/svg+xml' }, { url: '/icons/icon-192.png', sizes: '192x192' }], apple: '/icons/apple-touch-icon.png' },
+    icons: { icon: [{ url: '/icons/favicon-96.png', type: 'image/png', sizes: '96x96' }, { url: '/icons/icon.svg', type: 'image/svg+xml' }, { url: '/icons/icon-192.png', type: 'image/png', sizes: '192x192' }], apple: '/icons/apple-touch-icon.png' },
     openGraph: { siteName: name, locale: localeNames[locale as Locale]?.bcp47.replace('-', '_'), type: 'website', images: [{ ...OG_IMAGE, alt: t('ogImageAlt') }] },
     formatDetection: { telephone: false },
   };

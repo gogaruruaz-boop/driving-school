@@ -7,7 +7,7 @@ import type { Locale } from '@/lib/locales';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return pageMetadata(locale, '/manage', 'manage');
+  return pageMetadata(locale, '/manage', 'manage', {}, { noindex: true });
 }
 
 export default async function ManageLookupPage({ params }: { params: Promise<{ locale: Locale }> }) {

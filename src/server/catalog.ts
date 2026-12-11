@@ -302,8 +302,8 @@ export interface NextSlot {
   durationMinutes: number;
 }
 
-export async function nextAvailableForVehicles(): Promise<Record<string, NextSlot | null>> {
-  return memo('vehicles', 60_000, async () => {
+export async function nextAvailableForVehicles(serviceKey?: string): Promise<Record<string, NextSlot | null>> {
+  return memo(serviceKey ? `vehicles:${serviceKey}` : 'vehicles', 60_000, async () => {
     const settings = await getSettings();
     const [vehicles, services] = await Promise.all([getPublicVehicles(), getPublicServices()]);
     const today = toLocalDate(Date.now());
@@ -311,6 +311,7 @@ export async function nextAvailableForVehicles(): Promise<Record<string, NextSlo
     const out: Record<string, NextSlot | null> = {};
     for (const v of vehicles) out[v.id] = null;
     for (const s of services) {
+      if (serviceKey && s.key !== serviceKey) continue;
       if (!s.durations.length) continue;
       const ctx = await loadAvailabilityContext(sql, { serviceId: s.id, fromLocal: today, toLocal: addDays(today, horizon), rules: settings.booking });
       const minutes = Math.min(...s.durations.map((d) => d.minutes));

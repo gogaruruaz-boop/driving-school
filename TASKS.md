@@ -1,7 +1,7 @@
 # TASKS — implementation checklist
 
 Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented with a known gap (see note) ·
-`[ ]` pending. Last updated: 2026-12-10.
+`[ ]` pending. Last updated: 2026-12-11.
 
 ## Milestone 0 — Project setup
 - [x] Inspect repository (empty skeleton: README + .gitignore)
@@ -43,8 +43,8 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 
 ## Launch for Drive School Poti (owner data, December 2026)
 - [x] Home booking panel: gearbox and ground/city choices together; WhatsApp and guest calendar available immediately
-- [x] Owner's data: phone / WhatsApp, Instagram, address in Poti, prices (ground 45 ₾/hour, city 50 ₾/route,
-      4 routes 200 ₾), Škoda Octavia 2009 and Volkswagen Jetta 2015, city meeting point at the MIA Service Agency
+- [x] Owner's data: phone / WhatsApp, Instagram, address in Poti, current prices (ground 45 ₾/hour, city 40 ₾/route,
+      4 routes 160 ₾), Škoda Octavia 2009 and Volkswagen Jetta 2015, city meeting point at the MIA Service Agency
       (address from sa.gov.ge) — migration `20261210000000_poti_launch.sql`
 - [x] Public site in Georgian only (`siteLocales`); /en and /ru links redirect; staff areas keep ka/en/ru
 - [x] One floating WhatsApp button; Instagram remains in the footer and on the contacts page
@@ -74,23 +74,47 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 ## Local search — 2026-12-10
 - [x] Google Search Console: domain property verified through a TXT record in Vercel DNS (owner submits the sitemap)
 - [x] Page titles and descriptions name the city and "driving school" (ავტოსკოლა ფოთში) in all three catalogs;
-      the home title/description and a visible footer line also carry the Latin spelling "Avtoskola Poti"
-- [x] Shared 1200 × 630 link-preview image (`public/og-image.png`, POTI logo + Georgian tagline) on every page;
-      structured data carries the logo
+      a visible footer line and structured alternate names retain "Avtoskola Poti". The home title uses the concise brand name.
+- [x] Shared square 1200 × 1200 link-preview (`public/og-image-poti.png`) keeps the full logo readable without small body copy;
+      structured data carries the logo. The former 1200 × 630 export is retained as an archive.
 - [x] One business name everywhere: Drive School Poti (owner decision); structured data adds `alternateName`
       "Avtoskola Poti"
 - [x] Copy uses the words people search with (research of Georgian forums, auto.ge, Facebook groups): "პრაქტიკა",
       "მართვის მოწმობა (პრავა)", "ავტომატიკა / მექანიკა". Home, ground and city titles say "მართვის პრაქტიკა";
       the home page has a short "მართვის პრაქტიკა ფოთში" section with a Latin-letter Georgian paragraph
 - [x] Three FAQs answering common search questions (automatic gearbox, where lessons happen, price of practice);
-      migration `20261216000000_search_faqs.sql`. **The FAQ prices repeat the price list (45 ₾/hour, 50 ₾/route,
-      4 routes 200 ₾) — edit the FAQ in admin → content when prices change.**
+      migration `20261216000000_search_faqs.sql`. The canonical cost answers are updated by `20261218000000_city_route_price.sql`
+      to 45 ₾/hour, 40 ₾/route and 160 ₾ for four routes. Keep CMS cost answers aligned with future catalogue changes.
 - [x] Technical pass (Lighthouse, mobile): only the Latin subset of Noto Sans is preloaded (Cyrillic and Latin
       Extended still load on demand in staff areas), the contacts list is valid `dl` markup, the `*.vercel.app` copies send
       `X-Robots-Tag: noindex` once the site has its own domain, and structured data carries the city
       (`contact.city`, migration `20261217000000_contact_city.sql`) as `addressLocality` and `areaServed`.
       Local run: performance 97, accessibility 100 (live before: 92 / 93)
 - [ ] Google review link and map embed code from the owner (admin settings → contacts)
+
+## City route prices and combined requests — 2026-12-11
+- [x] Add guarded catalogue migration `20261218000000_city_route_price.sql`, after the published 16–17 December migrations: city 50 → 40 ₾, the four-route offer 200 → 160 ₾; preserve the 45 ₾/hour ground rate, other configured prices and historical booking/payment/purchase amounts.
+- [x] Mirror both prices, all three package descriptions and the actual public cost FAQ in seed data; target only canonical old FAQ answers per locale, preserving owner edits and unrelated FAQs. Historical migrations and unrelated numeric fixtures stay unchanged.
+- [x] Keep service-page vehicle prices, billing units, booking links, sticky CTA and cached next-available time in the selected service context; preserve the general fleet catalogue.
+- [x] Targeted pricing unit tests pass (10); targeted lint passes for changed code/test files.
+- [~] Add actual-SQL integration coverage for idempotence, preserved custom prices/financial history and new 40/160 quotes, plus browser checks for the hero/chooser and service-card context. Isolated database/browser CI is pending.
+- [~] Independent ground/city selection, city counts 1–4 from the catalogue unit price, separate combined amounts and prepared WhatsApp coordination; combined selection hides the single-lesson calendar link. Browser coverage includes 40/80/120/160, combined 85/125/165/205, preserving selections and 320/390 px price bounds; isolated browser CI is pending.
+- [x] Add the shared metadata site name and concise home titles/descriptions in all three catalogues; preserve other Avtoskola Poti metadata.
+
+## Public audit corrections — 2026-12-11
+- [x] Reject invalid locale metadata before translation/locale lookup; use valid LocalBusiness and connected WebSite identities.
+- [x] Add the stable PNG 96 favicon, shared og:site_name and clean brand preview; Google recrawl controls search-result timing.
+- [x] Remove CSS/SVG gradients, image fades and vehicle image backdrops that differ from the surrounding surface.
+- [x] Honour disabled gift certificates and the public review-visibility setting; add noindex to the booking lookup form.
+- [x] Accept typed chooser/contact analytics only with consent; record only contact channel/placement and redact guest-link tokens.
+- [x] Prevent preview builds from migrating or seeding the shared production database; verify the guard without any database connection.
+- [x] Local lint, typecheck, 101 unit tests, all three message catalogues and production build pass. Isolated SQL/E2E and production release are pending; this checkpoint is a local commit, not a deployment.
+- [x] Owner approved release of the selected white/graphite/cobalt palette, 123 Galio for the main headline and FiraGO for body/controls. Original Galio file and source/author/free-commercial catalogue permission are recorded under src/fonts/galio; public fonts are local and the mobile-menu portal receives the same variables. Staff typography is preserved.
+- [x] Replace the cream public background with white, cool grey sections and matching PWA background/theme. Local lint, typecheck, 101 unit tests, 2269 translation keys and production build pass; full SQL/E2E and publication are the release gate.
+- [x] Owner requested a different green: shared WhatsApp button tokens now use #148447 with white labels and #106b3b hover/text links; palette proposals are separate mockups. This visual follow-up is not deployed.
+- [x] Parse the changed CSS and verify text contrast: white/button 4.75:1, white/hover 6.59:1, text link/current background 6.17:1. Hero, chooser and floating contact share the updated class. No new behaviour or database changes in this follow-up.
+- [x] Owner requested slightly softer buttons: shared public button radius is 8 px for standard actions, hero, WhatsApp and grouped choices. The circular floating WhatsApp stays circular; staff controls retain their original styling. Palette/font changes remain previews pending implementation, and this follow-up is local.
+- [x] Targeted ESLint, TypeScript and CSS parsing pass for the radius change. Colour/shape source notes and the recommendation mockup are saved in the workspace `outputs/color-research`.
 
 ## Site SEO and mobile pricing — 2026-12-09
 - [x] Use one public URL resolver for canonical/hreflang, Open Graph, metadataBase, JSON-LD and server links;

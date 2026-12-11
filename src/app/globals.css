@@ -33,8 +33,8 @@
   --info-soft: #e9f0fb;
 
   /* Messenger buttons (icon contrast >= 3:1 against the white glyph) */
-  --whatsapp: #1f9d55;
-  --whatsapp-hover: #178a49;
+  --whatsapp: #148447;
+  --whatsapp-hover: #106b3b;
   --instagram: #c13584;
   --instagram-hover: #a82c72;
 
@@ -212,7 +212,7 @@
     margin: 0 0 1.5rem;
   }
   .stripes {
-    background-image: repeating-linear-gradient(-45deg, transparent 0 6px, rgb(0 0 0 / 0.06) 6px 12px);
+    background-color: var(--surface-2);
   }
   .tabular {
     font-variant-numeric: tabular-nums;
@@ -237,28 +237,29 @@
   }
 }
 
-/* Owner-approved road identity, scoped to public pages and the mobile-menu portal.
-   Manrope handles Latin/numerals; Noto Sans Georgian handles Georgian glyphs. */
+/* Owner-approved white/graphite/cobalt identity, scoped to public pages and the mobile-menu portal.
+   Galio is reserved for the hero; FiraGO handles body copy, controls and numerals. */
 .site-shell {
-  --font-sans: var(--font-manrope), var(--font-noto-georgian), ui-sans-serif, system-ui, sans-serif;
-  --brand: #124bca;
+  --font-sans: var(--font-public-body), ui-sans-serif, system-ui, sans-serif;
+  --brand: #2355d8;
   --landmark-red: #ce3830;
   --brand-hover: color-mix(in oklab, var(--brand) 85%, black);
   --brand-soft: color-mix(in oklab, var(--brand) 7%, var(--background));
   --brand-ring: color-mix(in oklab, var(--brand) 30%, transparent);
-  --whatsapp: #25d366;
-  --whatsapp-hover: #20c35e;
-  --whatsapp-foreground: #0b3020;
-  --whatsapp-link: #116b35;
-  --background: #f7f8f3;
-  --foreground: #13273d;
+  --whatsapp: #148447;
+  --whatsapp-hover: #106b3b;
+  --whatsapp-foreground: #ffffff;
+  --whatsapp-link: #106b3b;
+  --button-radius: 8px;
+  --background: #ffffff;
+  --foreground: #20262e;
   --graphite: var(--foreground);
-  --muted-foreground: #3d5063;
+  --muted-foreground: #4b5664;
   --subtle-foreground: var(--muted-foreground);
-  --surface: #edf0eb;
-  --surface-2: #e4e9e4;
-  --border: #cfd9df;
-  --border-strong: #b5c3cd;
+  --surface: #f1f4f8;
+  --surface-2: #e6ebf1;
+  --border: #d5dce5;
+  --border-strong: #acb8c6;
   --input: var(--border-strong);
   --header-height: 60px;
   --radius-sm: 3px;
@@ -322,6 +323,8 @@
   font-weight: 600;
 }
 .site-shell .whatsapp-button:hover { background: var(--whatsapp-hover); }
+.site-shell .ui-button:not(.rounded-full),
+.site-shell .whatsapp-button:not(.rounded-full) { border-radius: var(--button-radius); }
 .site-shell .whatsapp-button:focus-visible { outline-color: var(--whatsapp-link); }
 .site-shell a[href^="https://wa.me/"]:not(.whatsapp-button) { color: var(--whatsapp-link); }
 .lesson-chooser legend { color: var(--foreground); font-size: 14px; font-weight: 500; }
@@ -340,6 +343,7 @@
 .hero-poster { position: relative; isolation: isolate; overflow: hidden; padding-block: 27px 28px; }
 .hero-eyebrow { position: relative; z-index: 1; font-size: 14px; font-weight: 600; color: var(--foreground); }
 .site-shell .home-title {
+  font-family: var(--font-public-display), var(--font-public-body), sans-serif;
   position: relative;
   z-index: 1;
   max-width: min(72%, 7em);
@@ -368,7 +372,6 @@
   top: 35px;
   color: var(--brand);
   pointer-events: none;
-  mask-image: linear-gradient(to right, transparent, black 38%);
 }
 .poti-route-road { stroke: currentColor; stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; }
 .poti-route-marking { stroke: var(--background); stroke-width: 5; stroke-dasharray: 20 22; stroke-linecap: round; stroke-linejoin: round; }
@@ -400,18 +403,18 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border-radius: var(--radius);
+  border-radius: var(--button-radius);
   padding: 12px 16px;
   font-size: 14px;
   font-weight: 600;
   text-align: center;
 }
-.home-choose { background: var(--brand-soft); }
+.home-choose { background: var(--surface); }
 .home-choose .container-page > div:has(> div > h2) { margin-bottom: 0; }
 .choice-segments {
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border-radius: var(--button-radius);
 }
 .choice-segments > button + button { border-left: 1px solid var(--border-strong); }
 .choice-segments > button:focus-visible {

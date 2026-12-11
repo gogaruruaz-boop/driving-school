@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { priceLesson, type PromotionRule, type PromoCodeRule } from '@/server/pricing/engine';
 import { localToUtc } from '@/lib/time';
+import { DURATIONS, FAQS, PACKAGES } from '../../scripts/seed-data';
 
 const lesson = { basePriceTetri: 6000, serviceId: 's2', transmission: 'automatic', start: localToUtc('2030-01-08', '11:00') };
 const base = { now: localToUtc('2030-01-01', '10:00'), completedLessons: 0, promotions: [] as PromotionRule[], promo: null as PromoCodeRule | null };
@@ -13,6 +14,25 @@ const code = (o: Partial<PromoCodeRule>): PromoCodeRule => ({
 });
 
 describe('pricing engine', () => {
+  it('quotes the approved 40 GEL city route and 160 GEL four-route offer while keeping the ground at 45 GEL', () => {
+    const city = DURATIONS.stage2[0];
+    const ground = DURATIONS.stage1[0];
+    const bundle = PACKAGES.find((item) => item.slug === 'city-four-routes')!;
+    expect(priceLesson({ ...lesson, serviceId: 'stage2', basePriceTetri: city.price }, base).total).toBe(4000);
+    expect(priceLesson({ ...lesson, serviceId: 'stage1', basePriceTetri: ground.price }, base).total).toBe(4500);
+    expect(bundle.service).toBe('stage2');
+    expect(bundle.lessons).toBe(4);
+    expect(bundle.price).toBe(16000);
+    expect(bundle.price).toBe(city.price * bundle.lessons);
+    for (const description of Object.values(bundle.description)) expect(description).toContain('160 ₾');
+    const priceFaq = FAQS.find(([question]) => question.ka === 'რა ღირს მართვის პრაქტიკა?');
+    expect(priceFaq, 'the public cost FAQ must quote the same catalogue rates').toBeDefined();
+    for (const answer of Object.values(priceFaq![1])) {
+      for (const price of [ground.price, city.price, bundle.price]) expect(answer).toContain(`${price / 100} ₾`);
+      expect(answer).not.toMatch(/\b(?:50|200) ₾/);
+    }
+  });
+
   it('returns the base price without discounts', () => {
     const p = priceLesson(lesson, base);
     expect(p.total).toBe(6000);

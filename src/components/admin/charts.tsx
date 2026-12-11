@@ -37,17 +37,11 @@ export function RevenueTrendChart({ data, label, empty }: { data: { day: string;
     <div className="h-56 w-full" role="img" aria-label={label}>
       <ResponsiveContainer>
         <AreaChart data={data} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
-          <defs>
-            <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor={SERIES_1} stopOpacity={0.18} />
-              <stop offset="1" stopColor={SERIES_1} stopOpacity={0} />
-            </linearGradient>
-          </defs>
           <CartesianGrid stroke={GRID} vertical={false} />
           <XAxis dataKey="label" tick={tick} tickLine={false} axisLine={false} minTickGap={24} />
           <YAxis tick={tick} tickLine={false} axisLine={false} tickFormatter={(v) => `${gel(v)}`} width={44} />
           <Tooltip cursor={{ stroke: AXIS, strokeDasharray: '3 3' }} content={<TooltipBox format={(v) => `${gel(v)} ₾`} />} />
-          <Area type="monotone" dataKey="revenue" name={label} stroke={SERIES_1} strokeWidth={2} fill="url(#revFill)" activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }} />
+          <Area type="monotone" dataKey="revenue" name={label} stroke={SERIES_1} strokeWidth={2} fill={SERIES_1} fillOpacity={0.14} activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }} />
         </AreaChart>
       </ResponsiveContainer>
     </div>
