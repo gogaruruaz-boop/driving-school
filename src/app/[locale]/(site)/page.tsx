@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -17,7 +18,7 @@ import { t18n } from '@/lib/i18n-text';
 import { formatMoney } from '@/lib/money';
 import { durationLabel } from '@/lib/units';
 import { whatsappLink } from '@/lib/contact-links';
-import type { Locale } from '@/lib/locales';
+import { isLocale, type Locale } from '@/lib/locales';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,6 +46,7 @@ function lowestDuration(service: PublicService) {
 
 export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations('home');
   const tc = await getTranslations('common');

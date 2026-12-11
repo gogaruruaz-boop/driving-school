@@ -1,5 +1,6 @@
 import { NextIntlClientProvider } from 'next-intl';
 import localFont from 'next/font/local';
+import { notFound } from 'next/navigation';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { SiteHeader } from '@/components/site/header';
 import { SiteFooter } from '@/components/site/footer';
@@ -13,7 +14,7 @@ import { isPreviewMode } from '@/server/content';
 import { PreviewBanner } from '@/components/site/preview-banner';
 import { t18n } from '@/lib/i18n-text';
 import { pick } from '@/lib/pick';
-import type { Locale } from '@/lib/locales';
+import { isLocale, type Locale } from '@/lib/locales';
 import { CLIENT_NAMESPACES } from '@/lib/site';
 
 const publicFont = localFont({
@@ -36,6 +37,7 @@ const displayFont = localFont({
 
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = (await params) as { locale: Locale };
+  if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const [settings, messages, preview] = await Promise.all([getSettings(), getMessages(), isPreviewMode()]);
   const logoUrl = settings.brand.logoMediaId ? `/api/media/${settings.brand.logoMediaId}` : null;

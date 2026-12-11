@@ -102,6 +102,8 @@ Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented 
 - [x] Add the shared metadata site name and concise home titles/descriptions in all three catalogues; preserve other Avtoskola Poti metadata.
 
 ## Public audit corrections — 2026-12-11
+- [x] Main release PR #11: production 362c233, Vercel READY; 135 unit/integration and 27 browser tests passed, plus live 40/160 prices, combined 205 quote, typography, both cars, responsive bounds and HTTP/SEO checks. Final log inspection found a missing-file render path that still formatted an invalid locale despite metadata/layout guards; add early public-layout/home-render rejection as a separate follow-up.
+- [x] Follow-up rejects invalid locales before public-layout/home rendering, with a regression asserting no translation work happens. Local 102 unit tests and TypeScript pass; final CI/production log check is the release gate.
 - [x] Reject invalid locale metadata before translation/locale lookup; use valid LocalBusiness and connected WebSite identities.
 - [x] Add the stable PNG 96 favicon, shared og:site_name and clean brand preview; Google recrawl controls search-result timing.
 - [x] Remove CSS/SVG gradients, image fades and vehicle image backdrops that differ from the surrounding surface.
