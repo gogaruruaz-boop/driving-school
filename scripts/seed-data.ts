@@ -22,6 +22,7 @@ export const INITIAL_BUSINESS_SETTINGS = {
     ),
     city: t('ფოთი', 'Poti', 'Поти'),
     mapUrl: GOOGLE_PROFILE_URL,
+    googleReviewUrl: 'https://g.page/r/CWtfR0Fo80UUEAI/review',
     workingHours: t('ყოველდღე, 08:00–20:00', 'Every day, 8:00–20:00', 'Ежедневно, 8:00–20:00'),
   },
   social: { instagram: 'https://www.instagram.com/driveschoolpoti/' },
@@ -57,14 +58,14 @@ export const SERVICES = [
     unit: 'route',
     name: t('ქალაქი', 'City', 'Город'),
     short: t(
-      'მართვა ქალაქში მარშრუტების მიხედვით — სულ 4 მარშრუტი.',
-      'City driving by routes — 4 routes in total.',
-      'Вождение в городе по маршрутам — всего 4 маршрута.',
+      "მართვის პრაქტიკა ფოთში — აირჩიეთ 1–4 მარშრუტი.",
+      "Driving practice in Poti — choose 1–4 routes.",
+      "Практика вождения в Поти — выберите 1–4 маршрута.",
     ),
     description: t(
-      'ქალაქში მართავთ ინსტრუქტორთან ერთად რეალურ საგზაო მოძრაობაში. გაკვეთილები ითვლება არა საათებით, არამედ მარშრუტებით: ერთი მარშრუტი — ერთი გაკვეთილი, სულ საჭიროა 4 მარშრუტის გავლა.',
-      'You drive in real traffic with your instructor. Lessons are counted in routes, not hours: one route is one lesson, and you complete 4 routes in total.',
-      'Вы ездите с инструктором в реальном городском движении. Занятия считаются не часами, а маршрутами: один маршрут — одно занятие, всего нужно пройти 4 маршрута.',
+      "ქალაქში მართავთ ინსტრუქტორთან ერთად რეალურ საგზაო მოძრაობაში. ერთი მარშრუტი — ერთი გაკვეთილი; შეგიძლიათ აირჩიოთ 1–4 მარშრუტი. რამდენიმე მარშრუტისა და მოედნის ქალაქთან ერთად დაგეგმვისთვის მოგვწერეთ WhatsApp-ზე.",
+      "Drive in real city traffic with your instructor. One route is one lesson; choose 1–4 routes. To arrange several routes or combine the training ground with city practice, message us through WhatsApp.",
+      "Вы ездите с инструктором в реальном городском движении. Один маршрут — одно занятие; можно выбрать 1–4 маршрута. Несколько маршрутов или площадку вместе с городом согласуйте через WhatsApp.",
     ),
   },
   {
@@ -340,9 +341,9 @@ export const FAQS: [T3, T3][] = [
   [
     t('რა განსხვავებაა მოედანსა და ქალაქს შორის?', 'What is the difference between the training ground and the city?', 'Чем отличаются площадка и город?'),
     t(
-      'მოედანზე ვარჯიში ტარდება დახურულ სასწავლო მოედანზე: საბაზისო უნარები, მანევრები და პარკირება, გადახდა საათობრივია. ქალაქში მართავთ რეალურ საგზაო მოძრაობაში მარშრუტების მიხედვით — სულ 4 მარშრუტი. ქალაქის გაკვეთილზე ვხვდებით მომსახურების სააგენტოსთან (ჭავჭავაძის ქ. 146).',
-      'The training ground is a closed course for core skills, manoeuvres and parking, paid by the hour. In the city you drive in real traffic by routes — 4 routes in total. City lessons start at the Service Agency (146 Chavchavadze St).',
-      'Площадка — это закрытая учебная площадка: базовые навыки, манёвры и парковка, оплата почасовая. В городе вы ездите в реальном движении по маршрутам — всего 4 маршрута. На занятия в городе встречаемся у Агентства услуг (ул. Чавчавадзе, 146).',
+      "მოედანზე ვარჯიში ტარდება დახურულ სასწავლო მოედანზე: საბაზისო უნარები, მანევრები და პარკირება, გადახდა საათობრივია. ქალაქში მართავთ რეალურ საგზაო მოძრაობაში მარშრუტების მიხედვით — შეგიძლიათ აირჩიოთ 1–4 მარშრუტი. ქალაქის გაკვეთილზე ვხვდებით მომსახურების სააგენტოსთან (ჭავჭავაძის ქ. 146).",
+      "The training ground is a closed course for core skills, manoeuvres and parking, paid by the hour. In the city you drive in real traffic by route — choose 1–4 routes. City lessons start at the Service Agency (146 Chavchavadze St).",
+      "Площадка — это закрытая учебная площадка: базовые навыки, манёвры и парковка, оплата почасовая. В городе вы ездите в реальном движении по маршрутам — можно выбрать 1–4 маршрута. На занятия в городе встречаемся у Агентства услуг (ул. Чавчавадзе, 146).",
     ),
   ],
   [
@@ -516,8 +517,8 @@ export const CONTENT: Record<string, T3> = {
     'Механика и автомат. Площадка и город.',
   ),
   'about.body': t(
-    'Drive School Poti — ავტოსკოლა ფოთში. ვატარებთ პრაქტიკულ მართვის გაკვეთილებს მექანიკურ და ავტომატურ მანქანებზე: სასწავლო მოედანზე — საათობრივად, ქალაქში — მარშრუტებით.\n\nმოგვწერეთ WhatsApp-ზე ან Instagram-ზე და შევარჩევთ თქვენთვის მოსახერხებელ დროს.',
-    'Drive School Poti is a driving school in Poti. We teach practical driving on manual and automatic cars: on the training ground by the hour and in the city by route.\n\nMessage us on WhatsApp or Instagram and we will find a time that suits you.',
-    'Drive School Poti — автошкола в Поти. Мы проводим практические уроки вождения на механике и автомате: на учебной площадке — по часам, в городе — по маршрутам.\n\nНапишите нам в WhatsApp или Instagram, и мы подберём удобное время.',
+      "Drive School Poti — ავტოსკოლა ფოთში. ვატარებთ პრაქტიკულ მართვის გაკვეთილებს მექანიკურ და ავტომატურ მანქანებზე: სასწავლო მოედანზე — საათობრივად, ქალაქში — მარშრუტებით.\n\nმოგვწერეთ WhatsApp-ზე, დაგვირეკეთ ან აირჩიეთ დრო კალენდარში. Instagram-ზე შეგიძლიათ ნახოთ ჩვენი გვერდი.",
+      "Drive School Poti is a driving school in Poti. We teach practical driving on manual and automatic cars: on the training ground by the hour and in the city by route.\n\nMessage us through WhatsApp, call us or pick a time in the calendar. You can also visit our Instagram profile.",
+      "Drive School Poti — автошкола в Поти. Мы проводим практические уроки вождения на механике и автомате: на учебной площадке — по часам, в городе — по маршрутам.\n\nНапишите в WhatsApp, позвоните или выберите время в календаре. В Instagram можно посмотреть наш профиль.",
   ),
 };

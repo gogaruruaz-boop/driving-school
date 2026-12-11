@@ -1,5 +1,10 @@
 # TASKS — implementation checklist
 
+## Local SEO follow-up — 11 December 2026
+- [x] Owner-authorized content and SEO follow-up: service H1/details, 1–4 city copy, confirmed-fact About page, one Poti route guide linked in sitemap/home/footer, visible breadcrumbs/schema and exact public noindex-form crawl exceptions. Guarded migration 19 mirrors seed and preserves owner edits. Lint/types/i18n/build, 139 unit/integration tests and responsive preview at 320/390/1440 px verified. Release is gated on the complete CI suite.
+- [x] Google read/write review links use the verified school profile and official owner-provided review dialog URL. Consent-based contact analytics has an aggregate 30-day admin marketing report; migration-preservation/report integration and public guide E2E tests pass. Existing contacts E2E selector updated for the renamed read-reviews button.
+- [ ] Owner photos/approved biographies, genuine pupil reviews and real local partnerships remain ongoing. No photos fabricated, messages sent, external directory accounts created or advertising purchased. Ready-to-use review/profile drafts and monitoring instructions: `docs/LOCAL_SEO.md`.
+
 Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented with a known gap (see note) ·
 `[ ]` pending. Last updated: 2026-12-11.
 
