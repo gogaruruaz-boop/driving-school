@@ -11,6 +11,8 @@ The public site uses original code-native vectors. No map tiles, map screenshot,
 
 Only the geographic route contour is referenced. It is simplified and rotated 90 degrees for the vertical composition, with one shared start/end segment. This decorative line is hidden from assistive technology and is not a navigation map, a current route guarantee or a claim of affiliation with the Agency. It does not change the school's four-route lesson offer.
 
+Owner feedback, 11 December 2026: remove near-duplicate points and tiny zigzags from this approximate contour; reduce the road stroke from 44 to 24 SVG units, the centre marking from 5 to 3, and use butt caps/bevel joins to avoid oversized rounded blobs. The overall contour and decorative limitations stay the same.
+
 ## Background
 
 `roadscape.tsx` draws abstract road markings at low opacity. These curves are decorative and do not represent official exam routes or named streets. They do not intercept pointer events, animate, or load external assets.
