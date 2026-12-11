@@ -8,6 +8,7 @@ import { MapEmbed } from '@/components/site/map-embed';
 import { mapEmbedSrc } from '@/lib/google-maps';
 import { getLocations } from '@/server/catalog';
 import { getSettings } from '@/server/settings';
+import { Breadcrumbs } from '@/components/site/breadcrumbs';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,11 +25,13 @@ export default async function ContactsPage({ params }: { params: Promise<{ local
   const embed = mapEmbedSrc(settings.contact.mapEmbedUrl);
   return (
     <>
+      <Breadcrumbs locale={locale} path="/contacts" title={t('title')} />
       <PageHero eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
       <Section>
         <div className="grid gap-5">
           <ContactBlock settings={settings} locale={locale} />
           <GoogleProfileLinks settings={settings} />
+          {settings.contact.googleReviewUrl && <p className="text-sm leading-relaxed text-muted-foreground">{t('reviewNote')}</p>}
           {embed && <MapEmbed src={embed} title={t('mapTitle')} showLabel={t('showMap')} note={t('mapNote')} />}
         </div>
       </Section>

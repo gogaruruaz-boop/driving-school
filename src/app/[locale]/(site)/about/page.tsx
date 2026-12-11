@@ -4,7 +4,10 @@ import { pageMetadata } from '@/lib/seo';
 import type { Locale } from '@/lib/locales';
 import { PageHero, Section } from '@/components/site/section';
 import { Markdown } from '@/components/site/markdown';
-import { HowItWorks } from '@/components/site/blocks';
+import { GoogleProfileLinks, HowItWorks } from '@/components/site/blocks';
+import { Breadcrumbs } from '@/components/site/breadcrumbs';
+import { Link } from '@/i18n/navigation';
+import { getSettings } from '@/server/settings';
 import { getContent, getPublicVehicles, getShowcaseInstructors } from '@/server/catalog';
 import { t18n } from '@/lib/i18n-text';
 import { isPreviewMode } from '@/server/content';
@@ -20,9 +23,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('about');
-  const [content, vehicles, instructors] = await Promise.all([isPreviewMode().then((pv) => getContent(['about.body'], pv)), getPublicVehicles(), getShowcaseInstructors()]);
+  const [content, vehicles, instructors, settings] = await Promise.all([isPreviewMode().then((pv) => getContent(['about.body'], pv)), getPublicVehicles(), getShowcaseInstructors(), getSettings()]);
   return (
     <>
+      <Breadcrumbs locale={locale} path="/about" title={t('eyebrow')} />
       <PageHero eyebrow={t('eyebrow')} title={t('title')} />
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
@@ -37,6 +41,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </Section>
       <Section tone="surface">
+        <div className="grid gap-10 lg:grid-cols-3">
+          {['approach', 'choice', 'payment'].map((key) => <div key={key}><h2 className="text-2xl font-semibold">{t(`${key}Title`)}</h2><p className="mt-4 text-base leading-relaxed text-muted-foreground">{t(`${key}Text`)}</p></div>)}
+        </div>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2"><Link href="/vehicles" className="inline-flex min-h-11 items-center underline underline-offset-4">{t('vehiclesLink')}</Link><Link href="/contacts" className="inline-flex min-h-11 items-center underline underline-offset-4">{t('contactsLink')}</Link></div>
+        <div className="mt-6"><GoogleProfileLinks settings={settings} /></div>
+      </Section>
+      <Section>
         <h2 className="mb-8 text-2xl font-semibold">{t('howTitle')}</h2>
         <HowItWorks />
       </Section>

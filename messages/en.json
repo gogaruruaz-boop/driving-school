@@ -130,6 +130,10 @@
       "offer": {
         "title": "{title}",
         "description": "{description}"
+      },
+      "routes": {
+        "title": "Poti driving routes — practice guide",
+        "description": "Driving practice in Poti: choose 1–4 routes, see prices, meeting points and manual or automatic cars. Arrange practice through WhatsApp or the calendar."
       }
     },
     "ogImageAlt": "POTI Drive School — driving school in Poti",
@@ -221,7 +225,8 @@
     "privacy": "Privacy policy",
     "cancellation": "Cancellation policy",
     "lessons": "Lessons",
-    "enroll": "Book a lesson"
+    "enroll": "Book a lesson",
+    "routes": "Poti routes"
   },
   "footer": {
     "tagline": "Practical driving lessons in Poti — on the training ground and in the city, manual and automatic.",
@@ -350,7 +355,9 @@
     "leaveReview": "Leave a Google review",
     "showMap": "Show map",
     "mapNote": "The map loads from Google Maps.",
-    "mapTitle": "Training ground on the map"
+    "mapTitle": "Training ground on the map",
+    "readReviews": "Read reviews on Google",
+    "reviewNote": "Practised with us? Share your experience on Google."
   },
   "how": {
     "step1": {
@@ -579,7 +586,25 @@
     "locationLabel": "Location",
     "vehiclesTitle": "Available cars",
     "packagesTitle": "Packages for this lesson type",
-    "faqTitle": "Questions"
+    "faqTitle": "Questions",
+    "titles": {
+      "stage1": "Driving practice on the training ground in Poti",
+      "stage2": "City driving practice in Poti"
+    },
+    "details": {
+      "firstTitle": "What happens during the lesson",
+      "stage1": "On the closed course, practise core skills with an instructor: starting and stopping, steering, reversing and parking. Tell your instructor what you can already do and what you want to practise further.",
+      "stage2": "Practise in real traffic: junctions, roundabouts, lane changes and road position. One route is one lesson; choose 1–4 routes. Agree times for several routes through WhatsApp.",
+      "carTitle": "Choose your car",
+      "carText": "Choose manual or automatic. Available cars and times for this lesson appear below. The school assigns your instructor.",
+      "meetingTitle": "Where we meet",
+      "combinedTitle": "Training ground and city together",
+      "combinedText": "You can arrange both types of practice. Select the training ground and city on the homepage, choose the number of routes and send your selection through WhatsApp. The calendar books one lesson.",
+      "choose": "Choose your practice",
+      "guide": "Guide to practising Poti routes",
+      "changeTitle": "Booking and changes",
+      "changeText": "Pick a time for one lesson in the calendar or contact us. Keep the booking management link you receive: it shows the current cancellation and rescheduling conditions. Pay after the lesson in cash or by bank transfer."
+    }
   },
   "pricing": {
     "eyebrow": "Prices",
@@ -602,12 +627,20 @@
   },
   "about": {
     "eyebrow": "About us",
-    "title": "Practical lessons — nothing else",
+    "title": "Drive School Poti — practical driving in Poti",
     "vehicles": "Cars in the fleet",
     "instructors": "Instructors",
     "transmissions": "Transmissions",
     "transmissionsValue": "Manual and automatic",
-    "howTitle": "How to sign up"
+    "howTitle": "How to sign up",
+    "approachTitle": "What we teach",
+    "approachText": "Our focus is practical driving: core skills and manoeuvres on a training ground, and practice in real city traffic. You work with an instructor assigned by the school.",
+    "choiceTitle": "Choose the practice you need",
+    "choiceText": "Start on the training ground, choose city driving or arrange both. Select 1–4 city routes. Manual and automatic cars are available; see our fleet below.",
+    "paymentTitle": "Book directly",
+    "paymentText": "Book without an account through WhatsApp, by phone or in the calendar. Several routes and combined practice are arranged through WhatsApp. Pay after your lesson.",
+    "vehiclesLink": "See our cars",
+    "contactsLink": "Addresses and contact details"
   },
   "faqPage": {
     "eyebrow": "FAQ",
@@ -1048,5 +1081,41 @@
     "instagram": "Message us on Instagram",
     "message": "Hello! I am interested in driving lessons. (from the website)"
   },
-  "auth": {}
+  "auth": {},
+  "routeGuide": {
+    "eyebrow": "Practice in Poti",
+    "title": "Poti routes — plan your driving practice",
+    "description": "One route or several? Where to meet, which gearbox to choose and how to combine city and training-ground practice.",
+    "introTitle": "Who city practice is for",
+    "intro": "City lessons let you work through real traffic situations in Poti with an instructor, including when preparing for a practical exam. If starting, steering or parking still feels difficult, consider training-ground practice as well.",
+    "choiceTitle": "Choose one to four routes",
+    "choice": "One route is one lesson. You do not have to take all four: choose 1, 2, 3 or 4. Agree preferred routes and times through WhatsApp. The calendar books a single lesson.",
+    "routes": "{count, plural, one {# route} other {# routes}}",
+    "priceTitle": "City practice prices",
+    "groundPrice": "Training ground: {price} / 1 hour. When you choose both types of practice, their prices are added together.",
+    "meetingTitle": "Meeting point",
+    "meeting": "City lessons meet at the location below. The training ground has a different address; both addresses appear on the contacts page.",
+    "prepareTitle": "What to agree before your lesson",
+    "prepare": [
+      "Manual or automatic: see available cars on the fleet page.",
+      "How many routes you want and what you want to practise.",
+      "Whether you want training-ground practice as well.",
+      "Confirm the meeting time and place when booking."
+    ],
+    "practiceTitle": "What to focus on",
+    "practice": "Work with your instructor on observation, junctions and roundabouts, lane changes and road position. Aim to understand traffic situations and practise driving, rather than only memorising turns.",
+    "sourceTitle": "Official routes",
+    "source": "Check current official route diagrams on the Service Agency website. Find the B/BE routes and Poti pages in the list linked below. Agency index checked on {date}.",
+    "sourceLink": "Official route source",
+    "disclaimer": "Drive School Poti provides training. State examination registration and delivery are handled by the Service Agency. The blue outline on this site is decorative, not a navigation map.",
+    "cta": "Choose your practice",
+    "cityLink": "About city lessons",
+    "groundLink": "About training-ground lessons",
+    "metaTitle": "Poti driving routes — practice guide",
+    "metaDescription": "Driving practice in Poti: choose 1–4 routes, see prices, meeting points and manual or automatic cars. Arrange practice through WhatsApp or the calendar."
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home"
+  }
 }

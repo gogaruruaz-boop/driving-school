@@ -7,7 +7,7 @@ import { Section, SectionHeader } from '@/components/site/section';
 import { VehicleMedia } from '@/components/site/vehicle-media';
 import { WhatsAppIcon } from '@/components/site/brand-icons';
 import { PotiRoute } from '@/components/site/poti-route';
-import { ContactBlock, FaqList, ReviewsBlock } from '@/components/site/blocks';
+import { ContactBlock, FaqList, GoogleProfileLinks, ReviewsBlock } from '@/components/site/blocks';
 import { QuickChooser, type ChooserService } from '@/components/site/quick-chooser';
 import { JsonLd, localBusinessJsonLd, webSiteJsonLd } from '@/components/site/json-ld';
 import { getContent, getFaqs, getBusinessHours, getPackages, getPublicServices, getPublicVehicles, getLocations, getPublishedReviews, type PublicService } from '@/server/catalog';
@@ -49,6 +49,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations('home');
+  const tg = await getTranslations('routeGuide');
   const tc = await getTranslations('common');
   const tt = await getTranslations('transmission');
   const tl = await getTranslations('locations');
@@ -195,13 +196,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           <div className="grid max-w-2xl gap-3 text-[15px] leading-relaxed text-muted-foreground">
             <p>{t('seo.text', { name: brandName })}</p>
             <p lang="ka-Latn">{t('seo.latin', { name: brandName })}</p>
+            <Link href="/poti-routes" className="inline-flex min-h-11 items-center font-medium text-foreground underline underline-offset-4">{tg('title')}</Link>
           </div>
         </div>
       </Section>
       <Section id="contact" className="home-section scroll-mt-2">
         <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <SectionHeader title={t('refresh.contactTitle')} className="mb-0" />
-          <ContactBlock settings={settings} locale={locale} />
+          <div className="grid gap-5"><ContactBlock settings={settings} locale={locale} /><GoogleProfileLinks settings={settings} /></div>
         </div>
       </Section>
     </div>

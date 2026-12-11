@@ -15,6 +15,8 @@ import { formatMoney } from '@/lib/money';
 import { t18n } from '@/lib/i18n-text';
 import type { Locale } from '@/lib/locales';
 import { durationLabel } from '@/lib/units';
+import { Breadcrumbs } from './breadcrumbs';
+import { ServiceDetails } from './service-details';
 
 export async function ServicePage({ serviceKey, locale }: { serviceKey: string; locale: Locale }) {
   const t = await getTranslations('servicePage');
@@ -28,8 +30,9 @@ export async function ServicePage({ serviceKey, locale }: { serviceKey: string; 
   const highlights = t.raw(`highlights.${serviceKey}`) as string[];
   return (
     <>
+      <Breadcrumbs locale={locale} path={`/${service.slug}`} title={t18n(service.name, locale)} />
       <JsonLd data={{ '@context': 'https://schema.org', ...serviceJsonLd(service, locale, settings) }} />
-      <PageHero eyebrow={service.locationKind === 'closed_course' ? t('closedCourse') : t('city')} title={t18n(service.name, locale)} description={t18n(service.shortDescription, locale)}>
+      <PageHero eyebrow={service.locationKind === 'closed_course' ? t('closedCourse') : t('city')} title={serviceKey === 'stage1' || serviceKey === 'stage2' ? t(`titles.${serviceKey}`) : t18n(service.name, locale)} description={t18n(service.shortDescription, locale)}>
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <Button asChild variant="brand" size="lg">
             <Link href={`/booking?service=${service.id}`}>{tc('bookLesson')}</Link>
@@ -78,7 +81,8 @@ export async function ServicePage({ serviceKey, locale }: { serviceKey: string; 
           </div>
         </div>
       </Section>
-      <Section tone="surface">
+      <ServiceDetails serviceKey={serviceKey} locale={locale} />
+      <Section>
         <SectionHeader
           title={t('vehiclesTitle')}
           action={

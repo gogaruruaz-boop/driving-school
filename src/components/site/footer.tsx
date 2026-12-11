@@ -22,6 +22,8 @@ export async function SiteFooter({ locale, settings, logoUrl }: { locale: Locale
     ['/vehicles', nav('vehicles')],
     ['/contacts', nav('contacts')],
     ['/faq', nav('faq')],
+    ['/poti-routes', nav('routes')],
+    ['/about', nav('about')],
   ];
   const legal = [
     ['/terms', nav('terms')],

@@ -622,7 +622,19 @@
       "configure": "Configure",
       "referralStats": "Referrals",
       "attributionTitle": "Bookings by source (90 days)",
-      "noAttribution": "No campaign data yet."
+      "noAttribution": "No campaign data yet.",
+      "enquiries": {
+        "title": "Website enquiries — last 30 days",
+        "whatsapp": "WhatsApp clicks",
+        "phone": "Phone clicks",
+        "lessons": "Confirmed lessons",
+        "students": "Students with confirmed bookings",
+        "page": "Page",
+        "clicks": "Clicks",
+        "empty": "Data will appear as enquiries arrive.",
+        "note": "A click is not a sent message or a customer. Clicks require analytics consent; bookings come from system records. Enter lessons arranged through WhatsApp in the calendar.",
+        "disabled": "Website analytics is disabled. You can enable it in settings."
+      }
     },
     "paymentsPage": {
       "title": "Payments",

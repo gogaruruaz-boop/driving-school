@@ -309,7 +309,7 @@ export function GoogleProfileLinks({ settings }: { settings: BusinessSettings })
         <Button asChild variant="outline">
           <a href={maps} target="_blank" rel="noopener noreferrer">
             <Navigation aria-hidden />
-            {t('openInMaps')}
+            {t('readReviews')}
           </a>
         </Button>
       )}

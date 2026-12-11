@@ -1,11 +1,12 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { PageHeader, Panel } from '@/components/admin/ui';
+import { PageHeader, Panel, StatCard } from '@/components/admin/ui';
 import { ResourceSection } from '@/components/admin/resource-section';
 import { requirePagePermission } from '@/server/auth/guards';
 import { getSettings } from '@/server/settings';
 import { sql } from '@/server/db';
 import type { Locale } from '@/lib/locales';
+import { getEnquiryReport } from '@/server/marketing-report';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +16,7 @@ export default async function MarketingPage({ params }: { params: Promise<{ loca
   await requirePagePermission(locale, 'marketing.manage');
   const t = await getTranslations('admin.marketingPage');
   const settings = await getSettings();
+  const enquiries = await getEnquiryReport();
   const [referrals, attribution] = await Promise.all([
     sql<{ status: string; count: number }[]>`select status, count(*)::int as count from referrals group by status`,
     sql<{ source: string; campaign: string | null; count: number }[]>`
@@ -27,6 +29,14 @@ export default async function MarketingPage({ params }: { params: Promise<{ loca
     <>
       <PageHeader title={t('title')} description={t('description')} />
       <div className="grid gap-6">
+        <Panel title={t('enquiries.title')}>
+          {!settings.analytics.firstParty && <p className="mb-4 text-sm text-muted-foreground">{t('enquiries.disabled')}</p>}
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {(['whatsapp', 'phone', 'lessons', 'students'] as const).map((key) => <StatCard key={key} label={t(`enquiries.${key}`)} value={enquiries[key]} />)}
+          </div>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('enquiries.note')}</p>
+          {enquiries.pages.length ? <div className="mt-5 overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b border-border"><th scope="col" className="p-2">{t('enquiries.page')}</th><th scope="col" className="p-2">{t('enquiries.whatsapp')}</th><th scope="col" className="p-2">{t('enquiries.phone')}</th></tr></thead><tbody>{enquiries.pages.map((p) => <tr key={p.path} className="border-b border-border"><th scope="row" className="p-2 font-normal [overflow-wrap:anywhere]">{p.path}</th><td className="p-2 tabular">{p.whatsapp}</td><td className="p-2 tabular">{p.phone}</td></tr>)}</tbody></table></div> : <p className="mt-4 text-sm text-muted-foreground">{t('enquiries.empty')}</p>}
+        </Panel>
         <ResourceSection resource="promo_codes" locale={locale} canEdit />
         <ResourceSection resource="promotions" locale={locale} canEdit />
         <ResourceSection resource="gift_certificates" locale={locale} canEdit />
