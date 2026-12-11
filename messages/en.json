@@ -1,0 +1,1121 @@
+{
+  "meta": {
+    "defaultTitle": "Driving school in Poti — driving lessons",
+    "defaultDescription": "Practical driving lessons in Poti, manual and automatic: training ground and city. Choose what you need and message us on WhatsApp or Instagram.",
+    "pages": {
+      "home": {
+        "title": "Driving school in Poti — Drive School Poti",
+        "description": "Practical driving lessons in Poti: training ground and city, manual and automatic. Book via WhatsApp or online, with no registration."
+      },
+      "vehicles": {
+        "title": "Training cars in Poti",
+        "description": "Training cars in Poti: manual and automatic. Each car is booked individually."
+      },
+      "vehicle": {
+        "title": "{name} #{code} — {transmission}",
+        "description": "Book practical driving lessons in the {name} ({transmission}). See prices and available times."
+      },
+      "stage1": {
+        "title": "Training ground — driving practice on a closed course in Poti",
+        "description": "Core driving skills on a closed training ground in Poti: starting, manoeuvres, reversing and parking."
+      },
+      "stage2": {
+        "title": "City — driving practice on the streets of Poti",
+        "description": "Practical city driving lessons in real traffic with an instructor's assessment after every lesson."
+      },
+      "mockExam": {
+        "title": "Mock practical exam",
+        "description": "Practise the exam format with a detailed instructor assessment. Not an official government examination."
+      },
+      "pricing": {
+        "title": "Driving lesson prices in Poti",
+        "description": "Practical driving lesson prices in Poti, in lari: training ground by the hour, city by route. Pay after the lesson."
+      },
+      "packages": {
+        "title": "Lesson packages",
+        "description": "Prepaid practical lesson packages with a lower price per lesson."
+      },
+      "instructors": {
+        "title": "Instructors",
+        "description": "Meet our driving instructors and book a lesson with the instructor of your choice."
+      },
+      "about": {
+        "title": "About us — driving school in Poti",
+        "description": "A driving school focused exclusively on practical lessons."
+      },
+      "faq": {
+        "title": "Questions and answers — driving school in Poti",
+        "description": "Answers about signing up, payment, training-ground and city lessons — driving school in Poti."
+      },
+      "contacts": {
+        "title": "Contacts and address — driving school in Poti",
+        "description": "Address in Poti, phone, WhatsApp and Instagram."
+      },
+      "booking": {
+        "title": "Book a lesson online — driving school in Poti",
+        "description": "Choose the transmission, lesson type, car and time. No registration needed."
+      },
+      "manage": {
+        "title": "Manage booking",
+        "description": "View, reschedule or cancel your booking."
+      },
+      "confirmation": {
+        "title": "Booking confirmed",
+        "description": "Your booking details."
+      },
+      "payment": {
+        "title": "Payment",
+        "description": "Payment status."
+      },
+      "terms": {
+        "title": "Terms and conditions",
+        "description": "Terms and conditions of the driving school."
+      },
+      "privacy": {
+        "title": "Privacy policy",
+        "description": "How we process personal data."
+      },
+      "cancellation": {
+        "title": "Cancellation policy",
+        "description": "Rules for cancelling and rescheduling lessons."
+      },
+      "login": {
+        "title": "Sign in",
+        "description": "Sign in to your account."
+      },
+      "register": {
+        "title": "Create an account",
+        "description": "Create an account to manage your lessons and progress."
+      },
+      "forgot": {
+        "title": "Reset password",
+        "description": "Reset your password."
+      },
+      "reset": {
+        "title": "Set a new password",
+        "description": "Set a new password."
+      },
+      "mfa": {
+        "title": "Two-step verification",
+        "description": "Enter your verification code."
+      },
+      "account": {
+        "title": "My account",
+        "description": "Your lessons, progress and payments."
+      },
+      "instructorPortal": {
+        "title": "Instructor",
+        "description": "Instructor workspace."
+      },
+      "admin": {
+        "title": "Administration",
+        "description": "Business management."
+      },
+      "giftCertificates": {
+        "title": "Gift certificates",
+        "description": "Gift practical driving lessons."
+      },
+      "review": {
+        "title": "Review your lesson",
+        "description": "Share feedback about your lesson."
+      },
+      "waitlistOffer": {
+        "title": "Available time",
+        "description": "A time from the waiting list."
+      },
+      "checkin": {
+        "title": "Check-in",
+        "description": "Lesson attendance."
+      },
+      "offer": {
+        "title": "{title}",
+        "description": "{description}"
+      },
+      "routes": {
+        "title": "Poti driving routes — practice guide",
+        "description": "Driving practice in Poti: choose 1–4 routes, see prices, meeting points and manual or automatic cars. Arrange practice through WhatsApp or the calendar."
+      }
+    },
+    "ogImageAlt": "POTI Drive School — driving school in Poti",
+    "siteName": "Drive School Poti",
+    "alternateName": "Avtoskola Poti"
+  },
+  "common": {
+    "myAccount": "My account",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "bookLesson": "Book a lesson",
+    "book": "Book",
+    "details": "Details",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "skipToContent": "Skip to content",
+    "fromPrice": "Lessons from",
+    "from": "from",
+    "demo": "Demo",
+    "min": "min",
+    "lesson": "lesson",
+    "seeAll": "See all",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "all": "All",
+    "continue": "Continue",
+    "back": "Back",
+    "cancel": "Cancel",
+    "remove": "Remove",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "loading": "Loading…",
+    "search": "Search",
+    "optional": "optional",
+    "timezone": "GMT+4",
+    "apply": "Apply",
+    "actions": "Actions",
+    "view": "View",
+    "add": "Add",
+    "create": "Create",
+    "export": "Export CSV",
+    "print": "Print",
+    "notes": "Notes",
+    "status": "Status",
+    "date": "Date",
+    "time": "Time",
+    "total": "Total",
+    "none": "—",
+    "previous": "Previous",
+    "next": "Next",
+    "open": "Open",
+    "copy": "Copy",
+    "copied": "Copied",
+    "filter": "Filter",
+    "reset": "Reset",
+    "showAll": "Show all",
+    "previewMode": "Preview mode — unpublished drafts are shown.",
+    "previewManage": "Manage content",
+    "unit": {
+      "route": "1 route",
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "routes": "{count, plural, one {# route} other {# routes}}"
+    }
+  },
+  "nav": {
+    "main": "Main navigation",
+    "vehicles": "Vehicles",
+    "stage1": "Training ground",
+    "stage2": "City",
+    "mockExam": "Mock exam",
+    "pricing": "Prices",
+    "instructors": "Instructors",
+    "contacts": "Contacts",
+    "packages": "Packages",
+    "faq": "FAQ",
+    "about": "About us",
+    "manageBooking": "Manage booking",
+    "booking": "Book a lesson",
+    "account": "My account",
+    "giftCertificates": "Gift certificates",
+    "terms": "Terms and conditions",
+    "privacy": "Privacy policy",
+    "cancellation": "Cancellation policy",
+    "lessons": "Lessons",
+    "enroll": "Book a lesson",
+    "routes": "Poti routes"
+  },
+  "footer": {
+    "tagline": "Practical driving lessons in Poti — on the training ground and in the city, manual and automatic.",
+    "services": "Lessons",
+    "school": "School",
+    "booking": "Booking",
+    "legal": "Legal",
+    "rights": "All rights reserved.",
+    "navigation": "Useful links",
+    "staff": "For staff",
+    "whatsapp": "WhatsApp",
+    "instagram": "Instagram",
+    "searchLine": "Driving school in Poti · Avtoskola Poti"
+  },
+  "demo": {
+    "banner": "Demonstration content: prices, instructors, locations and texts are placeholders until the school publishes its real information."
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "We use essential cookies to run the site. With your permission we also use analytics to improve the booking experience.",
+    "policy": "Privacy policy",
+    "accept": "Allow analytics",
+    "necessaryOnly": "Essential only",
+    "shortText": "Essential cookies run the site. Analytics is optional.",
+    "details": "Details"
+  },
+  "search": {
+    "label": "Find a lesson time",
+    "transmission": "Transmission",
+    "lesson": "Lesson",
+    "date": "Date",
+    "dateHint": "Optional. Leave empty to see the first available days.",
+    "time": "Time",
+    "anyTime": "Any time",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "submit": "Find a time"
+  },
+  "transmission": {
+    "manual": "Manual",
+    "automatic": "Automatic"
+  },
+  "availability": {
+    "none": "No free times in the next weeks",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "next": "Next available"
+  },
+  "services": {
+    "closedCourse": "Training course",
+    "city": "City"
+  },
+  "packages": {
+    "lessons": "{count} × {minutes}-minute lessons",
+    "perLesson": "{price} per lesson",
+    "saving": "You save {amount} compared to single lessons",
+    "validity": "Valid for {days} days",
+    "choose": "View package",
+    "eyebrow": "Packages",
+    "title": "Lesson packages",
+    "description": "Pay for the whole course at once and choose the time of each lesson when it suits you.",
+    "emptyTitle": "No packages are available right now",
+    "emptyText": "Individual lessons can be booked at any time.",
+    "lessonsLabel": "Lessons",
+    "perLessonLabel": "Per lesson",
+    "validityLabel": "Valid",
+    "savingLabel": "Saving",
+    "days": "{count} days",
+    "buy": "Buy package",
+    "buyNote": "Packages are linked to your account so you can book lessons from your balance.",
+    "perRoute": "{price} per route",
+    "perRouteLabel": "One route",
+    "ask": "Message us on WhatsApp",
+    "askMessage": "Hello! I am interested in the package: {name}. (from the website)"
+  },
+  "instructors": {
+    "transmissions": "Transmission",
+    "languages": "Languages",
+    "vehicles": "Cars",
+    "bookWith": "Book with this instructor",
+    "eyebrow": "Team",
+    "title": "Instructors",
+    "description": "Choose a specific instructor or let us assign the first available one.",
+    "emptyTitle": "Instructor profiles will be published soon"
+  },
+  "reviews": {
+    "emptyTitle": "No reviews yet",
+    "emptyText": "Reviews from students who completed lessons will appear here after moderation. We never publish invented reviews.",
+    "basedOn": "Based on {count, plural, one {# verified review} other {# verified reviews}}",
+    "verifiedNote": "Only students with a completed lesson can leave a review.",
+    "formTitle": "How was your lesson?",
+    "instructorRating": "Instructor",
+    "cleanlinessRating": "Vehicle cleanliness",
+    "overallRating": "Overall experience",
+    "comment": "Your feedback",
+    "commentPlaceholder": "What went well? What could be better?",
+    "displayName": "Name shown with the review",
+    "submit": "Send review",
+    "thanksTitle": "Thank you for your feedback",
+    "thanksText": "Your review will be published after moderation.",
+    "notEligible": "Reviews can be left only for completed lessons.",
+    "alreadyReviewed": "You have already reviewed this lesson.",
+    "report": "Report review",
+    "reported": "Thank you. The review will be checked."
+  },
+  "locations": {
+    "closedCourse": "Closed training course",
+    "city": "City lessons",
+    "office": "Office",
+    "openMap": "Open map"
+  },
+  "contacts": {
+    "phone": "Phone",
+    "email": "E-mail",
+    "address": "Address",
+    "hours": "Working hours",
+    "notConfiguredTitle": "Contact details will be published soon",
+    "notConfiguredText": "You can already book lessons online — confirmation arrives by SMS.",
+    "eyebrow": "Contacts",
+    "title": "Get in touch",
+    "description": "Questions about lessons or your booking? Contact us or book online.",
+    "locationsTitle": "Training locations",
+    "instagram": "Instagram",
+    "openInMaps": "Open in Google Maps",
+    "leaveReview": "Leave a Google review",
+    "showMap": "Show map",
+    "mapNote": "The map loads from Google Maps.",
+    "mapTitle": "Training ground on the map",
+    "readReviews": "Read reviews on Google",
+    "reviewNote": "Practised with us? Share your experience on Google."
+  },
+  "how": {
+    "step1": {
+      "title": "Choose",
+      "text": "Manual or automatic; training ground, city or both."
+    },
+    "step2": {
+      "title": "Message us",
+      "text": "Message us through WhatsApp or call us."
+    },
+    "step3": {
+      "title": "Agree on a time",
+      "text": "We reply and find a time that suits you."
+    },
+    "step4": {
+      "title": "Start driving",
+      "text": "On the training ground by the hour, in the city by route."
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Practical driving lessons",
+      "fallbackTitle": "Learn to drive in Poti.",
+      "points": {
+        "realtime": "Real-time availability",
+        "choose": "Choose your car and instructor",
+        "guest": "Book without registration",
+        "cancel": "Free cancellation up to {hours} h before"
+      }
+    },
+    "fleet": {
+      "eyebrow": "Fleet",
+      "title": "Choose your car",
+      "description": "Every car is booked individually — including the two identical automatic Volkswagen Jettas."
+    },
+    "earliest": {
+      "eyebrow": "Earliest lesson",
+      "title": "Next free times",
+      "text": "The nearest bookable lessons right now.",
+      "none": "No free times in the next weeks.",
+      "book": "Book this time"
+    },
+    "services": {
+      "eyebrow": "Lessons",
+      "title": "From the training course to the city",
+      "description": "Practical lessons only — step by step towards the practical exam."
+    },
+    "packages": {
+      "eyebrow": "Packages",
+      "title": "Packages",
+      "description": "The full city course in one payment."
+    },
+    "instructors": {
+      "eyebrow": "Instructors",
+      "title": "Your instructors",
+      "description": "Book a specific instructor or the first available one."
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Booking takes about a minute"
+    },
+    "reviews": {
+      "eyebrow": "Reviews",
+      "title": "Verified student reviews"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions and answers"
+    },
+    "locations": {
+      "eyebrow": "Locations",
+      "title": "Where lessons take place"
+    },
+    "contact": {
+      "eyebrow": "Contacts",
+      "title": "Ready to start?",
+      "fromPrice": "Lessons from {price}"
+    },
+    "simple": {
+      "points": {
+        "gearbox": "Manual and automatic",
+        "places": "Training ground and city",
+        "chat": "Sign up via WhatsApp"
+      },
+      "cars": {
+        "eyebrow": "Fleet",
+        "title": "Our cars",
+        "all": "All cars"
+      }
+    },
+    "refresh": {
+      "eyebrow": "Training ground and city practice",
+      "subtitle": "Manual and automatic. Training ground and city.",
+      "perUnit": "/ {unit}",
+      "cityBundle": "City: {count} routes — {price}",
+      "payment": "Pay after the lesson, in cash or by bank transfer.",
+      "whatsapp": "Message on WhatsApp",
+      "calendar": "Choose a time",
+      "call": "Call us",
+      "pickLesson": "Choose a lesson",
+      "noAccount": "Book without creating an account",
+      "message": "Hello! I am interested in driving lessons in Poti and would like to arrange a time.",
+      "lessonsEyebrow": "Lessons",
+      "lessonsTitle": "Choose where to practise",
+      "lessonsText": "Core manoeuvres on the training ground or practice in city traffic.",
+      "cityMeeting": "City lesson meeting point",
+      "groundMeeting": "Training ground",
+      "details": "About the lesson",
+      "processTitle": "How to book",
+      "processText": "Choose your practice and plan your first lesson.",
+      "process": {
+        "choose": {
+          "title": "Choose your practice",
+          "text": "Manual or automatic, training ground or city."
+        },
+        "time": {
+          "title": "Pick a time",
+          "text": "Arrange it on WhatsApp or choose an available time in the calendar."
+        },
+        "lesson": {
+          "title": "Come to the lesson",
+          "text": "Find the meeting point on the card for your chosen lesson."
+        },
+        "pay": {
+          "title": "Pay afterwards",
+          "text": "Pay in cash or by bank transfer after the lesson."
+        }
+      },
+      "carsText": "Choose the transmission you would like to learn on.",
+      "reviewsTitle": "Student reviews",
+      "faqText": "Answers before your first lesson.",
+      "contactTitle": "Let's find a convenient time",
+      "contactText": "Message us on WhatsApp or call us. Training-ground and city lessons have different meeting points."
+    },
+    "road": {
+      "location": "Poti · Driving practice",
+      "chooseTitle": "Find your lesson",
+      "chooseText": "Choose your gearbox and practice. Send your choices on WhatsApp or pick a time in the calendar."
+    },
+    "seo": {
+      "title": "Driving practice in Poti",
+      "text": "{name} is a driving school in Poti. We teach practical lessons only, always with an instructor: on the training ground — starting, manoeuvres and parking; in the city — driving in real traffic. Learn on an automatic or a manual and get ready for the practical driving licence exam.",
+      "latin": "{name} (Avtoskola Poti) — martvis praqtika moedanze da qalaqshi, avtomatikaze da meqanikaze. Praqtikuli gakvetilebi instruqtortan ertad da momzadeba martvis mowmobis (pravis) praqtikuli gamocdistvis."
+    }
+  },
+  "vehicles": {
+    "stages": "Lessons",
+    "duration": "Duration",
+    "eyebrow": "Fleet",
+    "title": "Vehicles",
+    "description": "Manual and automatic cars. Every car is booked individually with its own schedule.",
+    "filters": "Filters",
+    "maxPrice": "Max price, ₾",
+    "sort": "Sort",
+    "sortAvailability": "Earliest availability",
+    "sortPriceAsc": "Price: low to high",
+    "sortPriceDesc": "Price: high to low",
+    "availableSoon": "Available within 7 days",
+    "apply": "Apply",
+    "results": "{count, plural, =0 {No cars match} one {# car} other {# cars}}",
+    "emptyTitle": "No cars match these filters",
+    "emptyText": "Try another date or time of day, or join the waiting list in the booking form.",
+    "reset": "Reset filters",
+    "fuel": {
+      "petrol": "Petrol",
+      "diesel": "Diesel",
+      "hybrid": "Hybrid",
+      "electric": "Electric",
+      "lpg": "LPG",
+      "cng": "CNG"
+    },
+    "spec": {
+      "brand": "Make",
+      "model": "Model",
+      "year": "Year",
+      "notSpecified": "Not specified",
+      "transmission": "Transmission",
+      "fuel": "Fuel",
+      "seats": "Seats",
+      "color": "Colour",
+      "plate": "Licence plate",
+      "code": "Vehicle ID"
+    },
+    "bookThis": "Book this car",
+    "specsTitle": "Specifications",
+    "servicesTitle": "Lessons and prices",
+    "availabilityTitle": "Availability",
+    "availabilityText": "Free times for this car. Pick a time to continue booking.",
+    "notBookable": "This car is not available for online booking at the moment.",
+    "instructorsTitle": "Instructors for this car",
+    "lessonType": "Lesson type"
+  },
+  "servicePage": {
+    "closedCourse": "Training course",
+    "city": "City",
+    "aboutTitle": "About the lesson",
+    "highlights": {
+      "stage1": [
+        "Closed course without traffic",
+        "Starting, stopping and steering",
+        "Reversing and parking",
+        "Hill starts",
+        "Your own pace",
+        "Instructor feedback after each lesson"
+      ],
+      "stage2": [
+        "Real city traffic",
+        "Intersections and roundabouts",
+        "Lane changes and positioning",
+        "Parking in town",
+        "Road awareness",
+        "Recommendations for the next lesson"
+      ],
+      "mock_exam": [
+        "Exam-style route and tasks",
+        "Mistakes recorded by criteria",
+        "Overall assessment",
+        "Recommended follow-up lessons",
+        "Results saved in your account",
+        "Configurable duration"
+      ]
+    },
+    "mockDisclaimerTitle": "Not an official exam",
+    "mockDisclaimer": "A mock exam is a practice assessment by your instructor. Its result is not an official government examination result and does not guarantee the outcome of the real exam.",
+    "pricesTitle": "Prices",
+    "locationLabel": "Location",
+    "vehiclesTitle": "Available cars",
+    "packagesTitle": "Packages for this lesson type",
+    "faqTitle": "Questions",
+    "titles": {
+      "stage1": "Driving practice on the training ground in Poti",
+      "stage2": "City driving practice in Poti"
+    },
+    "details": {
+      "firstTitle": "What happens during the lesson",
+      "stage1": "On the closed course, practise core skills with an instructor: starting and stopping, steering, reversing and parking. Tell your instructor what you can already do and what you want to practise further.",
+      "stage2": "Practise in real traffic: junctions, roundabouts, lane changes and road position. One route is one lesson; choose 1–4 routes. Agree times for several routes through WhatsApp.",
+      "carTitle": "Choose your car",
+      "carText": "Choose manual or automatic. Available cars and times for this lesson appear below. The school assigns your instructor.",
+      "meetingTitle": "Where we meet",
+      "combinedTitle": "Training ground and city together",
+      "combinedText": "You can arrange both types of practice. Select the training ground and city on the homepage, choose the number of routes and send your selection through WhatsApp. The calendar books one lesson.",
+      "choose": "Choose your practice",
+      "guide": "Guide to practising Poti routes",
+      "changeTitle": "Booking and changes",
+      "changeText": "Pick a time for one lesson in the calendar or contact us. Keep the booking management link you receive: it shows the current cancellation and rescheduling conditions. Pay after the lesson in cash or by bank transfer."
+    }
+  },
+  "pricing": {
+    "eyebrow": "Prices",
+    "title": "Clear prices, no surprises",
+    "description": "All prices are in Georgian Lari (₾). You pay in cash or by bank transfer after the lesson.",
+    "individualTitle": "Individual lessons",
+    "individualText": "Pay for each lesson separately.",
+    "lessonType": "Lesson",
+    "duration": "Duration",
+    "transmission": "Transmission",
+    "price": "Price",
+    "both": "Manual and automatic",
+    "transparent": "Free cancellation up to {hours} hours before the lesson. No hidden fees.",
+    "packagesTitle": "Packages",
+    "packagesText": "The full city course in one payment.",
+    "ctaTitle": "Check free times now",
+    "ctaText": "Real-time availability of both cars.",
+    "bundleOffer": "{count, plural, one {# route} other {# routes}} — {price}",
+    "paymentNote": "Pay after your lesson, in cash or by bank transfer."
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "Drive School Poti — practical driving in Poti",
+    "vehicles": "Cars in the fleet",
+    "instructors": "Instructors",
+    "transmissions": "Transmissions",
+    "transmissionsValue": "Manual and automatic",
+    "howTitle": "How to sign up",
+    "approachTitle": "What we teach",
+    "approachText": "Our focus is practical driving: core skills and manoeuvres on a training ground, and practice in real city traffic. You work with an instructor assigned by the school.",
+    "choiceTitle": "Choose the practice you need",
+    "choiceText": "Start on the training ground, choose city driving or arrange both. Select 1–4 city routes. Manual and automatic cars are available; see our fleet below.",
+    "paymentTitle": "Book directly",
+    "paymentText": "Book without an account through WhatsApp, by phone or in the calendar. Several routes and combined practice are arranged through WhatsApp. Pay after your lesson.",
+    "vehiclesLink": "See our cars",
+    "contactsLink": "Addresses and contact details"
+  },
+  "faqPage": {
+    "eyebrow": "FAQ",
+    "title": "Frequently asked questions",
+    "description": "Can’t find an answer? Contact us — we are happy to help."
+  },
+  "legal": {
+    "updated": "Version {version}, updated {date}"
+  },
+  "booking": {
+    "eyebrow": "Online booking",
+    "title": "Book a practical lesson",
+    "intro": "Choose the lesson, car and time. Registration is not required.",
+    "progress": "Booking progress",
+    "steps": {
+      "lesson": "Lesson",
+      "time": "Date & time",
+      "details": "Details",
+      "review": "Confirm"
+    },
+    "transmissionTitle": "Transmission",
+    "serviceTitle": "Lesson type",
+    "vehicleTitle": "Car",
+    "anyVehicle": "Any available car",
+    "anyVehicleHint": "Shows the most free times",
+    "instructorTitle": "Instructor",
+    "anyInstructor": "Any available instructor",
+    "anyInstructorHint": "We assign a suitable instructor",
+    "durationTitle": "Duration",
+    "multiLessons": "Book several lessons (up to {max})",
+    "repeatWeekly": "Repeat weekly",
+    "noRepeat": "Once",
+    "weeks": "{count, plural, one {# week} other {# weeks}}",
+    "selectedLessons": "Selected lessons",
+    "someUnavailable": "Some times are no longer available",
+    "unavailable": "taken",
+    "sameTimeOtherVehicle": "Same time, another car",
+    "continueWithHeld": "Continue with {count, plural, one {# lesson} other {# lessons}}",
+    "detailsTitle": "Your details",
+    "detailsSignedIn": "We filled in the details from your account.",
+    "detailsGuest": "We only need your name and phone number. You can create an account after booking.",
+    "fields": {
+      "fullName": "Full name",
+      "phone": "Phone number",
+      "phoneHint": "The confirmation will be sent by SMS",
+      "email": "E-mail",
+      "emailHint": "Optional — for a copy of the confirmation",
+      "referral": "Referral code",
+      "referralHint": "Optional — if a friend invited you",
+      "notes": "Comment for the instructor",
+      "notesPlaceholder": "Optional — e.g. your experience so far"
+    },
+    "reviewTitle": "Check your booking",
+    "promoTitle": "Promo code",
+    "promoPlaceholder": "Enter code",
+    "apply": "Apply",
+    "promoApplied": "Code {code} applied",
+    "usePoints": "Use loyalty points ({points} available)",
+    "paymentTitle": "Payment method",
+    "pay": {
+      "onSite": "Pay after the lesson",
+      "onSiteHint": "Cash or bank transfer",
+      "online": "Pay online by card",
+      "onlineHint": "Secure payment page of the bank",
+      "testMode": "Test mode",
+      "package": "Use my lesson package",
+      "packageHint": "Deducted from your package balance",
+      "gift": "Gift certificate",
+      "giftHint": "Any remaining amount is paid on site",
+      "giftCode": "Certificate code",
+      "depositOnly": "Pay only a {percent}% deposit now ({amount}), the rest on site"
+    },
+    "acceptTerms": "I agree to the <terms>terms and conditions</terms>, <cancellation>cancellation policy</cancellation> and <privacy>privacy policy</privacy>.",
+    "marketingConsent": "I would like to receive occasional offers (optional)",
+    "cancellationNote": "Free cancellation up to {hours} hours before the lesson using the link in your confirmation.",
+    "payAndConfirm": "Continue to payment",
+    "confirm": "Confirm booking",
+    "summary": "Your booking",
+    "summaryRows": {
+      "transmission": "Transmission",
+      "lesson": "Lesson",
+      "vehicle": "Car",
+      "instructor": "Instructor",
+      "duration": "Duration",
+      "lessons": "Lessons"
+    },
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "total": "Total",
+    "estimate": "Estimated price",
+    "reservedUntil": "Reserved for you until {time}",
+    "priceNote": "The final price, including discounts, is shown before you confirm. Times are in Tbilisi time.",
+    "errors": {
+      "pickTime": "Please choose a time."
+    },
+    "calendar": {
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "daysLabel": "Days",
+      "freeTimes": "{count, plural, one {# free time} other {# free times}}",
+      "noFreeTimes": "no free times",
+      "legendAvailable": "Free times available",
+      "pickDay": "Choose a day",
+      "partOfDay": "Time of day",
+      "part": {
+        "any": "All day",
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "evening": "Evening"
+      },
+      "loadError": "Could not load availability. Please try again.",
+      "timesLabel": "Free times",
+      "noSlotsDay": "No free times for this selection on this day.",
+      "joinWaitlist": "Join the waiting list"
+    }
+  },
+  "waitlist": {
+    "title": "Waiting list",
+    "description": "We will let you know if a time becomes free on {date}.",
+    "successTitle": "You are on the waiting list",
+    "successText": "When a suitable time becomes free, we will send you an SMS and reserve it for you for a limited time.",
+    "from": "From",
+    "to": "Until",
+    "name": "Full name",
+    "phone": "Phone number",
+    "note": "A freed time is offered to one person at a time, in order of registration.",
+    "submit": "Join waiting list",
+    "offerTitle": "A time is reserved for you",
+    "offerText": "{date} at {time}. Confirm before {expires}, otherwise it will be offered to the next person.",
+    "accept": "Confirm this time",
+    "decline": "Decline",
+    "offerExpired": "This offer has expired or was already used.",
+    "declined": "Offer declined. Thank you for letting us know.",
+    "offerAccept": "Accept this time",
+    "offerDecline": "Decline",
+    "offerDeclined": "You declined the offer. The time will be offered to the next customer.",
+    "offerValidUntil": "The time is reserved for you until {time}.",
+    "offerAlreadyAccepted": "This offer has already been accepted.",
+    "offerBookOther": "Choose another time"
+  },
+  "manage": {
+    "eyebrow": "Your booking",
+    "title": "Manage booking",
+    "awaitingPaymentTitle": "Waiting for payment confirmation",
+    "pendingTitle": "Booking request received",
+    "confirmedTitle": "Your booking is confirmed",
+    "confirmedText": "Thank you{name, select, other {, {name}}}. We sent the details by SMS. Keep this page — you can manage your booking from here.",
+    "linkNote": "Anyone with this link can manage the booking. Do not share it.",
+    "service": "Lesson",
+    "vehicle": "Car",
+    "instructor": "Instructor",
+    "location": "Location",
+    "openMap": "Open map",
+    "payment": "Payment",
+    "methods": {
+      "on_site": "On site",
+      "online": "Online",
+      "package": "Lesson package",
+      "gift_certificate": "Gift certificate"
+    },
+    "paidPart": "{amount} paid",
+    "googleCalendar": "Google Calendar",
+    "appleCalendar": "Apple / Outlook (.ics)",
+    "tooLateToCancel": "Online cancellation is possible up to {hours} hours before the lesson. Please contact the school.",
+    "leaveReview": "Review this lesson",
+    "qrCaption": "Show this code to your instructor",
+    "createAccountTitle": "Create an account",
+    "createAccountText": "Track your lessons, progress and payments in one place.",
+    "createAccount": "Create account",
+    "bookMoreTitle": "Book the next lesson",
+    "bookMoreText": "Same lesson type and preferences, new time.",
+    "timezoneNote": "All times are in Tbilisi time.",
+    "reschedule": "Reschedule",
+    "rescheduleTitle": "Choose a new time",
+    "rescheduleText": "Only free times are shown.",
+    "rescheduled": "Booking rescheduled",
+    "confirmReschedule": "Move booking",
+    "cancel": "Cancel lesson",
+    "cancelTitle": "Cancel this lesson?",
+    "cancelText": "The time will be released for other students.",
+    "cancelLateText": "This is a late cancellation according to the cancellation policy.",
+    "confirmCancel": "Cancel lesson",
+    "keep": "Keep booking",
+    "cancelled": "Lesson cancelled",
+    "reasonPlaceholder": "Reason (optional)",
+    "lookupTitle": "Find your booking",
+    "lookupText": "Enter your booking reference and phone number. We will send the management link by SMS.",
+    "reference": "Booking reference",
+    "referenceHint": "For example DS-7K3M9Q — it is in your confirmation SMS",
+    "phone": "Phone number",
+    "sendLink": "Send link",
+    "linkSent": "If the details match a booking, the link has been sent to your phone."
+  },
+  "payment": {
+    "pendingTitle": "Confirming your payment",
+    "pendingText": "This usually takes a few seconds. The page updates automatically.",
+    "failedTitle": "Payment was not completed",
+    "failedText": "No money was taken. Your time stays reserved for a short while — you can try again or choose payment on site.",
+    "tryAgain": "Back to booking",
+    "contact": "Contact us",
+    "testModeLabel": "TEST MODE — no real payment",
+    "testTitle": "Test payment",
+    "testText": "Online payments are in test mode until the bank merchant credentials are configured. This page never charges a card.",
+    "reference": "Reference",
+    "amount": "Amount",
+    "status": "Status",
+    "simulateSuccess": "Simulate successful payment",
+    "simulateFailure": "Simulate failed payment",
+    "successTitle": "Payment received",
+    "testNotice": "Test mode — no money was charged.",
+    "packageActivated": "Your package is active. The balance is shown in your account.",
+    "giftIssued": "Your certificate is ready. Its code:",
+    "giftKeep": "Keep this code — it is needed to use the certificate.",
+    "toAccount": "Go to my account",
+    "bookNow": "Book a lesson"
+  },
+  "status": {
+    "hold": "Reserved",
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "paid": "Paid",
+    "in_progress": "In progress",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "no_show": "No-show",
+    "expired": "Expired",
+    "maintenance": "Maintenance",
+    "unavailable": "Unavailable",
+    "payment": {
+      "unpaid": "Unpaid",
+      "partially_paid": "Partially paid",
+      "paid": "Paid",
+      "refunded": "Refunded",
+      "partially_refunded": "Partially refunded"
+    }
+  },
+  "errors": {
+    "unexpected": "Something went wrong. Please try again.",
+    "validation": "Please check the highlighted fields.",
+    "rate_limited": "Too many attempts. Please wait a moment and try again.",
+    "unauthenticated": "Please sign in.",
+    "forbidden": "You do not have access to this action.",
+    "mfa_required": "Two-step verification is required.",
+    "not_found": "Not found.",
+    "no_slots_selected": "Please choose at least one time.",
+    "slot_taken": "Sorry, this time was just booked by someone else. Please choose another time.",
+    "slot_unavailable": "This time is not available. Please choose another time.",
+    "slot_too_soon": "This time is too close to now. Please choose a later time.",
+    "checkout_not_found": "Your reservation has expired. Please choose the time again.",
+    "daily_limit": "You can book at most {max} lessons per day.",
+    "too_many_lessons": "You can book at most {max} lessons at once.",
+    "invalid_duration": "This duration is not available for the selected lesson.",
+    "promo_invalid": "This promo code is not valid.",
+    "promo_expired": "This promo code has expired.",
+    "promo_used_up": "This promo code has already been used.",
+    "promo_not_eligible": "This promo code does not apply to this booking.",
+    "payment_method_unavailable": "This payment method is not available.",
+    "payment_provider_error": "The payment page could not be opened. Please try again or choose payment on site.",
+    "package_unavailable": "No suitable active package with enough lessons.",
+    "gift_invalid": "The gift certificate is not valid or has no balance.",
+    "booking_not_found": "Booking not found.",
+    "booking_not_cancellable": "This booking can no longer be cancelled.",
+    "cancel_not_allowed": "Online cancellation is disabled. Please contact the school.",
+    "cancel_too_late": "Online cancellation is possible up to {hours} hours before the lesson.",
+    "booking_not_reschedulable": "This booking can no longer be rescheduled.",
+    "reschedule_not_allowed": "Online rescheduling is disabled. Please contact the school.",
+    "reschedule_too_late": "Rescheduling is possible up to {hours} hours before the lesson.",
+    "reschedule_limit": "This booking has already been rescheduled the maximum number of times ({max}).",
+    "resource_unavailable": "The selected car or instructor is not available at this time.",
+    "invalid_status_transition": "This status change is not possible.",
+    "checkin_too_early": "It is too early to start this lesson.",
+    "lesson_not_started": "The lesson has not started yet.",
+    "payment_not_found": "Payment not found.",
+    "payment_not_refundable": "This payment cannot be refunded.",
+    "invalid_amount": "Invalid amount.",
+    "refund_failed": "The refund failed at the payment provider.",
+    "waitlist_disabled": "The waiting list is not available.",
+    "waitlist_range_too_short": "The time range is shorter than the lesson.",
+    "waitlist_date_past": "Please choose a future date.",
+    "waitlist_duplicate": "You are already on the waiting list for this day.",
+    "waitlist_not_found": "Waiting list entry not found.",
+    "offer_not_found": "Offer not found.",
+    "offer_expired": "This offer has expired.",
+    "invalid_credentials": "Incorrect e-mail or password.",
+    "locked": "Too many attempts. The account is temporarily locked — try again in 15 minutes.",
+    "email_taken": "An account with this e-mail already exists.",
+    "weak_password": "The password must have at least 10 characters including letters and digits.",
+    "email_not_confirmed": "Please confirm your e-mail first.",
+    "unavailable": "The service is temporarily unavailable.",
+    "invalid_code": "Invalid verification code.",
+    "invalid_token": "The link is invalid or has expired.",
+    "conflict": "A record with these details already exists.",
+    "in_use": "This item is in use and cannot be deleted.",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page may have been moved or no longer exists.",
+    "home": "Home page",
+    "book": "Book a lesson",
+    "pageErrorTitle": "Something went wrong",
+    "pageErrorText": "Please try again. If the problem persists, contact the school.",
+    "retry": "Try again",
+    "forbiddenTitle": "Access denied",
+    "forbiddenText": "Your account does not have access to this page.",
+    "date_in_past": "Date is in the past.",
+    "feedback_not_available": "Feedback can be added only to a lesson that has started or finished.",
+    "invalid_file": "This file type or size is not allowed.",
+    "not_mock_exam": "This lesson is not a mock exam.",
+    "review_exists": "A review for this lesson has already been submitted.",
+    "review_not_eligible": "You can review a lesson only after it has been completed."
+  },
+  "validation": {
+    "name": "Please enter your full name.",
+    "phone": "Please enter a valid phone number.",
+    "email": "Please enter a valid e-mail address.",
+    "terms": "Please accept the terms to continue.",
+    "required": "This field is required.",
+    "password": "At least 10 characters including letters and digits.",
+    "passwordMismatch": "Passwords do not match.",
+    "invalid": "Invalid value."
+  },
+  "gift": {
+    "eyebrow": "Gift certificate",
+    "title": "Give driving lessons as a gift",
+    "description": "The certificate can be used for any lesson or package and is valid for one year.",
+    "buyTitle": "Buy a certificate",
+    "amount": "Amount",
+    "yourName": "Your name",
+    "yourPhone": "Your phone",
+    "yourEmail": "Your e-mail",
+    "recipient": "Recipient's name",
+    "message": "Message",
+    "buy": "Continue to payment",
+    "offlineOnly": "Online purchase is not available yet. Certificates can be bought at the office.",
+    "checkTitle": "Check balance",
+    "checkText": "Enter the certificate code.",
+    "code": "Certificate code",
+    "check": "Check",
+    "balance": "Balance: {amount}",
+    "validUntil": "valid until {date}",
+    "rule1": "Enter the code when paying for a booking.",
+    "rule2": "Any unused balance stays on the certificate until it expires.",
+    "rule3": "Certificates cannot be exchanged for cash.",
+    "statuses": {
+      "pending_payment": "Awaiting payment",
+      "active": "Active",
+      "redeemed": "Fully used",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    }
+  },
+  "offers": {
+    "book": "Book now",
+    "validUntil": "The offer is valid until {date}.",
+    "ended": "This offer has ended.",
+    "codesTitle": "Promo code",
+    "percentOff": "{value}% off",
+    "amountOff": "{amount} off",
+    "firstBooking": "first booking only",
+    "until": "until {date}",
+    "termsNote": "The code is filled in automatically when you book. The final discount is shown before payment."
+  },
+  "chooser": {
+    "stepOf": "Step {step} of {total}",
+    "back": "Back",
+    "restart": "Start over",
+    "kindTitle": "What are you looking for?",
+    "manual": "Manual",
+    "manualHint": "Manual gearbox",
+    "automatic": "Automatic",
+    "automaticHint": "Automatic gearbox",
+    "theory": "Theory",
+    "priceOnRequest": "Price on request",
+    "whereTitle": "Where do you want to practise?",
+    "ground": "Training ground",
+    "city": "City",
+    "both": "Both",
+    "perHour": "{price} / hour",
+    "perRoute": "{price} / route",
+    "perLesson": "{price} / lesson",
+    "routesTotal": "{count, plural, one {# route} other {# routes}} in total",
+    "payTitle": "How would you like to pay?",
+    "package": "Package",
+    "packageHint": "One payment for the whole course",
+    "single": "Per lesson",
+    "singleHint": "Pay for each lesson",
+    "payPackageValue": "package",
+    "paySingleValue": "per lesson",
+    "contactTitle": "Almost done — message us",
+    "contactText": "Your message is ready; just press send.",
+    "sumChoice": "Your choice",
+    "sumTransmission": "Gearbox",
+    "sumPractice": "Practice",
+    "sumPayment": "Payment",
+    "addTheory": "I'm also interested in theory",
+    "whatsapp": "Message us on WhatsApp",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "call": "Call us",
+    "copied": "Text copied — paste it into the chat and send",
+    "copyHint": "For {apps}, the text is copied automatically — just paste it into the chat.",
+    "onlineLink": "Choose a time in the calendar",
+    "noContacts": "No contact number has been added.",
+    "noContactsDemo": "No contact number has been added to this demo site.",
+    "msg": {
+      "greeting": "Hello! I'd like to book a practical driving lesson.",
+      "transmission": "Gearbox: {value}",
+      "practice": "Practice: {value}",
+      "payment": "Payment: {value}",
+      "theoryToo": "I'm also interested in theory.",
+      "theoryOnly": "I'm interested in theory lessons.",
+      "footer": "What times are available?",
+      "price": "Price: {value}",
+      "total": "Total: {price}",
+      "arrangeTogether": "I would like to arrange the selected practice and times on WhatsApp."
+    },
+    "payNote": "You pay in cash or by bank transfer after the lesson. There is no online payment on the website.",
+    "title": "Book a lesson",
+    "intro": "Choose your options or message us directly.",
+    "transmissionLabel": "Gearbox",
+    "practiceLabel": "Where would you like to practise?",
+    "routeCountLabel": "Number of routes",
+    "oneRoute": "1 route",
+    "routeOption": "{count, plural, one {# route} other {# routes}}",
+    "packagePrice": "{price} for {count, plural, one {# route} other {# routes}}",
+    "fromPrice": "From {price}",
+    "unavailable": "Unavailable",
+    "sumPrice": "Price",
+    "calendarSingleLesson": "The calendar books one lesson. We will arrange the remaining routes on WhatsApp.",
+    "paymentNote": "Payment after the lesson",
+    "practiceHint": "Choose the training ground, the city, or both.",
+    "groundSelection": "1 hour — {price}",
+    "routeSelection": "Routes: {count} — {price}",
+    "totalLabel": "Total",
+    "combinedWhatsapp": "We will arrange the training ground and city times together on WhatsApp."
+  },
+  "contactFab": {
+    "label": "Contact us",
+    "whatsapp": "Message us on WhatsApp",
+    "instagram": "Message us on Instagram",
+    "message": "Hello! I am interested in driving lessons. (from the website)"
+  },
+  "auth": {},
+  "routeGuide": {
+    "eyebrow": "Practice in Poti",
+    "title": "Poti routes — plan your driving practice",
+    "description": "One route or several? Where to meet, which gearbox to choose and how to combine city and training-ground practice.",
+    "introTitle": "Who city practice is for",
+    "intro": "City lessons let you work through real traffic situations in Poti with an instructor, including when preparing for a practical exam. If starting, steering or parking still feels difficult, consider training-ground practice as well.",
+    "choiceTitle": "Choose one to four routes",
+    "choice": "One route is one lesson. You do not have to take all four: choose 1, 2, 3 or 4. Agree preferred routes and times through WhatsApp. The calendar books a single lesson.",
+    "routes": "{count, plural, one {# route} other {# routes}}",
+    "priceTitle": "City practice prices",
+    "groundPrice": "Training ground: {price} / 1 hour. When you choose both types of practice, their prices are added together.",
+    "meetingTitle": "Meeting point",
+    "meeting": "City lessons meet at the location below. The training ground has a different address; both addresses appear on the contacts page.",
+    "prepareTitle": "What to agree before your lesson",
+    "prepare": [
+      "Manual or automatic: see available cars on the fleet page.",
+      "How many routes you want and what you want to practise.",
+      "Whether you want training-ground practice as well.",
+      "Confirm the meeting time and place when booking."
+    ],
+    "practiceTitle": "What to focus on",
+    "practice": "Work with your instructor on observation, junctions and roundabouts, lane changes and road position. Aim to understand traffic situations and practise driving, rather than only memorising turns.",
+    "sourceTitle": "Official routes",
+    "source": "Check current official route diagrams on the Service Agency website. Find the B/BE routes and Poti pages in the list linked below. Agency index checked on {date}.",
+    "sourceLink": "Official route source",
+    "disclaimer": "Drive School Poti provides training. State examination registration and delivery are handled by the Service Agency. The blue outline on this site is decorative, not a navigation map.",
+    "cta": "Choose your practice",
+    "cityLink": "About city lessons",
+    "groundLink": "About training-ground lessons",
+    "metaTitle": "Poti driving routes — practice guide",
+    "metaDescription": "Driving practice in Poti: choose 1–4 routes, see prices, meeting points and manual or automatic cars. Arrange practice through WhatsApp or the calendar."
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home"
+  }
+}

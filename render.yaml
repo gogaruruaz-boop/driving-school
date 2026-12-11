@@ -1,0 +1,39 @@
+# Render Blueprint: a test deployment with demo data (free web service + free PostgreSQL).
+# Render dashboard → New → Blueprint → this repository and branch. You are asked for SEED_DEMO_PASSWORD
+# (password of the demo accounts — choose a private one). Everything else is configured here.
+services:
+  - type: web
+    name: driving-school
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: claude/driving-school-platform
+    buildCommand: npm ci --include=dev && npm run deploy:build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: driving-school-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      # Seeds the empty database once with the demo catalogue and demo accounts.
+      - key: DEPLOY_SEED
+        value: demo
+      - key: SEED_DEMO_PASSWORD
+        sync: false
+
+databases:
+  - name: driving-school-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "16"
+    databaseName: driving_school
+    user: driving_school
