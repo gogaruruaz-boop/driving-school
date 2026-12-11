@@ -6,6 +6,7 @@ import { VehicleMedia } from './vehicle-media';
 import { AvailabilityIndicator } from './availability-indicator';
 import { formatMoney } from '@/lib/money';
 import { t18n } from '@/lib/i18n-text';
+import { durationLabel } from '@/lib/units';
 import type { Locale } from '@/lib/locales';
 import type { PublicService, PublicVehicle, NextSlot } from '@/server/catalog';
 
@@ -23,13 +24,19 @@ export function shortServiceName(key: string, fallback: string, tn: (k: 'stage1'
   return SHORT[key] ? tn(SHORT[key]) : fallback;
 }
 
-export function VehicleCard({ vehicle, services, next, locale, priority }: { vehicle: PublicVehicle; services: PublicService[]; next: NextSlot | null; locale: Locale; priority?: boolean }) {
+export function VehicleCard({ vehicle, services, service, next, locale, priority }: { vehicle: PublicVehicle; services: PublicService[]; service?: PublicService; next: NextSlot | null; locale: Locale; priority?: boolean }) {
   const t = useTranslations('vehicles');
   const tc = useTranslations('common');
   const tt = useTranslations('transmission');
   const tn = useTranslations('nav');
-  const own = services.filter((s) => vehicle.serviceIds.includes(s.id));
-  const from = vehicleFromPrice(vehicle, services);
+  const context = service ? [service] : services;
+  const own = context.filter((s) => vehicle.serviceIds.includes(s.id));
+  const from = vehicleFromPrice(vehicle, context);
+  const pricedDuration = service?.durations.find((d) => d.priceTetri === from && (!d.transmission || d.transmission === vehicle.transmission));
+  const unit = service && pricedDuration ? durationLabel(service.unit, pricedDuration.minutes, tc as never) : tc('lesson');
+  const bookingParams = new URLSearchParams({ vehicle: vehicle.id, transmission: vehicle.transmission });
+  if (service) bookingParams.set('service', service.id);
+  if (pricedDuration) bookingParams.set('duration', String(pricedDuration.minutes));
   const title = `${vehicle.brand} ${vehicle.model}`;
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg border border-border bg-background transition-[box-shadow,border-color] duration-200 hover:border-border-strong hover:shadow-md">
@@ -62,13 +69,13 @@ export function VehicleCard({ vehicle, services, next, locale, priority }: { veh
           <p className="text-xs text-muted-foreground">{tc('from')}</p>
           <p className="text-xl font-semibold whitespace-nowrap tabular">
             {from !== null ? formatMoney(from, locale) : '—'}
-            <span className="ml-1 text-sm font-normal text-muted-foreground">/ {tc('lesson')}</span>
+            <span className="ml-1 text-sm font-normal text-muted-foreground">/ {unit}</span>
           </p>
         </div>
         <AvailabilityIndicator start={vehicle.bookable ? (next?.start ?? null) : null} locale={locale} compact />
         <div className="mt-auto grid grid-cols-2 gap-2 pt-1">
           <Button asChild variant="brand">
-            <Link href={`/booking?vehicle=${vehicle.id}&transmission=${vehicle.transmission}`}>{tc('book')}</Link>
+            <Link href={`/booking?${bookingParams.toString()}`}>{tc('book')}</Link>
           </Button>
           <Button asChild variant="outline">
             <Link href={`/vehicles/${vehicle.slug}`}>{tc('details')}</Link>

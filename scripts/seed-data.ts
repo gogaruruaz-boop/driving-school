@@ -92,10 +92,10 @@ export const SERVICES = [
  * placeholder (the school does not offer mock exams yet: production deactivates the service, local seeds keep it for tests).
  */
 export const DURATIONS: Record<string, { minutes: number; price: number }[]> = {
-  // Prices provided by the school: training ground 45 ₾ per hour, city 50 ₾ per route.
+  // Prices provided by the school: training ground 45 ₾ per hour, city 40 ₾ per route.
   stage1: [{ minutes: 60, price: 4500 }],
   // One city route is booked as 30 minutes for now (4 routes ≈ 2 hours, owner's estimate).
-  stage2: [{ minutes: 30, price: 5000 }],
+  stage2: [{ minutes: 30, price: 4000 }],
   mock_exam: [{ minutes: 60, price: 7000 }],
 }
 
@@ -270,14 +270,14 @@ export const PACKAGES = [
     service: 'stage2',
     lessons: 4,
     minutes: 30,
-    price: 20000,
+    price: 16000,
     validity: 180,
     demo: false,
     name: t('ქალაქი — 4 მარშრუტი', 'City — 4 routes', 'Город — 4 маршрута'),
     description: t(
-      'ქალაქში 4 მარშრუტი — 200 ₾. გადახდა ნაღდი ფულით ან საბანკო გადარიცხვით, გაკვეთილის შემდეგ.',
-      '4 city routes — 200 ₾. Pay in cash or by bank transfer after the lesson.',
-      '4 маршрута в городе — 200 ₾. Оплата наличными или банковским переводом после занятия.',
+      'ქალაქში 4 მარშრუტი — 160 ₾. გადახდა ნაღდი ფულით ან საბანკო გადარიცხვით, გაკვეთილის შემდეგ.',
+      '4 city routes — 160 ₾. Pay in cash or by bank transfer after the lesson.',
+      '4 маршрута в городе — 160 ₾. Оплата наличными или банковским переводом после занятия.',
     ),
   },
 ] as const
@@ -380,9 +380,9 @@ export const FAQS: [T3, T3][] = [
   [
     t('რა ღირს მართვის პრაქტიკა?', 'How much do driving lessons cost?', 'Сколько стоит практика вождения?'),
     t(
-      'მოედანი — 45 ₾ ერთი საათი. ქალაქი — 50 ₾ ერთი მარშრუტი, ან ოთხივე მარშრუტი ერთად — 200 ₾. გადახდა გაკვეთილის შემდეგ, ნაღდი ფულით ან საბანკო გადარიცხვით.',
-      'Training ground — 45 ₾ per hour. City — 50 ₾ per route, or all four routes together for 200 ₾. You pay after the lesson, in cash or by bank transfer.',
-      'Площадка — 45 ₾ за час. Город — 50 ₾ за маршрут или все четыре маршрута вместе — 200 ₾. Оплата после занятия, наличными или банковским переводом.',
+      'მოედანი — 45 ₾ ერთი საათი. ქალაქი — 40 ₾ ერთი მარშრუტი, ან ოთხივე მარშრუტი ერთად — 160 ₾. გადახდა გაკვეთილის შემდეგ, ნაღდი ფულით ან საბანკო გადარიცხვით.',
+      'Training ground — 45 ₾ per hour. City — 40 ₾ per route, or all four routes together for 160 ₾. You pay after the lesson, in cash or by bank transfer.',
+      'Площадка — 45 ₾ за час. Город — 40 ₾ за маршрут или все четыре маршрута вместе — 160 ₾. Оплата после занятия, наличными или банковским переводом.',
     ),
   ],
 ];

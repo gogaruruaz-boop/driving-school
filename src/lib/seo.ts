@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { siteLocales, localeNames, defaultLocale, type Locale } from './locales';
+import { notFound } from 'next/navigation';
+import { siteLocales, localeNames, defaultLocale, isLocale, type Locale } from './locales';
 import { getSiteUrl } from './site-url';
 
-/** Shared link-preview image (1200 × 630, served from /public). */
-export const OG_IMAGE = { url: '/og-image.png', width: 1200, height: 630 } as const;
+/** A square brand preview keeps the logo legible in small search and social thumbnails. */
+export const OG_IMAGE = { url: '/og-image-poti.png', width: 1200, height: 1200 } as const;
 
 export function alternates(locale: Locale, path: string): Metadata['alternates'] {
   const base = getSiteUrl();
@@ -16,6 +17,8 @@ export function alternates(locale: Locale, path: string): Metadata['alternates']
 
 /** Localized title/description + canonical + hreflang + Open Graph for a page key in messages `meta.pages`. */
 export async function pageMetadata(locale: Locale, path: string, key: string, vars: Record<string, string> = {}, opts: { noindex?: boolean; title?: string; description?: string } = {}): Promise<Metadata> {
+  // Metadata can run before the locale layout rejects an unknown root segment (e.g. /ads.txt).
+  if (!isLocale(locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'meta' });
   const title = opts.title ?? t(`pages.${key}.title`, vars);
   const description = opts.description ?? t(`pages.${key}.description`, vars);
@@ -25,6 +28,7 @@ export async function pageMetadata(locale: Locale, path: string, key: string, va
     alternates: alternates(locale, path),
     openGraph: {
       type: 'website',
+      siteName: t('siteName'),
       title,
       description,
       url: `${getSiteUrl()}/${locale}${path}`,

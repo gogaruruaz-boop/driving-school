@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHero, Section } from '@/components/site/section';
 import { GiftBalanceCheck, GiftPurchaseForm } from '@/components/portal/gift-balance';
@@ -19,6 +20,7 @@ export default async function GiftPage({ params }: { params: Promise<{ locale: L
   setRequestLocale(locale);
   const t = await getTranslations('gift');
   const settings = await getSettings();
+  if (!settings.payments.giftCertificates) notFound();
   const enabled = settings.payments.giftCertificates && settings.payments.online && !!activeOnlineProvider(settings.payments.preferredProvider);
   return (
     <>

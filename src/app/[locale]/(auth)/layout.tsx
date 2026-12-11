@@ -20,7 +20,6 @@ export default async function AuthLayout({ children, params }: { children: React
           <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">{children}</main>
         </div>
         <div aria-hidden className="relative hidden overflow-hidden bg-graphite lg:block">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgb(255_255_255/0.08),transparent_60%)]" />
           <div className="absolute right-12 bottom-12 left-12">
             <p className="text-sm text-white/50">{t18n(settings.brand.name, locale)}</p>
             <p className="mt-2 max-w-md text-2xl leading-snug font-semibold text-white">{(messages.auth as Record<string, string>).sideTitle}</p>

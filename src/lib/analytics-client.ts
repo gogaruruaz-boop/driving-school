@@ -1,6 +1,15 @@
 'use client';
 
+import type { AnalyticsEvent, AnalyticsProperties } from './analytics-events';
+import { analyticsPath } from './analytics-events';
+
 const CONSENT_COOKIE = 'ds_consent';
+let analyticsEnabled = false;
+
+/** Configured by the public tracker before child booking effects can emit events. */
+export function setAnalyticsEnabled(enabled: boolean) {
+  analyticsEnabled = enabled;
+}
 
 export function getConsent(): 'analytics' | 'necessary' | null {
   if (typeof document === 'undefined') return null;
@@ -51,19 +60,19 @@ function sessionId(): string {
 }
 
 /** Booking funnel / conversion events. Sent only with analytics consent. */
-export function track(event: string, properties: Record<string, unknown> = {}) {
-  if (getConsent() !== 'analytics') return;
+export function track(event: AnalyticsEvent, properties: AnalyticsProperties = {}) {
+  if (!analyticsEnabled || getConsent() !== 'analytics') return;
   const body = JSON.stringify({
     event,
     properties,
-    path: window.location.pathname,
+    path: analyticsPath(window.location.pathname),
     locale: document.documentElement.lang,
     session: sessionId(),
     utm: readUtm(),
     referrer: document.referrer ? new URL(document.referrer).hostname : null,
   });
-  if (navigator.sendBeacon) navigator.sendBeacon('/api/analytics', new Blob([body], { type: 'application/json' }));
-  else void fetch('/api/analytics', { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, keepalive: true });
+  const queued = navigator.sendBeacon?.('/api/analytics', new Blob([body], { type: 'application/json' }));
+  if (!queued) void fetch('/api/analytics', { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(() => undefined);
   const w = window as unknown as { gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void };
   w.gtag?.('event', event, properties);
   if (event === 'booking_confirmed') w.fbq?.('track', 'Schedule');

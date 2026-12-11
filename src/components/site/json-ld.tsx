@@ -8,7 +8,20 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
 }
 
-/** schema.org DrivingSchool (a LocalBusiness / EducationalOrganization subtype). Only configured facts are included. */
+/** The site identity belongs to the domain even when its homepage redirects to /ka. */
+export function webSiteJsonLd(settings: BusinessSettings, locale: Locale) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${getSiteUrl()}/#website`,
+    url: `${getSiteUrl()}/`,
+    name: t18n(settings.brand.name, locale),
+    alternateName: ['POTI Drive School', 'Avtoskola Poti'],
+    publisher: { '@id': `${getSiteUrl()}/#business` },
+  };
+}
+
+/** Valid schema.org LocalBusiness markup. Only configured facts are included. */
 const DAYS = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 /** Groups identical opening intervals into schema.org OpeningHoursSpecification entries. */
@@ -32,7 +45,8 @@ export function localBusinessJsonLd(settings: BusinessSettings, locale: Locale, 
   const city = t18n(c.city, locale);
   return {
     '@context': 'https://schema.org',
-    '@type': 'DrivingSchool',
+    '@type': 'LocalBusiness',
+    '@id': `${getSiteUrl()}/#business`,
     name,
     ...(alternateName.length ? { alternateName } : {}),
     url: `${getSiteUrl()}/${locale}`,
@@ -60,7 +74,7 @@ export function serviceJsonLd(s: PublicService, locale: Locale, settings: Busine
       '@type': 'Service',
       name: t18n(s.name, locale),
       description: t18n(s.shortDescription, locale),
-      provider: { '@type': 'DrivingSchool', name: t18n(settings.brand.name, locale) },
+      provider: { '@type': 'LocalBusiness', '@id': `${getSiteUrl()}/#business`, name: t18n(settings.brand.name, locale) },
     },
     ...(s.fromPriceTetri !== null ? { priceSpecification: { '@type': 'PriceSpecification', price: (s.fromPriceTetri / 100).toFixed(2), priceCurrency: 'GEL', minPrice: (s.fromPriceTetri / 100).toFixed(2) } } : {}),
   };

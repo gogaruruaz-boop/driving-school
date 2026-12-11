@@ -115,7 +115,7 @@ export function InstructorCard({ instructor, locale, vehicleLabels }: { instruct
   const name = t18n(instructor.name, locale);
   return (
     <article className="flex flex-col overflow-hidden rounded-lg border border-border bg-background">
-      <div className={`relative bg-[linear-gradient(180deg,#f3f3f1,#e6e6e3)] ${instructor.photoUrl ? 'aspect-[4/3]' : 'aspect-[16/7]'}`}>
+      <div className={`relative bg-surface ${instructor.photoUrl ? 'aspect-[4/3]' : 'aspect-[16/7]'}`}>
         {instructor.photoUrl ? (
           <img src={instructor.photoUrl} alt={name} className="absolute inset-0 size-full object-cover" loading="lazy" />
         ) : (

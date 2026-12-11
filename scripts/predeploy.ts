@@ -17,6 +17,11 @@ import { isStrongPassword } from '../src/server/auth/password';
 const log = (m: string) => console.log(`[predeploy] ${m}`);
 
 async function main() {
+  // Preview currently shares the production database. A review build must not migrate or seed it.
+  if (process.env.VERCEL_ENV === 'preview') {
+    log('preview build: database migrations and seed are disabled; apply database changes from production');
+    return;
+  }
   loadEnv();
   const url = resolveDatabaseUrl('migration');
   if (!url) {

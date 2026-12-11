@@ -7,6 +7,13 @@ test('the selected wordmark and active PWA icon stay available offline', async (
   expect(favicon.status()).toBe(200);
   expect(favicon.headers()['content-type']).toMatch(/image\/(?:x-icon|vnd\.microsoft\.icon)/);
   expect((await favicon.body()).subarray(0, 4)).toEqual(Buffer.from([0, 0, 1, 0]));
+  const searchIcon = await request.get('/icons/favicon-96.png');
+  expect(searchIcon.status()).toBe(200);
+  expect(searchIcon.headers()['content-type']).toContain('image/png');
+  const searchIconBytes = await searchIcon.body();
+  expect(searchIconBytes.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  expect(searchIconBytes.readUInt32BE(16)).toBe(96);
+  expect(searchIconBytes.readUInt32BE(20)).toBe(96);
   await acceptNecessaryOnly(context, baseURL!);
   await page.goto('/ka');
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });

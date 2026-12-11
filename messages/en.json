@@ -4,8 +4,8 @@
     "defaultDescription": "Practical driving lessons in Poti, manual and automatic: training ground and city. Choose what you need and message us on WhatsApp or Instagram.",
     "pages": {
       "home": {
-        "title": "Driving school in Poti — driving practice and lessons · Avtoskola Poti",
-        "description": "Avtoskola Poti — practical driving lessons in Poti: training ground and city, manual and automatic. Message us on WhatsApp or Instagram."
+        "title": "Driving school in Poti — Drive School Poti",
+        "description": "Practical driving lessons in Poti: training ground and city, manual and automatic. Book via WhatsApp or online, with no registration."
       },
       "vehicles": {
         "title": "Training cars in Poti",
@@ -132,7 +132,8 @@
         "description": "{description}"
       }
     },
-    "ogImageAlt": "Drive School Poti — driving school in Poti",
+    "ogImageAlt": "POTI Drive School — driving school in Poti",
+    "siteName": "Drive School Poti",
     "alternateName": "Avtoskola Poti"
   },
   "common": {
@@ -1017,7 +1018,9 @@
       "theoryToo": "I'm also interested in theory.",
       "theoryOnly": "I'm interested in theory lessons.",
       "footer": "What times are available?",
-      "price": "Price: {value}"
+      "price": "Price: {value}",
+      "total": "Total: {price}",
+      "arrangeTogether": "I would like to arrange the selected practice and times on WhatsApp."
     },
     "payNote": "You pay in cash or by bank transfer after the lesson. There is no online payment on the website.",
     "title": "Book a lesson",
@@ -1032,7 +1035,12 @@
     "unavailable": "Unavailable",
     "sumPrice": "Price",
     "calendarSingleLesson": "The calendar books one lesson. We will arrange the remaining routes on WhatsApp.",
-    "paymentNote": "Payment after the lesson"
+    "paymentNote": "Payment after the lesson",
+    "practiceHint": "Choose the training ground, the city, or both.",
+    "groundSelection": "1 hour — {price}",
+    "routeSelection": "Routes: {count} — {price}",
+    "totalLabel": "Total",
+    "combinedWhatsapp": "We will arrange the training ground and city times together on WhatsApp."
   },
   "contactFab": {
     "label": "Contact us",

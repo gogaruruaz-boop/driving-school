@@ -1,9 +1,12 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { at, ids, nextWeekday, rawSql, resetDatabase } from './helpers';
 import { createHolds } from '@/server/booking/holds';
 import { confirmCheckout } from '@/server/booking/checkout';
 import { cancelBooking, flagBookingsForException, reassignBooking, reassignmentOptions, rescheduleBooking, updateLessonStatus } from '@/server/booking/lifecycle';
 import { DomainError } from '@/server/errors';
+import { recordManualPayment } from '@/server/payments/service';
+import { createPackagePurchase } from '@/server/packages';
 
 let I: Awaited<ReturnType<typeof ids>>;
 const db = rawSql();
@@ -244,5 +247,104 @@ describe('maintenance conflicts and reassignment', () => {
     `;
     const hold = await createHolds({ serviceId: I.service.stage1, transmission: 'manual', durationMinutes: 60, starts: [at(WED, '12:00')], locale: 'ka' });
     expect(hold.outcomes[0].ok).toBe(false);
+  });
+});
+
+describe('city catalogue price migration', () => {
+  it('updates new city quotes and the four-route offer without repricing other rates or existing financial records', async () => {
+    try {
+      // Recreate the old live catalogue beside separately configured prices that must survive the migration.
+      await db`update service_durations set price_tetri = 5000 where service_id = ${I.service.stage2} and duration_minutes = 30`;
+      await db`update service_durations set price_tetri = 5000 where service_id = ${I.service.mock_exam}`;
+      const custom = (await db<{ id: string }[]>`
+        insert into service_durations (service_id, transmission, duration_minutes, price_tetri)
+        values (${I.service.stage2}, 'manual', 45, 6500) returning id
+      `)[0];
+      const oldDescription = {
+        ka: 'ქალაქში 4 მარშრუტი — 200 ₾.',
+        en: '4 city routes — 200 ₾. Keep this note.',
+        ru: '4 маршрута в городе — 200 ₾.',
+      };
+      const pkg = (await db<{ id: string }[]>`
+        update lesson_packages set price_tetri = 20000, description = ${db.json(oldDescription)}
+        where slug = 'city-four-routes' returning id
+      `)[0];
+      const otherPackage = (await db<{ id: string }[]>`
+        insert into lesson_packages (slug, name, description, service_id, lessons_count, duration_minutes, price_tetri)
+        select 'city-price-migration-control', name, description, service_id, 4, 30, 20000
+        from lesson_packages where id = ${pkg.id} returning id
+      `)[0];
+      const oldFaq = {
+        ka: 'მოედანი — 45 ₾ ერთი საათი. ქალაქი — 50 ₾ ერთი მარშრუტი, ან ოთხივე მარშრუტი ერთად — 200 ₾. გადახდა გაკვეთილის შემდეგ, ნაღდი ფულით ან საბანკო გადარიცხვით.',
+        en: 'Training ground — 45 ₾ per hour. City — 50 ₾ per route, or all four routes together for 200 ₾. You pay after the lesson, in cash or by bank transfer.',
+        ru: 'Площадка — 45 ₾ за час. Город — 50 ₾ за маршрут или все четыре маршрута вместе — 200 ₾. Оплата после занятия, наличными или банковским переводом.',
+        extra: 'Preserve this additional locale.',
+      };
+      const faq = (await db<{ id: string }[]>`
+        update faqs set answer = ${db.json(oldFaq)}
+        where question->>'ka' = 'რა ღირს მართვის პრაქტიკა?' returning id
+      `)[0];
+      expect(faq, 'the migrated public price FAQ is seeded').toBeDefined();
+      const otherFaq = (await db<{ id: string }[]>`
+        insert into faqs (question, answer)
+        values (${db.json({ ka: 'Other prices' })}, ${db.json(oldFaq)}) returning id
+      `)[0];
+      const customized = { ...oldFaq, ru: 'Отредактированный ответ владельца: 50 ₾, 200 ₾.' };
+      const customFaq = (await db<{ id: string }[]>`
+        insert into faqs (question, answer)
+        values (${db.json({ ka: 'რა ღირს მართვის პრაქტიკა?' })}, ${db.json(customized)}) returning id
+      `)[0];
+      const { bookingId } = await holdAndConfirm({ start: at(WED, '11:00'), vehicle: I.vehicle['002'], phone: '+995555000401' });
+      const historicalBooking = (await db`select student_id from bookings where id = ${bookingId}`)[0];
+      const purchase = await createPackagePurchase(historicalBooking.student_id, pkg.id, null);
+      const staff = (await db<{ id: string }[]>`select id from profiles where role_key = 'accountant' limit 1`)[0];
+      const payment = await recordManualPayment({ bookingId, method: 'cash', amountTetri: 5000 }, staff);
+      const bookingBefore = (await db`select status, price_tetri, total_tetri, paid_tetri, payment_status from bookings where id = ${bookingId}`)[0];
+      const purchaseBefore = (await db`select price_tetri, lessons_total, status from package_purchases where id = ${purchase.id}`)[0];
+      const paymentBefore = (await db`select amount_tetri, status from payments where id = ${payment.id}`)[0];
+      expect(bookingBefore).toMatchObject({ status: 'confirmed', price_tetri: 5000, total_tetri: 5000, paid_tetri: 5000 });
+      expect(purchaseBefore.price_tetri).toBe(20000);
+
+      const migration = readFileSync(new URL('../../supabase/migrations/20261218000000_city_route_price.sql', import.meta.url), 'utf8');
+      await db.unsafe(migration);
+      await db.unsafe(migration); // Reapplying the guarded data change must not alter history or custom copy.
+
+      expect((await db`select price_tetri from service_durations where service_id = ${I.service.stage2} and duration_minutes = 30`)[0].price_tetri).toBe(4000);
+      expect((await db`select price_tetri from service_durations where service_id = ${I.service.stage1}`)[0].price_tetri).toBe(4500);
+      expect((await db`select price_tetri from service_durations where service_id = ${I.service.mock_exam}`)[0].price_tetri).toBe(5000);
+      expect((await db`select price_tetri from service_durations where id = ${custom.id}`)[0].price_tetri).toBe(6500);
+      expect((await db`select price_tetri from lesson_packages where id = ${otherPackage.id}`)[0].price_tetri).toBe(20000);
+      const currentPackage = (await db<{ price_tetri: number; description: Record<string, string> }[]>`select price_tetri, description from lesson_packages where id = ${pkg.id}`)[0];
+      expect(currentPackage.price_tetri).toBe(16000);
+      for (const description of Object.values(currentPackage.description)) expect(description).toContain('160 ₾');
+      expect(currentPackage.description.en).toContain('Keep this note.');
+      const faqAfter = (await db<{ answer: Record<string, string> }[]>`select answer from faqs where id = ${faq.id}`)[0].answer;
+      for (const locale of ['ka', 'en', 'ru']) {
+        expect(faqAfter[locale]).toContain('45 ₾');
+        expect(faqAfter[locale]).toContain('40 ₾');
+        expect(faqAfter[locale]).toContain('160 ₾');
+        expect(faqAfter[locale]).not.toMatch(/\b(?:50|200) ₾/);
+      }
+      expect(faqAfter.extra).toBe(oldFaq.extra);
+      expect((await db`select answer from faqs where id = ${otherFaq.id}`)[0].answer).toEqual(oldFaq);
+      const customAfter = (await db<{ answer: Record<string, string> }[]>`select answer from faqs where id = ${customFaq.id}`)[0].answer;
+      expect(customAfter.ka).toBe(faqAfter.ka);
+      expect(customAfter.en).toBe(faqAfter.en);
+      expect(customAfter.ru).toBe(customized.ru);
+      expect(customAfter.extra).toBe(oldFaq.extra);
+      expect((await db`select status, price_tetri, total_tetri, paid_tetri, payment_status from bookings where id = ${bookingId}`)[0]).toEqual(bookingBefore);
+      expect((await db`select price_tetri, lessons_total, status from package_purchases where id = ${purchase.id}`)[0]).toEqual(purchaseBefore);
+      expect((await db`select amount_tetri, status from payments where id = ${payment.id}`)[0]).toEqual(paymentBefore);
+
+      const next = await createHolds({ serviceId: I.service.stage2, transmission: 'automatic', durationMinutes: 30, vehicleId: I.vehicle['002'], starts: [at(WED, '14:00')], locale: 'ka' });
+      const newOutcome = next.outcomes[0];
+      expect(newOutcome.ok).toBe(true);
+      if (!newOutcome.ok) throw new Error('new city route hold failed');
+      expect((await db`select price_tetri from bookings where id = ${newOutcome.bookingId}`)[0].price_tetri).toBe(4000);
+      expect((await createPackagePurchase(historicalBooking.student_id, pkg.id, null)).priceTetri).toBe(16000);
+    } finally {
+      await resetDatabase();
+      I = await ids();
+    }
   });
 });

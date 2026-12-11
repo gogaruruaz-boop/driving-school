@@ -4,8 +4,8 @@
     "defaultDescription": "მართვის პრაქტიკული გაკვეთილები ფოთში, მექანიკაზე და ავტომატიკაზე: მოედანი და ქალაქი. აირჩიეთ სასურველი და მოგვწერეთ WhatsApp-ზე ან Instagram-ზე.",
     "pages": {
       "home": {
-        "title": "ავტოსკოლა ფოთში — მართვის პრაქტიკა და გაკვეთილები · Avtoskola Poti",
-        "description": "Avtoskola Poti — მართვის პრაქტიკული გაკვეთილები ფოთში: მოედანი და ქალაქი, მექანიკა და ავტომატიკა. მოგვწერეთ WhatsApp-ზე ან Instagram-ზე."
+        "title": "ავტოსკოლა ფოთში — Drive School Poti",
+        "description": "მართვის პრაქტიკული გაკვეთილები ფოთში: მოედანი და ქალაქი, მექანიკა და ავტომატიკა. ჩაწერა WhatsApp-ზე ან ონლაინ, რეგისტრაციის გარეშე."
       },
       "vehicles": {
         "title": "სასწავლო ავტომობილები ფოთში",
@@ -132,7 +132,8 @@
         "description": "{description}"
       }
     },
-    "ogImageAlt": "Drive School Poti — ავტოსკოლა ფოთში",
+    "ogImageAlt": "POTI Drive School — ავტოსკოლა ფოთში",
+    "siteName": "Drive School Poti",
     "alternateName": "Avtoskola Poti"
   },
   "common": {
@@ -1017,7 +1018,9 @@
       "theoryToo": "თეორიაც მაინტერესებს.",
       "theoryOnly": "მაინტერესებს თეორიის გაკვეთილები.",
       "footer": "რომელი დროა თავისუფალი?",
-      "price": "ფასი: {value}"
+      "price": "ფასი: {value}",
+      "total": "სულ: {price}",
+      "arrangeTogether": "მსურს არჩეული პრაქტიკისა და დროის WhatsApp-ში შეთანხმება."
     },
     "payNote": "გადახდა ნაღდი ფულით ან საბანკო გადარიცხვით, გაკვეთილის შემდეგ. საიტზე ონლაინ გადახდა არ არის.",
     "title": "გაკვეთილზე ჩაწერა",
@@ -1032,7 +1035,12 @@
     "unavailable": "არ არის ხელმისაწვდომი",
     "sumPrice": "ფასი",
     "calendarSingleLesson": "კალენდარში ჯავშნით ერთ გაკვეთილს. დანარჩენ მარშრუტებზე WhatsApp-ში შევთანხმდებით.",
-    "paymentNote": "გადახდა გაკვეთილის შემდეგ"
+    "paymentNote": "გადახდა გაკვეთილის შემდეგ",
+    "practiceHint": "შეგიძლიათ აირჩიოთ მოედანი, ქალაქი ან ორივე.",
+    "groundSelection": "1 საათი — {price}",
+    "routeSelection": "{count} მარშრუტი — {price}",
+    "totalLabel": "სულ",
+    "combinedWhatsapp": "მოედნისა და ქალაქის დროს ერთად WhatsApp-ში შევათანხმებთ."
   },
   "contactFab": {
     "label": "დაგვიკავშირდით",

@@ -8,7 +8,7 @@ import { WhatsAppIcon } from '@/components/site/brand-icons';
 import { PotiRoute } from '@/components/site/poti-route';
 import { ContactBlock, FaqList, ReviewsBlock } from '@/components/site/blocks';
 import { QuickChooser, type ChooserService } from '@/components/site/quick-chooser';
-import { JsonLd, localBusinessJsonLd } from '@/components/site/json-ld';
+import { JsonLd, localBusinessJsonLd, webSiteJsonLd } from '@/components/site/json-ld';
 import { getContent, getFaqs, getBusinessHours, getPackages, getPublicServices, getPublicVehicles, getLocations, getPublishedReviews, type PublicService } from '@/server/catalog';
 import { getSettings } from '@/server/settings';
 import { isPreviewMode } from '@/server/content';
@@ -73,6 +73,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   return (
     <div className="site-home">
       <JsonLd data={localBusinessJsonLd(settings, locale, services, hours, [tmeta('alternateName')])} />
+      <JsonLd data={webSiteJsonLd(settings, locale)} />
       <section id="start" className="home-intro">
         <div className="container-page home-hero-grid">
           <div className="hero-poster">
@@ -177,7 +178,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </Section>
       )}
 
-      {reviews.count > 0 && <Section className="home-section"><SectionHeader title={t('refresh.reviewsTitle')} /><ReviewsBlock data={reviews} locale={locale} /></Section>}
+      {settings.site.showReviews && reviews.count > 0 && <Section className="home-section"><SectionHeader title={t('refresh.reviewsTitle')} /><ReviewsBlock data={reviews} locale={locale} /></Section>}
       {faqs.length > 0 && (
         <Section id="faq" className="home-section">
           <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
