@@ -351,7 +351,8 @@
   font-size: 36px;
   line-height: 1.22;
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: 0.012em;
+  word-spacing: 0.04em;
 }
 .home-description {
   position: relative;
@@ -367,14 +368,14 @@
   position: absolute;
   z-index: 0;
   width: 150px;
-  height: 300px;
-  right: -12px;
+  height: calc(100% - 40px);
+  right: -36px;
   top: 35px;
   color: var(--brand);
   pointer-events: none;
 }
-.poti-route-road { stroke: currentColor; stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; }
-.poti-route-marking { stroke: var(--background); stroke-width: 5; stroke-dasharray: 20 22; stroke-linecap: round; stroke-linejoin: round; }
+.poti-route-road { stroke: currentColor; stroke-width: 24; stroke-linecap: butt; stroke-linejoin: bevel; }
+.poti-route-marking { stroke: var(--background); stroke-width: 3; stroke-dasharray: 16 22; stroke-linecap: butt; stroke-linejoin: bevel; }
 .home-prices {
   border-top: 1px solid var(--border);
 }
@@ -468,7 +469,7 @@
   .hero-poster { padding-block: 42px; }
   .site-shell .home-title { font-size: 52px; line-height: 1.18; }
   .home-description { font-size: 15px; }
-  .road-curve { width: 210px; height: 400px; right: 3%; top: 20px; }
+  .road-curve { width: 210px; right: 3%; top: 20px; }
   .home-section { padding-block: 52px; }
   .home-section h2 { font-size: 28px; }
   .lesson-row { grid-template-columns: 1fr 2fr; gap: 48px; padding-block: 28px; }
@@ -479,6 +480,6 @@
   .home-hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: center; }
   .hero-poster { padding-block: 32px; }
   .site-shell .home-title { font-size: 60px; }
-  .road-curve { width: 210px; height: 390px; right: -12px; top: 8px; mask-image: none; }
+  .road-curve { width: 210px; height: calc(100% - 32px); right: -12px; top: 8px; mask-image: none; }
   .hero-offer { padding-block: 32px; }
 }
