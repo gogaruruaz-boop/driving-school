@@ -1,0 +1,485 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+ * Design tokens. The brand accent (--brand) is configured in Admin → Settings and injected at runtime
+ * on <html style="--brand: ...">; every other colour derives from these tokens.
+ */
+:root {
+  --brand: #2348d6;
+  --brand-foreground: #ffffff;
+  --brand-hover: color-mix(in oklab, var(--brand) 86%, black);
+  --brand-soft: color-mix(in oklab, var(--brand) 8%, white);
+  --brand-ring: color-mix(in oklab, var(--brand) 35%, transparent);
+
+  --background: #ffffff;
+  --surface: #f5f5f3;
+  --surface-2: #ececea;
+  --foreground: #17181a;
+  --graphite: #232427;
+  --muted-foreground: #5f6166;
+  --subtle-foreground: #8b8d92;
+  --border: #e4e4e0;
+  --border-strong: #cfcfca;
+  --input: #d9d9d4;
+
+  --success: #12794a;
+  --success-soft: #e7f4ed;
+  --warning: #9a5a06;
+  --warning-soft: #fbf1df;
+  --danger: #b92a2a;
+  --danger-soft: #fbeaea;
+  --info: #2457a6;
+  --info-soft: #e9f0fb;
+
+  /* Messenger buttons (icon contrast >= 3:1 against the white glyph) */
+  --whatsapp: #148447;
+  --whatsapp-hover: #106b3b;
+  --instagram: #c13584;
+  --instagram-hover: #a82c72;
+
+  /* Booking status palette (always paired with a text label) */
+  --status-pending: #b7791f;
+  --status-confirmed: #2f5fc4;
+  --status-paid: #15803d;
+  --status-progress: #6d4fc2;
+  --status-completed: #4b5563;
+  --status-cancelled: #9ca3af;
+  --status-noshow: #be3455;
+  --status-maintenance: #78716c;
+  --status-unavailable: #a8a29e;
+  --status-hold: #0e7490;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+
+  --shadow-xs: 0 1px 1px rgb(16 17 19 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(16 17 19 / 0.05), 0 1px 1px rgb(16 17 19 / 0.03);
+  --shadow-md: 0 1px 2px rgb(16 17 19 / 0.04), 0 8px 24px -12px rgb(16 17 19 / 0.14);
+  --shadow-lg: 0 2px 4px rgb(16 17 19 / 0.04), 0 24px 48px -20px rgb(16 17 19 / 0.22);
+
+  --header-height: 68px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-noto-sans), var(--font-noto-georgian), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-graphite: var(--graphite);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-instagram: var(--instagram);
+  --color-instagram-hover: var(--instagram-hover);
+
+  --color-status-pending: var(--status-pending);
+  --color-status-confirmed: var(--status-confirmed);
+  --color-status-paid: var(--status-paid);
+  --color-status-progress: var(--status-progress);
+  --color-status-completed: var(--status-completed);
+  --color-status-cancelled: var(--status-cancelled);
+  --color-status-noshow: var(--status-noshow);
+  --color-status-maintenance: var(--status-maintenance);
+  --color-status-unavailable: var(--status-unavailable);
+  --color-status-hold: var(--status-hold);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-lg);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --ease-out: var(--ease-out);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-height) + 16px);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'kern', 'liga';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  :lang(ka) h1,
+  :lang(ka) h2,
+  :lang(ka) h3 {
+    letter-spacing: 0;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  input[type='number']::-webkit-inner-spin-button {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 24px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 32px;
+    }
+  }
+  /* Small uppercase labels — never uppercase Georgian (would render as Mtavruli). */
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  :lang(ka) .eyebrow {
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 13px;
+  }
+  .prose-legal h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    color: var(--muted-foreground);
+    line-height: 1.75;
+  }
+  .prose-legal blockquote {
+    border-left: 3px solid var(--border-strong);
+    background: var(--surface);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    margin: 0 0 1.5rem;
+  }
+  .stripes {
+    background-color: var(--surface-2);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Floating controls sit above the mobile sticky booking bar when a page shows one. */
+@media (width < 48rem) {
+  body:has([data-sticky-cta]) .contact-fab,
+  body:has([data-sticky-cta]) .consent-banner {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Owner-approved white/graphite/cobalt identity, scoped to public pages and the mobile-menu portal.
+   Galio is reserved for the hero; FiraGO handles body copy, controls and numerals. */
+.site-shell {
+  --font-sans: var(--font-public-body), ui-sans-serif, system-ui, sans-serif;
+  --brand: #2355d8;
+  --landmark-red: #ce3830;
+  --brand-hover: color-mix(in oklab, var(--brand) 85%, black);
+  --brand-soft: color-mix(in oklab, var(--brand) 7%, var(--background));
+  --brand-ring: color-mix(in oklab, var(--brand) 30%, transparent);
+  --whatsapp: #148447;
+  --whatsapp-hover: #106b3b;
+  --whatsapp-foreground: #ffffff;
+  --whatsapp-link: #106b3b;
+  --button-radius: 8px;
+  --background: #ffffff;
+  --foreground: #20262e;
+  --graphite: var(--foreground);
+  --muted-foreground: #4b5664;
+  --subtle-foreground: var(--muted-foreground);
+  --surface: #f1f4f8;
+  --surface-2: #e6ebf1;
+  --border: #d5dce5;
+  --border-strong: #acb8c6;
+  --input: var(--border-strong);
+  --header-height: 60px;
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  line-height: 1.55;
+  color: var(--foreground);
+  background: var(--background);
+}
+.site-page { position: relative; isolation: isolate; }
+.poti-roadscape {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--brand);
+}
+.poti-roadscape svg {
+  position: absolute;
+  width: max(100%, 850px);
+  height: auto;
+  opacity: 0.065;
+}
+.roadscape-first { top: 70px; right: -290px; }
+.roadscape-second { top: 1520px; left: -330px; transform: scaleX(-1); }
+.roadscape-road { stroke: currentColor; stroke-width: 68; stroke-linecap: round; stroke-linejoin: round; }
+.roadscape-marking { stroke: var(--background); stroke-width: 3; stroke-dasharray: 14 16; }
+.roadscape-side-street { stroke: currentColor; stroke-width: 18; }
+.footer-brand { position: relative; padding-right: 74px; min-height: 128px; }
+.footer-brand .poti-lighthouse { position: absolute; right: 0; top: 0; width: 56px; height: 124px; color: var(--landmark-red); }
+.poti-lighthouse .lighthouse-structure { fill: none; stroke: var(--foreground); stroke-width: 1.5; }
+.poti-lighthouse .lighthouse-band { fill: currentColor; }
+.poti-lighthouse .lighthouse-light { fill: var(--background); stroke: currentColor; stroke-width: 1.5; }
+@media (width >= 64rem) {
+  .poti-roadscape svg { width: max(100%, 1200px); opacity: 0.055; }
+  .roadscape-first { right: -130px; top: 20px; }
+  .roadscape-second { left: -200px; top: 1150px; }
+}
+@media print { .poti-roadscape, .poti-lighthouse { display: none; } }
+.site-shell h2,
+.site-shell h3,
+.site-shell strong,
+.site-shell .font-semibold,
+.site-shell .font-bold {
+  font-weight: 600;
+}
+.site-shell h1,
+.site-shell h2,
+.site-shell h3 {
+  text-wrap: wrap;
+}
+.site-shell .text-xs { font-size: 13px; font-weight: 500; }
+.site-shell .whatsapp-button {
+  background: var(--whatsapp);
+  color: var(--whatsapp-foreground);
+  font-weight: 600;
+}
+.site-shell .whatsapp-button:hover { background: var(--whatsapp-hover); }
+.site-shell .ui-button:not(.rounded-full),
+.site-shell .whatsapp-button:not(.rounded-full) { border-radius: var(--button-radius); }
+.site-shell .whatsapp-button:focus-visible { outline-color: var(--whatsapp-link); }
+.site-shell a[href^="https://wa.me/"]:not(.whatsapp-button) { color: var(--whatsapp-link); }
+.lesson-chooser legend { color: var(--foreground); font-size: 14px; font-weight: 500; }
+.site-header { background: var(--background); }
+.site-header-inner { height: var(--header-height); }
+.site-wordmark { letter-spacing: -0.035em; }
+.site-brand-image { display: block; flex: none; max-width: 100%; height: auto; object-fit: contain; }
+.site-brand-compact { width: 128px; max-height: 40px; }
+.site-brand-full { width: 184px; max-height: 72px; }
+.site-header .site-brand-full { width: 156px; max-height: 56px; }
+.site-brand-upload { width: auto; height: 32px; max-width: 48px; flex: none; object-fit: contain; }
+.site-brand-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: -0.025em; }
+.site-header-cta { color: var(--brand); }
+.home-intro { padding-block: 0 26px; }
+.home-hero-grid { display: grid; }
+.hero-poster { position: relative; isolation: isolate; overflow: hidden; padding-block: 27px 28px; }
+.hero-eyebrow { position: relative; z-index: 1; font-size: 14px; font-weight: 600; color: var(--foreground); }
+.site-shell .home-title {
+  font-family: var(--font-public-display), var(--font-public-body), sans-serif;
+  position: relative;
+  z-index: 1;
+  max-width: min(72%, 7em);
+  margin-top: 20px;
+  font-size: 36px;
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: 0.012em;
+  word-spacing: 0.04em;
+}
+.home-description {
+  position: relative;
+  z-index: 1;
+  max-width: 23ch;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+.road-curve {
+  position: absolute;
+  z-index: 0;
+  width: 150px;
+  height: calc(100% - 40px);
+  right: -36px;
+  top: 35px;
+  color: var(--brand);
+  pointer-events: none;
+}
+.poti-route-road { stroke: currentColor; stroke-width: 24; stroke-linecap: butt; stroke-linejoin: bevel; }
+.poti-route-marking { stroke: var(--background); stroke-width: 3; stroke-dasharray: 16 22; stroke-linecap: butt; stroke-linejoin: bevel; }
+.home-prices {
+  border-top: 1px solid var(--border);
+}
+.home-prices > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-block: 15px;
+}
+.home-prices dt { min-width: 0; font-size: 14px; }
+.home-prices dd { flex-shrink: 0; }
+.home-price {
+  display: inline-block;
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.home-price-unit { margin-left: 5px; font-size: 13px; font-weight: 500; color: var(--muted-foreground); }
+.hero-actions { display: grid; margin-top: 22px; }
+.hero-primary {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: var(--button-radius);
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.home-choose { background: var(--surface); }
+.home-choose .container-page > div:has(> div > h2) { margin-bottom: 0; }
+.choice-segments {
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--button-radius);
+}
+.choice-segments > button + button { border-left: 1px solid var(--border-strong); }
+.choice-segments > button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+.home-section {
+  border-top: 1px solid var(--border);
+  padding-block: 36px;
+}
+.home-section .container-page > div:has(> div > h2) { margin-bottom: 24px; }
+.home-section h2 { font-size: 23px; line-height: 1.35; letter-spacing: -0.025em; }
+.lesson-row {
+  display: grid;
+  gap: 12px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--border);
+}
+.lesson-row:first-child { padding-top: 0; }
+.lesson-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.lesson-row h3 { font-size: 21px; line-height: 1.35; letter-spacing: -0.02em; }
+.lesson-row > div:first-child > span { color: var(--brand); }
+.home-text-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border-strong);
+}
+.home-text-link:hover { text-decoration-color: currentColor; }
+.fleet-row { display: flex; min-width: 0; align-items: center; gap: 14px; padding-block: 12px; }
+.fleet-image { width: 104px; flex: none; aspect-ratio: 4 / 3; background-image: none; background-color: transparent; }
+.site-shell:has(.site-home) .contact-fab { display: none; }
+@media (width < 40rem) {
+  .site-shell .container-page { padding-inline: 20px; }
+  .site-shell main h1:not(.home-title) { font-size: 28px; line-height: 1.25; }
+  .site-shell main h2:not(.sr-only) { font-size: 23px; line-height: 1.3; }
+}
+@media (width < 23rem) {
+  .site-shell .home-title { font-size: 32px; }
+  .home-prices > div { gap: 8px; }
+  .home-prices dt { font-size: 13px; }
+  .home-price-unit { display: block; margin: 3px 0 0; }
+}
+@media (width >= 48rem) {
+  .home-intro { padding-block: 0 48px; }
+  .hero-poster { padding-block: 42px; }
+  .site-shell .home-title { font-size: 52px; line-height: 1.18; }
+  .home-description { font-size: 15px; }
+  .road-curve { width: 210px; right: 3%; top: 20px; }
+  .home-section { padding-block: 52px; }
+  .home-section h2 { font-size: 28px; }
+  .lesson-row { grid-template-columns: 1fr 2fr; gap: 48px; padding-block: 28px; }
+  .fleet-image { width: 160px; }
+}
+@media (width >= 64rem) {
+  .home-intro { padding-block: 32px 60px; }
+  .home-hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .hero-poster { padding-block: 32px; }
+  .site-shell .home-title { font-size: 60px; }
+  .road-curve { width: 210px; height: calc(100% - 32px); right: -12px; top: 8px; mask-image: none; }
+  .hero-offer { padding-block: 32px; }
+}

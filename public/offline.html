@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #17181a; --muted: #5f6368; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121314; --fg: #f1f2f3; --muted: #a0a4a8; } }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--fg);
+    font-family: "Noto Sans Georgian", "Noto Sans", system-ui, sans-serif; padding: 24px; box-sizing: border-box; }
+  main { max-width: 420px; text-align: center; }
+  h1 { font-size: 20px; margin: 16px 0 8px; }
+  p { color: var(--muted); margin: 4px 0; line-height: 1.5; }
+  button { margin-top: 20px; height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/icon-192.png" width="56" height="56" alt="">
+  <h1>ინტერნეტთან კავშირი არ არის</h1>
+  <p>შეამოწმეთ კავშირი და სცადეთ ხელახლა.</p>
+  <p lang="en">You are offline. Check your connection and try again.</p>
+  <p lang="ru">Нет подключения к интернету. Проверьте соединение и повторите попытку.</p>
+  <button type="button" onclick="location.reload()">↻</button>
+</main>
+</body>
+</html>
