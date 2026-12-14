@@ -6,8 +6,12 @@ import { runAction } from '@/server/actions';
 import { requirePermission } from '@/server/auth/guards';
 import { audit } from '@/server/audit';
 import { sql } from '@/server/db';
+import { getSettingsUncached } from '@/server/settings';
 import { dispatchDue } from '@/server/notifications/service';
 import { TEMPLATE_KEYS } from '@/server/notifications/templates';
+import { findLinkedChat, sendTelegramText, telegramConfigured, telegramLinkCode } from '@/server/notifications/telegram-link';
+import { getTranslations } from 'next-intl/server';
+import { isLocale } from '@/lib/locales';
 
 export async function saveTemplateAction(raw: { key: string; channel: string; locale: string; subject: string; body: string; isActive: boolean }) {
   return runAction(async () => {
@@ -34,5 +38,49 @@ export async function retryFailedAction() {
     await audit(user, 'notifications.retry', 'notification', null, { after: { count: r.length } });
     revalidatePath('/[locale]/admin/notifications', 'page');
     return { count: r.length };
+  });
+}
+
+async function setOwnerTelegram(chatId: string, locale: 'ka' | 'en' | 'ru', userId: string) {
+  const settings = await getSettingsUncached();
+  const next = { ...settings, notifications: { ...settings.notifications, adminTelegramChatId: chatId, adminTelegramLocale: locale } };
+  await sql`update business_settings set data = ${sql.json(next as never)}, updated_by = ${userId}, updated_at = now() where id = 1`;
+}
+
+/** Saves the chat that pressed Start with this staff member's code; staff alerts then go there. */
+export async function connectTelegramAction(raw: { locale: string }) {
+  return runAction(async () => {
+    const user = await requirePermission('notifications.manage');
+    const locale = isLocale(raw.locale) ? raw.locale : 'ka';
+    if (!telegramConfigured()) return { connected: false };
+    const chat = await findLinkedChat(telegramLinkCode(user.id));
+    if (!chat) return { connected: false };
+    await setOwnerTelegram(chat.chatId, locale, user.id);
+    const t = await getTranslations({ locale, namespace: 'admin.notificationsPage.telegram' });
+    await sendTelegramText(chat.chatId, t('connectedMessage'));
+    await audit(user, 'telegram.connect', 'business_settings', '1');
+    revalidatePath('/[locale]/admin/notifications', 'page');
+    return { connected: true };
+  });
+}
+
+export async function disconnectTelegramAction() {
+  return runAction(async () => {
+    const user = await requirePermission('notifications.manage');
+    await setOwnerTelegram('', 'ka', user.id);
+    await audit(user, 'telegram.disconnect', 'business_settings', '1');
+    revalidatePath('/[locale]/admin/notifications', 'page');
+    return {};
+  });
+}
+
+export async function testTelegramAction() {
+  return runAction(async () => {
+    await requirePermission('notifications.manage');
+    const settings = await getSettingsUncached();
+    const chat = settings.notifications.adminTelegramChatId;
+    if (!chat) return { sent: false };
+    const t = await getTranslations({ locale: settings.notifications.adminTelegramLocale, namespace: 'admin.notificationsPage.telegram' });
+    return { sent: await sendTelegramText(chat, t('testMessage')) };
   });
 }

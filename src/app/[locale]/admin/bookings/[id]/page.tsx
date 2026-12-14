@@ -6,14 +6,18 @@ import { Alert } from '@/components/ui/alert';
 import { KeyValue, PageHeader, Panel } from '@/components/admin/ui';
 import { StatusBadge } from '@/components/booking/status-badge';
 import { BookingActions } from '@/components/admin/booking-actions';
+import { buttonVariants } from '@/components/ui/button';
+import { WhatsAppIcon } from '@/components/site/brand-icons';
 import { requirePagePermission } from '@/server/auth/guards';
 import { getBookingDetail } from '@/server/admin/bookings';
 import { adminOptions } from '@/server/admin/options';
+import { getSettings } from '@/server/settings';
+import { whatsappLink } from '@/lib/contact-links';
 import { formatMoney } from '@/lib/money';
 import { formatDate, formatDateTime, formatTime } from '@/lib/time';
 import { formatPhone } from '@/lib/phone';
 import { t18n } from '@/lib/i18n-text';
-import type { Locale } from '@/lib/locales';
+import { isLocale, type Locale } from '@/lib/locales';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,6 +33,19 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
   const tt = await getTranslations('transmission');
   const tp = await getTranslations('status.payment');
   const opts = await adminOptions();
+  const settings = await getSettings();
+
+  // One-tap WhatsApp messages to the customer, written in the customer's language; staff check and send them.
+  const customerLocale: Locale = isLocale(b.locale) ? b.locale : 'ka';
+  const tw = await getTranslations({ locale: customerLocale, namespace: 'admin.booking.wa' });
+  const firstName = (b.student_name ?? '').split(' ')[0];
+  const business = t18n(settings.brand.name, customerLocale);
+  const waBooking = b.student_phone
+    ? whatsappLink(b.student_phone, tw('bookingText', { name: firstName, business, reference: b.reference, date: formatDate(b.starts_at, customerLocale, 'long'), time: formatTime(b.starts_at, customerLocale) }))
+    : null;
+  const lessonDone = b.status === 'completed' || (b.ends_at.getTime() < Date.now() && !['cancelled', 'no_show', 'hold', 'expired'].includes(b.status));
+  const reviewUrl = /^https:\/\//.test(settings.contact.googleReviewUrl) ? settings.contact.googleReviewUrl : '';
+  const waReview = b.student_phone && lessonDone && reviewUrl ? whatsappLink(b.student_phone, tw('reviewText', { name: firstName, business, url: reviewUrl })) : null;
 
   return (
     <>
@@ -115,6 +132,23 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
                   {formatPhone(b.student_phone)}
                 </a>
                 {b.student_email && <span className="text-muted-foreground">{b.student_email}</span>}
+                {(waBooking || waReview) && (
+                  <div className="mt-3 grid gap-2 border-t border-border pt-3">
+                    <div className="flex flex-wrap gap-2">
+                      {waBooking && (
+                        <a href={waBooking} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
+                          <WhatsAppIcon className="size-4" /> {t('wa.message')}
+                        </a>
+                      )}
+                      {waReview && (
+                        <a href={waReview} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
+                          <WhatsAppIcon className="size-4" /> {t('wa.askReview')}
+                        </a>
+                      )}
+                    </div>
+                    <p className="text-xs text-muted-foreground">{t('wa.hint')}</p>
+                  </div>
+                )}
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">—</p>

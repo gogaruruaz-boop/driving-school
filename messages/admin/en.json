@@ -226,6 +226,13 @@
         "start": "Lesson started",
         "complete": "Completed",
         "no_show": "No-show"
+      },
+      "wa": {
+        "message": "Message on WhatsApp",
+        "askReview": "Ask for a Google review",
+        "hint": "Opens WhatsApp with a prepared message — check it and press send.",
+        "bookingText": "Hello {name}! This is {business} about your booking {reference}: {date} at {time}.",
+        "reviewText": "Hello {name}! Thank you for choosing {business}. Tell us how your lesson went — leave a review on Google: {url}"
       }
     },
     "newBooking": {
@@ -782,7 +789,8 @@
         "password_reset": "Password reset",
         "review_request": "Review request",
         "vehicle_issue_reported": "Staff: car issue reported",
-        "time_off_requested": "Staff: time-off request"
+        "time_off_requested": "Staff: time-off request",
+        "booking_new": "Staff: new website booking"
       },
       "channel": "Channel",
       "subject": "Subject",
@@ -804,7 +812,28 @@
         "cancelled": "Cancelled"
       },
       "retryFailed": "Retry failed",
-      "retried": "{count, plural, one {# message} other {# messages}} queued again."
+      "retried": "{count, plural, one {# message} other {# messages}} queued again.",
+      "telegram": {
+        "title": "New bookings in Telegram",
+        "description": "When a customer books on the website, you get a message right away with their name, phone and time. Free.",
+        "notConfigured": "The bot is not connected to the website yet:",
+        "setup1": "In Telegram, open @BotFather, send /newbot and choose a name for the bot.",
+        "setup2": "Copy the token it sends you.",
+        "setup3": "In Vercel (Settings → Environment Variables) add TELEGRAM_BOT_TOKEN with that token and redeploy.",
+        "botError": "Telegram did not accept the bot token. Check TELEGRAM_BOT_TOKEN in Vercel.",
+        "step1": "Open the bot and press “Start”.",
+        "openBot": "Open @{bot}",
+        "step2": "Come back here and press “Check”.",
+        "check": "Check",
+        "notFound": "No message from you yet. Press “Start” in the bot and try again.",
+        "connected": "Connected. New bookings arrive in Telegram.",
+        "disconnect": "Disconnect",
+        "test": "Send a test message",
+        "testSent": "Sent — check Telegram.",
+        "testFailed": "Could not send. Make sure the bot is not blocked.",
+        "connectedMessage": "Done! Alerts about new website bookings will arrive here.",
+        "testMessage": "Test message: new booking alerts are working."
+      }
     },
     "settingsPage": {
       "title": "Settings",

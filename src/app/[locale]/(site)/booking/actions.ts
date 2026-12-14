@@ -10,7 +10,7 @@ import { createHolds, releaseHolds } from '@/server/booking/holds';
 import { computeQuote, confirmCheckout, getCheckoutItems } from '@/server/booking/checkout';
 import { getSettingsUncached } from '@/server/settings';
 import { sql } from '@/server/db';
-import { notifyBookings } from '@/server/notifications/service';
+import { notifyBookings, notifyNewBooking } from '@/server/notifications/service';
 import { startOnlinePayment } from '@/server/payments/service';
 import { joinWaitlist } from '@/server/waitlist/service';
 import { checkoutRefSchema, confirmSchema, holdSchema, waitlistSchema } from '@/lib/validation/booking';
@@ -117,6 +117,7 @@ export async function confirmBookingAction(raw: unknown) {
       return { ...res, redirectUrl };
     }
     await notifyBookings(res.bookingIds, res.status === 'confirmed' ? 'booking_confirmed' : 'booking_pending').catch((e) => console.error(e));
+    await notifyNewBooking(res.bookingIds).catch((e) => console.error(e));
     return { ...res, redirectUrl: null as string | null };
   });
 }

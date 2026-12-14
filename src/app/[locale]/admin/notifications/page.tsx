@@ -4,8 +4,11 @@ import { Badge } from '@/components/ui/badge';
 import { Table, TableWrap, Td, Th, Tr } from '@/components/ui/table';
 import { PageHeader, Panel } from '@/components/admin/ui';
 import { RetryFailed, TemplateCell } from '@/components/admin/template-editor';
+import { TelegramConnect } from '@/components/admin/telegram-connect';
 import { requirePagePermission } from '@/server/auth/guards';
 import { env } from '@/server/env';
+import { getSettingsUncached } from '@/server/settings';
+import { telegramBotUsername, telegramConfigured, telegramLinkCode } from '@/server/notifications/telegram-link';
 import { sql } from '@/server/db';
 import { DEFAULT_TEMPLATES, TEMPLATE_KEYS, TEMPLATE_VARIABLES, type TemplateKey } from '@/server/notifications/templates';
 import { formatDateTime } from '@/lib/time';
@@ -18,17 +21,21 @@ const CHANNELS = ['sms', 'email', 'in_app'] as const;
 export default async function NotificationsPage({ params, searchParams }: { params: Promise<{ locale: Locale }>; searchParams: Promise<Record<string, string | undefined>> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  await requirePagePermission(locale, 'notifications.manage');
+  const user = await requirePagePermission(locale, 'notifications.manage');
   const sp = await searchParams;
   const t = await getTranslations('admin.notificationsPage');
   const key = (TEMPLATE_KEYS as readonly string[]).includes(sp.key ?? '') ? (sp.key as TemplateKey) : 'booking_confirmed';
-  const [templates, outbox, counts] = await Promise.all([
+  const configured = telegramConfigured();
+  const [templates, outbox, counts, settings, bot] = await Promise.all([
     sql<{ channel: string; locale: string; subject: string | null; body: string; is_active: boolean }[]>`select channel, locale, subject, body, is_active from notification_templates where key = ${key}`,
     sql<{ id: string; channel: string; template_key: string; status: string; to_address: string | null; created_at: Date; sent_at: Date | null; last_error: string | null; provider: string | null }[]>`
       select id, channel, template_key, status, to_address, created_at, sent_at, last_error, provider from notifications where channel <> 'in_app' order by created_at desc limit 40
     `,
     sql<{ status: string; n: number }[]>`select status, count(*)::int as n from notifications where created_at > now() - interval '7 days' group by status`,
+    getSettingsUncached(),
+    configured ? telegramBotUsername() : Promise.resolve(null),
   ]);
+  const telegramConnected = !!settings.notifications.adminTelegramChatId;
   const providers = [
     ['SMS', env.notifications.smsProvider],
     ['E-mail', env.notifications.emailProvider],
@@ -40,6 +47,10 @@ export default async function NotificationsPage({ params, searchParams }: { para
   return (
     <>
       <PageHeader title={t('title')} description={t('description')} />
+      <Panel title={t('telegram.title')} className="mb-6">
+        <p className="mb-4 text-sm text-muted-foreground">{t('telegram.description')}</p>
+        <TelegramConnect configured={configured} bot={bot} startUrl={bot ? `https://t.me/${bot}?start=${telegramLinkCode(user.id)}` : null} connected={telegramConnected} />
+      </Panel>
       <div className="mb-6 grid gap-6 lg:grid-cols-2">
         <Panel title={t('providers')}>
           <ul className="grid gap-1.5 text-sm">

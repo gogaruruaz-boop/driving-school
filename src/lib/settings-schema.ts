@@ -118,6 +118,9 @@ export const settingsSchema = z.object({
         })
         .prefault({}),
       adminEmail: z.string().default(''),
+      /** Owner's Telegram chat for staff alerts; set only by the connect flow on the notifications page. */
+      adminTelegramChatId: z.string().max(40).default(''),
+      adminTelegramLocale: z.enum(['ka', 'en', 'ru']).default('ka'),
     })
     .prefault({}),
   analytics: z

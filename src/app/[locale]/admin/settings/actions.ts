@@ -15,6 +15,9 @@ export async function saveSettingsAction(data: unknown) {
     const user = await requirePermission('settings.manage');
     const before = await getSettingsUncached();
     const parsed = settingsSchema.parse(data);
+    // The owner's Telegram chat is managed only by the connect flow on the notifications page.
+    parsed.notifications.adminTelegramChatId = before.notifications.adminTelegramChatId;
+    parsed.notifications.adminTelegramLocale = before.notifications.adminTelegramLocale;
     await sql`
       insert into business_settings (id, data, updated_by) values (1, ${sql.json(parsed as never)}, ${user.id})
       on conflict (id) do update set data = excluded.data, updated_by = excluded.updated_by, updated_at = now()

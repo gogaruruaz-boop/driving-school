@@ -5,7 +5,7 @@ import { DomainError } from '../errors';
 import { getSettingsUncached } from '../settings';
 import { randomCode } from '../students';
 import { lockBookings } from '../booking/holds';
-import { notifyBookings, notifyStaff, notifyStudent } from '../notifications/service';
+import { notifyBookings, notifyNewBooking, notifyStaff, notifyStudent } from '../notifications/service';
 import { activeOnlineProvider, providerByKey, type ProviderStatus } from './providers';
 import { formatMoney } from '@/lib/money';
 import type { BusinessSettings } from '@/lib/settings-schema';
@@ -168,6 +168,7 @@ export async function applyPaymentStatus(paymentId: string, status: ProviderStat
       await notifyStudent(res.payment.student_id, 'payment_confirmed', { amount: formatMoney(res.payment.amount_tetri, 'ka'), payment_reference: '' }, { dedupe: `payment_confirmed:${paymentId}` }).catch(() => {});
     }
     if (res.confirmed.length) await notifyBookings(res.confirmed, settings.booking.autoConfirm ? 'booking_confirmed' : 'booking_pending').catch(() => {});
+    if (res.confirmed.length) await notifyNewBooking(res.confirmed).catch(() => {});
     if (res.conflict) await notifyStaff('booking_conflict', { count: '1' }, ['payments.refund', 'bookings.manage'], `paid-conflict:${paymentId}`).catch(() => {});
   }
   return res;

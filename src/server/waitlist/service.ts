@@ -9,7 +9,7 @@ import { getDaySlots, type Transmission } from '../booking/engine';
 import { loadAvailabilityContext } from '../booking/context';
 import { createHolds, lockBookings } from '../booking/holds';
 import { manageTokenFor } from '../booking/tokens';
-import { notifyBookings, notifyStudent } from '../notifications/service';
+import { notifyBookings, notifyNewBooking, notifyStudent } from '../notifications/service';
 import { formatDate, formatTime, toLocalDate, timeToMinutes, toLocalTime } from '@/lib/time';
 import { t18n, type I18nText } from '@/lib/i18n-text';
 import type { Locale } from '@/lib/locales';
@@ -206,6 +206,7 @@ export async function acceptOffer(entryId: string, token: string) {
     return { bookingId: b[0].id, manageToken };
   });
   await notifyBookings([res.bookingId], settings.booking.autoConfirm ? 'booking_confirmed' : 'booking_pending').catch(() => {});
+  await notifyNewBooking([res.bookingId]).catch(() => {});
   return res;
 }
 

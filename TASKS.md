@@ -1,5 +1,11 @@
 # TASKS — implementation checklist
 
+## Free client acquisition — 14 December 2026
+- [x] Staff are alerted about every website booking (`booking_new`: checkout, online payment and waitlist paths), in-app and — once connected — in the owner's Telegram chat (admin → Notifications; start-code + `getUpdates`, no webhook). The settings form cannot overwrite the linked chat. Unit + integration tests; local Playwright booking flow verified to enqueue the alert.
+- [x] Booking detail: one-tap WhatsApp to the customer and a neutral Google review request (shown after the lesson, only when the review URL is set), in the customer's language. Desktop/390 px checked.
+- [ ] Owner: create the bot (@BotFather), add `TELEGRAM_BOT_TOKEN` in Vercel, redeploy and connect. Real delivery not yet verified (needs the token).
+- [x] Free-marketing plan with ready Georgian texts and UTM links: `docs/FREE_MARKETING.md` (facts taken from the live site).
+
 ## Local SEO follow-up — 11 December 2026
 - [x] PR #14 released as `00efb4e`; 139 unit/integration + 29 Playwright tests passed. Production migration 19 applied, 15 sitemap URLs and 54 safe public HTTP checks passed. Search Console now confirms both service pages indexed; the new guide's indexing request was accepted. Owner's existing Google review URL preserved and verified against the same school profile. Corrected the remaining shared HowItWorks step: WhatsApp or phone, without promising a prepared Instagram message.
 - [x] Owner-authorized content and SEO follow-up: service H1/details, 1–4 city copy, confirmed-fact About page, one Poti route guide linked in sitemap/home/footer, visible breadcrumbs/schema and exact public noindex-form crawl exceptions. Guarded migration 19 mirrors seed and preserves owner edits. Lint/types/i18n/build, 139 unit/integration tests and responsive preview at 320/390/1440 px verified. Release is gated on the complete CI suite.
@@ -7,7 +13,7 @@
 - [ ] Owner photos/approved biographies, genuine pupil reviews and real local partnerships remain ongoing. No photos fabricated, messages sent, external directory accounts created or advertising purchased. Ready-to-use review/profile drafts and monitoring instructions: `docs/LOCAL_SEO.md`.
 
 Legend: `[x]` done & verified (tests and/or browser check) · `[~]` implemented with a known gap (see note) ·
-`[ ]` pending. Last updated: 2026-12-11.
+`[ ]` pending. Last updated: 2026-12-14.
 
 ## Milestone 0 — Project setup
 - [x] Inspect repository (empty skeleton: README + .gitignore)

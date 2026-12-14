@@ -25,6 +25,7 @@ export const TEMPLATE_KEYS = [
   'review_request',
   'vehicle_issue_reported',
   'time_off_requested',
+  'booking_new',
 ] as const;
 
 export type TemplateKey = (typeof TEMPLATE_KEYS)[number];
@@ -50,6 +51,7 @@ export const TEMPLATE_VARIABLES: Record<TemplateKey, string[]> = {
   review_request: ['business', 'name', 'review_url'],
   vehicle_issue_reported: ['business', 'vehicle', 'severity', 'description'],
   time_off_requested: ['business', 'instructor', 'from', 'to'],
+  booking_new: ['business', 'reference', 'name', 'phone', 'service', 'lessons', 'admin_url'],
 };
 
 type T = { subject: string; body: string };
@@ -155,10 +157,15 @@ export const DEFAULT_TEMPLATES: Record<TemplateKey, Record<Locale, T>> = {
     en: { subject: 'Time-off request', body: '{{instructor}} requested time off: {{from}} — {{to}}. Needs review.' },
     ru: { subject: 'Запрос отгула', body: '{{instructor}} запрашивает отгул: {{from}} — {{to}}. Требуется решение.' },
   },
+  booking_new: {
+    ka: { subject: 'ახალი ჯავშანი — {{reference}}', body: 'ახალი ჯავშანი საიტიდან: {{name}}, {{phone}}. {{service}}: {{lessons}}. კოდი: {{reference}}. {{admin_url}}' },
+    en: { subject: 'New booking — {{reference}}', body: 'New booking from the website: {{name}}, {{phone}}. {{service}}: {{lessons}}. Reference: {{reference}}. {{admin_url}}' },
+    ru: { subject: 'Новая запись — {{reference}}', body: 'Новая запись с сайта: {{name}}, {{phone}}. {{service}}: {{lessons}}. Код: {{reference}}. {{admin_url}}' },
+  },
 };
 
 /** Staff-facing templates are only delivered in-app / by e-mail to staff. */
-export const STAFF_TEMPLATES: TemplateKey[] = ['instructor_schedule_changed', 'vehicle_maintenance_due', 'booking_conflict', 'vehicle_issue_reported', 'time_off_requested'];
+export const STAFF_TEMPLATES: TemplateKey[] = ['instructor_schedule_changed', 'vehicle_maintenance_due', 'booking_conflict', 'vehicle_issue_reported', 'time_off_requested', 'booking_new'];
 
 export function renderTemplate(text: string, vars: Record<string, string | number | null | undefined>): string {
   return text.replace(/\{\{\s*([a-z0-9_]+)\s*\}\}/gi, (_m, k: string) => {

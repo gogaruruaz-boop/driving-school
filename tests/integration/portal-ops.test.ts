@@ -7,6 +7,7 @@ import { saveLessonFeedback, saveMockExamResult } from '@/server/training';
 import { instructorLessons, instructorStudents, requestTimeOff, studentHistoryForInstructor, reportVehicleIssue } from '@/server/instructor';
 import { resolveCheckin } from '@/server/checkin';
 import { sendReminders } from '@/server/jobs';
+import { notifyNewBooking } from '@/server/notifications/service';
 import { handleProviderCallback } from '@/server/payments/webhooks';
 import { ROLE_PERMISSIONS, type Permission } from '@/lib/permissions';
 import { DomainError } from '@/server/errors';
@@ -156,6 +157,38 @@ describe('scheduled jobs', () => {
     await db`update bookings set starts_at = now() + interval '22 hours', ends_at = now() + interval '23 hours' where id = ${b.id}`;
     await sendReminders();
     expect(await count()).toBe(first * 2);
+  });
+});
+
+describe('new booking alerts', () => {
+  const telegram = (chatId: string, locale = 'ru') =>
+    db`update business_settings set data = jsonb_set(data, '{notifications}', coalesce(data->'notifications', '{}'::jsonb) || ${db.json({ adminTelegramChatId: chatId, adminTelegramLocale: locale })}) where id = 1`;
+  afterAll(async () => {
+    await telegram('', 'ka');
+  });
+
+  it('tells booking staff in the app, and nobody else outside it until Telegram is connected', async () => {
+    await telegram('');
+    const b = await book(I.service.stage2, at(THU, '15:00'), '+995555100021');
+    await notifyNewBooking([b.id]);
+    const rows = await db<{ channel: string; recipient_kind: string; body: string }[]>`select channel, recipient_kind, body from notifications where template_key = 'booking_new'`;
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((r) => r.channel === 'in_app' && r.recipient_kind === 'staff')).toBe(true);
+    expect(rows[0].body).toContain(b.reference);
+  });
+
+  it('sends one Telegram message per booking to the connected owner chat, in the chosen language', async () => {
+    await telegram('424242', 'ru');
+    const b = await book(I.service.stage2, at(THU, '16:00'), '+995555100022');
+    await notifyNewBooking([b.id]);
+    await notifyNewBooking([b.id]);
+    const rows = await db<{ to_address: string; locale: string; body: string }[]>`select to_address, locale, body from notifications where template_key = 'booking_new' and channel = 'telegram'`;
+    expect(rows).toHaveLength(1);
+    expect(rows[0].to_address).toBe('424242');
+    expect(rows[0].locale).toBe('ru');
+    expect(rows[0].body).toContain(b.reference);
+    expect(rows[0].body).toContain('Student 022');
+    expect(rows[0].body).toContain(`/ru/admin/bookings/${b.id}`);
   });
 });
 

@@ -7,6 +7,7 @@ import { emailHtml, providerFor, type Channel } from './providers';
 import { formatDate, formatTime } from '@/lib/time';
 import { manageTokenFor } from '../booking/tokens';
 import { formatMoney } from '@/lib/money';
+import { formatPhone } from '@/lib/phone';
 import { t18n, type I18nText } from '@/lib/i18n-text';
 import { isLocale, type Locale } from '@/lib/locales';
 import type { BusinessSettings } from '@/lib/settings-schema';
@@ -224,8 +225,14 @@ export async function notifyProfile(profileId: string, key: TemplateKey, vars: R
   ]);
 }
 
-/** Notifies all active staff holding any of the permissions (in-app), plus the admin e-mail if configured. */
-export async function notifyStaff(key: TemplateKey, vars: Record<string, string>, permissions: string[], dedupe?: string) {
+type StaffVars = Record<string, string> | ((locale: Locale) => Record<string, string>);
+
+/**
+ * Notifies all active staff holding any of the permissions (in-app), plus the admin e-mail and the owner's
+ * Telegram chat when configured. `vars` may depend on the reader's language (dates, links).
+ */
+export async function notifyStaff(key: TemplateKey, vars: StaffVars, permissions: string[], dedupe?: string) {
+  const varsFor = typeof vars === 'function' ? vars : () => vars;
   const settings = await getSettingsUncached();
   const staff = await sql<{ id: string; locale: Locale }[]>`
     select distinct p.id, p.locale from profiles p
@@ -233,15 +240,52 @@ export async function notifyStaff(key: TemplateKey, vars: Record<string, string>
     where p.is_active and rp.permission_key = any(${permissions})
   `;
   const stamp = dedupe ?? `${key}:${Date.now()}`;
-  for (const s of staff) await notifyProfile(s.id, key, vars, `${stamp}:${s.id}`);
+  for (const s of staff) await notifyProfile(s.id, key, varsFor(isLocale(s.locale) ? s.locale : 'ka'), `${stamp}:${s.id}`);
   if (settings.notifications.adminEmail) {
     const tpl = await templateFor(sql, key, 'email', 'ka');
-    const all = { business: t18n(settings.brand.name, 'ka'), ...vars };
+    const all = { business: t18n(settings.brand.name, 'ka'), ...varsFor('ka') };
     await enqueue(sql, [
       { recipientKind: 'staff', channel: 'email', templateKey: key, locale: 'ka', to: settings.notifications.adminEmail, subject: renderTemplate(tpl.subject, all), body: renderTemplate(tpl.body, all), dedupeKey: `${stamp}:admin-email` },
     ]);
   }
+  const chat = settings.notifications.adminTelegramChatId;
+  if (chat) {
+    const locale = settings.notifications.adminTelegramLocale;
+    const tpl = await templateFor(sql, key, 'telegram', locale);
+    const all = { business: t18n(settings.brand.name, locale), ...varsFor(locale) };
+    await enqueue(sql, [
+      { recipientKind: 'staff', channel: 'telegram', templateKey: key, locale, to: chat, subject: null, body: renderTemplate(tpl.body, all), dedupeKey: `${stamp}:admin-telegram` },
+    ]);
+  }
   scheduleDispatch();
+}
+
+/** Tells staff about bookings a customer has just made on the website (one alert per checkout). */
+export async function notifyNewBooking(bookingIds: string[]) {
+  if (!bookingIds.length) return;
+  const rows = await sql<{ id: string; reference: string; group_id: string | null; starts_at: Date; service_name: I18nText; full_name: string | null; phone: string | null }[]>`
+    select b.id, b.reference, b.group_id, b.starts_at, s.name as service_name, st.full_name, st.phone
+    from bookings b
+    join services s on s.id = b.service_id
+    left join students st on st.id = b.student_id
+    where b.id = any(${bookingIds}::uuid[])
+    order by b.starts_at
+  `;
+  const first = rows[0];
+  if (!first) return;
+  await notifyStaff(
+    'booking_new',
+    (locale) => ({
+      reference: rows.map((r) => r.reference).join(', '),
+      name: first.full_name ?? '',
+      phone: first.phone ? formatPhone(first.phone) : '',
+      service: [...new Set(rows.map((r) => t18n(r.service_name, locale)))].join(', '),
+      lessons: rows.map((r) => `${formatDate(r.starts_at, locale, 'short')} ${formatTime(r.starts_at, locale)}`).join('; '),
+      admin_url: `${env.siteUrl}/${locale}/admin/bookings/${first.id}`,
+    }),
+    ['bookings.manage'],
+    `booking_new:${first.group_id ?? first.id}`,
+  );
 }
 
 /** Sends due queued messages. Safe to run concurrently (row locks with SKIP LOCKED). */
